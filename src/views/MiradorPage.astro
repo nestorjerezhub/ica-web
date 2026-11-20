@@ -14,7 +14,8 @@ import MobileCta from '../components/page/MobileCta.astro';
 import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
 import { formatPrice } from '../data/prices';
-import { contact, ticketsUrl, whatsappUrl } from '../data/site';
+import { formatRange, visitHours } from '../data/schedule';
+import { contact, mapsUrl as mapsLink, ticketsUrl, whatsappUrl } from '../data/site';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
 
@@ -34,7 +35,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const tickets = ticketsUrl[lang];
-const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent('Iglesia San Francisco de Asís, Casco Antiguo, Panamá')}`;
+const mapsUrl = mapsLink('Iglesia San Francisco de Asís, Casco Antiguo, Panamá');
+const hours = visitHours.mirador;
 
 // Póster del video de la iglesia (se ve mientras carga)
 const videoPoster = await getImage({ src: skyline, width: 1280 });
@@ -59,7 +61,7 @@ const content = {
       { value: '142', label: 'Escalones', count: 142 },
       { value: '360°', label: 'Vista de la ciudad' },
       { value: '7 días', label: 'Abierto toda la semana' },
-      { value: '9 a 6', label: 'De 9:00 a.m. a 6:00 p.m.' },
+      { value: formatRange(hours, 'es', 'compact'), label: `De ${formatRange(hours, 'es')}` },
     ],
     experience: {
       eyebrow: 'La experiencia',
@@ -120,7 +122,7 @@ const content = {
       titleEm: 'práctica',
       posterAlt:
         'Afiche del Mirador de San Francisco de Asís: 142 escalones te llevarán a las mejores vistas del Casco Antiguo. Todos los días de 9:00 a.m. a 6:00 p.m.',
-      hours: { label: 'Horario', top: 'Todos los días', main: '9:00 a.m. a 6:00 p.m.' },
+      hours: { label: 'Horario', top: hours.days.es, main: formatRange(hours, 'es') },
       where: {
         label: 'Dónde',
         text: 'Iglesia San Francisco de Asís, Casco Antiguo, Ciudad de Panamá.',
@@ -185,7 +187,7 @@ const content = {
       { value: '142', label: 'Steps', count: 142 },
       { value: '360°', label: 'View of the city' },
       { value: '7 days', label: 'Open all week' },
-      { value: '9 to 6', label: 'From 9:00 a.m. to 6:00 p.m.' },
+      { value: formatRange(hours, 'en', 'compact'), label: `From ${formatRange(hours, 'en')}` },
     ],
     experience: {
       eyebrow: 'The experience',
@@ -246,7 +248,7 @@ const content = {
       titleEm: 'information',
       posterAlt:
         'San Francisco de Asís Lookout poster: 142 steps lead to the best views of the Casco Antiguo. Every day from 9:00 a.m. to 6:00 p.m.',
-      hours: { label: 'Hours', top: 'Every day', main: '9:00 a.m. to 6:00 p.m.' },
+      hours: { label: 'Hours', top: hours.days.en, main: formatRange(hours, 'en') },
       where: {
         label: 'Where',
         text: 'Church of San Francisco de Asís, Casco Antiguo, Panama City.',

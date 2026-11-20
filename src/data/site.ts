@@ -1,8 +1,9 @@
 /**
- * Datos generales del sitio: contactos, horarios de oficina, redes y enlaces externos.
+ * Datos generales del sitio: contactos, redes y enlaces externos.
+ * Los horarios (misas, visitas y oficina) están en src/data/schedule.ts.
  *
  * Fuente: documento "Actualización de datos para pág web" de la clienta (noviembre 2026).
- * Cualquier cambio de teléfono, correo u horario se hace aquí y se refleja en todo el sitio.
+ * Cualquier cambio de teléfono o correo se hace aquí y se refleja en todo el sitio.
  */
 import type { Lang } from '../i18n/ui';
 
@@ -23,12 +24,6 @@ export const contact = {
   email: 'informacion@icapanama.org',
   emailAdmin: 'admin@icapanama.org',
 
-  /** Horario de atención de la Secretaría y de la Iglesia de la Merced */
-  hours: {
-    weekdays: { es: '8:00 a.m. a 3:00 p.m.', en: '8:00 a.m. to 3:00 p.m.' },
-    saturday: { es: '8:00 a.m. a 12:00 p.m.', en: '8:00 a.m. to 12:00 p.m.' },
-  } satisfies Record<string, Record<Lang, string>>,
-
   /** Contactos por área */
   visits: {
     /** Visitas guiadas y grupos */
@@ -47,6 +42,22 @@ export const contact = {
 export function whatsappUrl(number: string, message?: string): string {
   return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
 }
+
+/** Enlace para compartir un texto por WhatsApp: el visitante elige a quién enviarlo */
+export function whatsappShareUrl(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
+/** Enlace a Google Maps buscando un lugar */
+export function mapsUrl(place: string): string {
+  return `https://maps.google.com/?q=${encodeURIComponent(place)}`;
+}
+
+/** Lugares que se buscan en Google Maps */
+export const places = {
+  /** Secretaría parroquial y oficinas */
+  merced: 'Iglesia de la Merced, Casco Antiguo, Panamá',
+} as const;
 
 /** Enlace de correo con asunto ya escrito */
 export function mailtoUrl(email: string, subject?: string): string {

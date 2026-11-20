@@ -8,12 +8,14 @@ interface Props {
   label: string;
   /** Enlaces a las secciones: id de la sección (sin #) y texto */
   items: { id: string; label: string }[];
+  /** Margen superior. Por defecto deja aire bajo la cinta de datos. */
+  class?: string;
 }
 
-const { label, items } = Astro.props;
+const { label, items, class: className = 'mt-16' } = Astro.props;
 ---
 
-<nav class="subnav mt-16" aria-label={label} data-subnav>
+<nav class:list={['subnav', className]} aria-label={label} data-subnav>
   <div class="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-2 sm:px-6">
     {items.map((item) => (
       <a href={`#${item.id}`}>{item.label}</a>

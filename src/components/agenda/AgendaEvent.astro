@@ -1,0 +1,202 @@
+---
+/**
+ * Una fiesta de la agenda (src/data/agenda.ts): la fecha a la izquierda, con el
+ * color de su iglesia, y a la derecha el tipo de fiesta, el nombre, una breve
+ * descripción, el lugar y la etiqueta de procesión.
+ *
+ * Las fiestas que dependen de la Pascua muestran primero el rango de meses
+ * ("Entre mar y abr"); src/scripts/agenda.ts lo cambia por la fecha exacta.
+ */
+import Icon from '../Icon.astro';
+import { categoryLabels, monthNames, type FixedEvent, type MovableEvent } from '../../data/agenda';
+import { getChurch } from '../../data/churches';
+import { formatTime, processionTime } from '../../data/schedule';
+import { ticketsUrl } from '../../data/site';
+import { routePath, type RouteKey } from '../../i18n/routes';
+import type { Lang } from '../../i18n/ui';
+
+export interface AgendaLabels {
+  /** Lugar cuando la fiesta no es de una iglesia en particular */
+  everywhere: string;
+  procession: string;
+  book: string;
+  /** "Entre" (feb y mar) */
+  between: string;
+  and: string;
+  /** Texto del enlace a una página relacionada (por ejemplo, Semana Santa) */
+  pages: Partial<Record<RouteKey, string>>;
+}
+
+interface Props {
+  lang: Lang;
+  event: FixedEvent | MovableEvent;
+  labels: AgendaLabels;
+  /** Nivel del título de la fiesta */
+  as?: 'h3' | 'h4';
+}
+
+const { lang, event, labels, as: Title = 'h3' } = Astro.props;
+
+const church = event.church ? getChurch(event.church) : undefined;
+/** Color de la fiesta: el de su iglesia, morado en Semana Santa o azul noche */
+const color = church?.color ?? (event.category === 'semanaSanta' ? '#6b2d84' : '#0f1923');
+const months = monthNames[lang].short;
+const pad = (n: number) => String(n).padStart(2, '0');
+
+const link = church?.route
+  ? { href: routePath(church.route, lang), label: church.name[lang] }
+  : event.page
+    ? { href: routePath(event.page, lang), label: labels.pages[event.page] ?? event.page }
+    : undefined;
+
+const fixed = 'month' in event ? event : undefined;
+const movable = 'months' in event ? event : undefined;
+---
+
+<li
+  class="ev"
+  style={`--c: ${color}`}
+  data-agenda-event
+  data-date={fixed && `${pad(fixed.month)}-${pad(fixed.day)}`}
+  data-easter={movable?.easterOffset}
+>
+  {fixed ? (
+    <time class="ev-date" datetime={`${pad(fixed.month)}-${pad(fixed.day)}`}>
+      <span class="ev-m">{months[fixed.month - 1]}</span>
+      <b class="ev-d">{fixed.day}</b>
+    </time>
+  ) : (
+    movable && (
+      <div class="ev-date">
+        <span class="ev-m" data-ev-month>
+          {labels.between}
+        </span>
+        <b class="ev-d is-range" data-ev-day>
+          {months[movable.months[0] - 1]}
+          <span class="sr-only"> {labels.and} </span>
+          <br />
+          {months[movable.months[1] - 1]}
+        </b>
+      </div>
+    )
+  )}
+
+  <div class="p-5 md:p-6">
+    <p class="ev-cat" data-ev-cat>
+      {categoryLabels[event.category][lang]}
+    </p>
+    <Title class="font-display mb-1.5 text-2xl leading-tight font-bold md:text-[1.75rem]">
+      {event.title[lang]}
+    </Title>
+    <p class="mb-4 text-sm leading-relaxed text-gray-600">{event.text[lang]}</p>
+    <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+      {link ? (
+        <a href={link.href} class="link-arrow">
+          {link.label}
+          <Icon name="arrow-right" />
+        </a>
+      ) : (
+        <span class="text-sm font-semibold text-navy">{labels.everywhere}</span>
+      )}
+      {event.procession && (
+        <span class="ev-tag">
+          <Icon name="clock" class="h-3.5 w-3.5" strokeWidth={2} />
+          {labels.procession} {formatTime(processionTime, lang)}
+        </span>
+      )}
+      {event.tickets && (
+        <a href={ticketsUrl[lang]} target="_blank" rel="noopener" class="link-arrow text-crimson">
+          {labels.book}
+          <Icon name="arrow-right" />
+        </a>
+      )}
+    </div>
+  </div>
+</li>
+
+<style>
+  .ev {
+    /* Versión más oscura del color de la iglesia: mantiene el contraste del texto */
+    --c-ink: color-mix(in srgb, var(--c) 72%, #000);
+    --accent: var(--c-ink);
+    display: grid;
+    grid-template-columns: 5.25rem 1fr;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  @media (min-width: 640px) {
+    .ev {
+      grid-template-columns: 6.5rem 1fr;
+    }
+  }
+
+  .ev-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0.5rem;
+    background: var(--c-ink);
+    color: #fff;
+    text-align: center;
+  }
+  .ev-m {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.85;
+  }
+  .ev-d {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-variant-numeric: lining-nums;
+    line-height: 0.95;
+  }
+  /* Rango de meses ("feb / mar") antes de calcular la fecha */
+  .ev-d.is-range {
+    margin-top: 0.2rem;
+    font-size: 1.5rem;
+    line-height: 1.05;
+  }
+
+  .ev-cat {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.4rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--c-ink);
+  }
+
+  .ev-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid rgb(192 57 43 / 0.3);
+    background: #fdf5f3;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+
+  /* Etiqueta "Próxima fecha" que agrega src/scripts/agenda.ts */
+  .ev :global(.ev-next) {
+    padding: 0.2rem 0.5rem;
+    background: var(--color-crimson);
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: #fff;
+  }
+  .ev:has(:global(.ev-next)) {
+    border-color: var(--color-crimson);
+    box-shadow: 0 18px 40px -26px rgb(15 25 35 / 0.45);
+  }
+</style>

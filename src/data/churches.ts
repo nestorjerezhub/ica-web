@@ -26,8 +26,18 @@ import photoSanFelipe from '../assets/churches/san-felipe/nave.webp';
 
 type Localized = Record<Lang, string>;
 
+/** Identificador de cada iglesia. Lo usan la agenda y los horarios para enlazarlas. */
+export type ChurchId =
+  | 'catedral'
+  | 'san-jose'
+  | 'merced'
+  | 'santo-domingo'
+  | 'san-francisco'
+  | 'san-felipe'
+  | 'santa-ana';
+
 export interface Church {
-  id: string;
+  id: ChurchId;
   /** Página de la iglesia; Santa Ana no tiene */
   route?: RouteKey;
   /** Color de la iglesia (borde del carrusel, acentos de su página) */
@@ -157,3 +167,10 @@ export const churches: Church[] = [
 
 /** Iglesias con tarjeta en el carrusel (las 6 que tienen página) */
 export const churchCards = churches.filter((church) => church.card && church.route);
+
+/** Busca una iglesia por su identificador */
+export function getChurch(id: ChurchId): Church {
+  const church = churches.find((item) => item.id === id);
+  if (!church) throw new Error(`No existe la iglesia "${id}" en src/data/churches.ts`);
+  return church;
+}

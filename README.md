@@ -33,7 +33,7 @@ ica-web/
 │   ├── assets/        Imágenes que Astro optimiza automáticamente (logos, fotos)
 │   ├── components/    Piezas reutilizables: menú, footer, íconos, selector de idioma
 │   ├── content/       Contenido editable por página: iglesias/ (un archivo YAML por iglesia)
-│   ├── data/          Datos generales: contactos, horarios, estructura del menú
+│   ├── data/          Datos generales: contactos, horarios, agenda, precios, estructura del menú
 │   ├── i18n/          Idiomas: textos de la interfaz y mapa de rutas ES/EN
 │   ├── layouts/       Plantilla base (encabezado SEO, menú y footer comunes)
 │   ├── pages/         Una ruta por archivo: index.astro es /, en/index.astro es /en/
@@ -68,6 +68,25 @@ Los precios "Desde" de Gotuuri están en un solo lugar: `src/data/prices.ts`. Al
 actualiza en todas las páginas (tarifas de Visitas, fichas de iglesias, Museo, Mirador y preguntas
 frecuentes). En ese mismo archivo se indica el mes en que se revisaron (`pricesCheckedAt`).
 
+## Editar horarios
+
+Todos los horarios están en `src/data/schedule.ts`: misas de cada iglesia, visitas (Mirador,
+Catedral, Archivo Histórico), oficina parroquial y hora de las procesiones. Las horas se escriben
+en formato de 24 horas (`'17:00'`) y el sitio las muestra como "5:00 p.m." en cada idioma. Un
+cambio ahí se refleja en Horarios, Sacramentos, Visitas, Historia, Mirador y el footer.
+
+## Editar la agenda
+
+Las fiestas están en `src/data/agenda.ts`, en dos listas:
+
+- `fixedEvents`: fiestas con fecha fija (mes y día).
+- `movableEvents`: fiestas que dependen de la Pascua. Con `easterOffset` (días antes o después del
+  Domingo de Pascua), la página calcula sola la fecha exacta de cada año.
+
+Para agregar una fiesta se copia un bloque y se cambian sus datos. Con `church` se indica la
+iglesia (de ahí salen el color y el enlace) y con `procession: true` aparece la etiqueta de
+procesión. La página marca sola la próxima fecha.
+
 ## Convenciones
 
 - **Indentación:** 2 espacios. Prettier la aplica solo al guardar (o con `npm run format`).
@@ -76,7 +95,8 @@ frecuentes). En ese mismo archivo se indica el mes en que se revisaron (`pricesC
 - **Comentarios:** en español, cortos, explicando el porqué y no lo obvio.
 - **Textos del sitio:** sin raya larga (—); se usan paréntesis, comas o se reescribe la frase.
 - **Datos:** lo que cambia (agenda, horarios, contactos) va en `src/data/` o `src/content/`, no
-  dentro del HTML. Un teléfono o correo se cambia en un solo lugar: `src/data/site.ts`.
+  dentro del HTML. Un teléfono o correo se cambia en un solo lugar: `src/data/site.ts`; un
+  horario, en `src/data/schedule.ts`.
 - **Indexación:** `indexable` en `src/data/site.ts` está en `false` hasta el lanzamiento.
 
 ## Estado
@@ -85,9 +105,9 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
 2. ✅ Plantilla (idiomas, SEO, menú, footer) y portada en español e inglés
-3. 🔄 Contenido en datos y resto de páginas. Listas: las 6 fichas de iglesias y Visita Cultural
-   (Visitas, Historia, Museo de la Merced, Mirador y Semana Santa). Faltan Agenda, Horarios,
-   Sacramentos, Música, Conservación, Educación y Contacto.
+3. 🔄 Contenido en datos y resto de páginas. Listas: las 6 fichas de iglesias, Visita Cultural
+   (Visitas, Historia, Museo de la Merced, Mirador y Semana Santa) y Liturgia (Agenda, Horarios y
+   Sacramentos). Faltan Música, Conservación, Educación y Contacto.
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados
 6. ⏳ Analíticas

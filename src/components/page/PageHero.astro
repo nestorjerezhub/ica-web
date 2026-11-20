@@ -36,14 +36,30 @@ interface Props {
   video?: string;
   /** Texto vertical de la esquina ("Descubre") */
   cue: string;
+  /** Portada más baja, para páginas de consulta (Agenda, Horarios, Sacramentos) */
+  compact?: boolean;
 }
 
-const { lang, section, crumb, eyebrow, title, titleEm, intro, image, alt, focus, video, cue } =
-  Astro.props;
+const {
+  lang,
+  section,
+  crumb,
+  eyebrow,
+  title,
+  titleEm,
+  intro,
+  image,
+  alt,
+  focus,
+  video,
+  cue,
+  compact = false,
+} = Astro.props;
 const t = useTranslations(lang);
+const hasActions = Astro.slots.has('actions');
 ---
 
-<header class="page-hero">
+<header class:list={['page-hero', compact && 'is-compact']}>
   <div class="media">
     <Image
       src={image}
@@ -71,7 +87,12 @@ const t = useTranslations(lang);
   <div class="shade"></div>
   <div class="bar"></div>
 
-  <div class="relative mx-auto w-full max-w-7xl px-5 pt-32 pb-24 sm:px-8 md:pb-32">
+  <div
+    class:list={[
+      'relative mx-auto w-full max-w-7xl px-5 pt-32 sm:px-8',
+      compact ? 'pb-16 md:pb-20' : 'pb-24 md:pb-32',
+    ]}
+  >
     <div class="hero-in max-w-4xl">
       <Breadcrumbs
         lang={lang}
@@ -88,10 +109,19 @@ const t = useTranslations(lang);
         {titleEm ? ' ' : ''}
         {titleEm && <em>{titleEm}</em>}
       </h1>
-      <p class="mb-9 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">{intro}</p>
-      <div class="flex flex-wrap gap-3">
-        <slot name="actions" />
-      </div>
+      <p
+        class:list={[
+          'max-w-xl text-lg leading-relaxed text-white/80 md:text-xl',
+          hasActions && 'mb-9',
+        ]}
+      >
+        {intro}
+      </p>
+      {hasActions && (
+        <div class="flex flex-wrap gap-3">
+          <slot name="actions" />
+        </div>
+      )}
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">

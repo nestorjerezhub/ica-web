@@ -1,0 +1,293 @@
+---
+/**
+ * Agenda de celebraciones, en español o inglés.
+ * La usan src/pages/agenda.astro y src/pages/en/calendar.astro.
+ *
+ * Las fiestas no se escriben aquí: están en src/data/agenda.ts.
+ */
+import AgendaEvent, { type AgendaLabels } from '../components/agenda/AgendaEvent.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import SubNav from '../components/page/SubNav.astro';
+import { fixedEvents, monthNames, movableEvents, processionCount } from '../data/agenda';
+import { formatTime, processionTime } from '../data/schedule';
+import { social } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/agenda/procesion.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const time = formatTime(processionTime, lang);
+
+const content = {
+  es: {
+    title: 'Agenda de celebraciones',
+    description:
+      'Agenda de celebraciones de las Iglesias del Casco Antiguo de Panamá: fiestas patronales, procesiones, Semana Santa, Corpus Christi y Navidad.',
+    hero: {
+      crumb: 'Agenda',
+      eyebrow: 'Agenda de celebraciones',
+      title: 'Un año',
+      titleEm: 'de fe y tradición',
+      intro:
+        'Fiestas patronales, Semana Santa, Corpus Christi y Navidad en las iglesias del Casco Antiguo.',
+      alt: 'Procesión con cirios por una calle del Casco Antiguo, vista desde un balcón',
+    },
+    calendar: { eyebrow: 'Todos los años', title: 'Calendario', titleEm: 'litúrgico' },
+    processions: {
+      label: 'Fiestas con procesión',
+      before: `Cada año, ${processionCount} fiestas se celebran con procesión por las calles del Casco Antiguo, y todas salen a las ${time}. En el calendario las verás marcadas como `,
+      after: '. Acompáñanos.',
+    },
+    movable: {
+      id: 'fechas-moviles',
+      nav: 'Fechas móviles',
+      eyebrow: 'Fechas que cambian cada año',
+      title: 'Semana Santa',
+      titleEm: 'y fiestas móviles',
+      text: 'Dependen del Domingo de Pascua, que cae entre el 22 de marzo y el 25 de abril.',
+      note: 'En {year}, el Domingo de Pascua es el {date}.',
+    },
+    about: {
+      title: 'Sobre estas fechas',
+      before:
+        'Las fechas siguen el calendario litúrgico y las fiestas patronales de cada iglesia. Los horarios de misas especiales, procesiones y conciertos se anuncian en nuestro Instagram ',
+      after: '.',
+    },
+    labels: {
+      everywhere: 'Iglesias del Casco Antiguo',
+      procession: 'Procesión',
+      book: 'Reservar',
+      between: 'Entre',
+      and: 'y',
+      pages: { semanaSanta: 'Semana Santa en el Casco Antiguo' },
+    } satisfies AgendaLabels,
+    next: 'Próxima fecha',
+    related: [
+      { eyebrow: 'Cada semana', title: 'Horarios de misa', cta: 'Ver horarios', route: 'horarios' },
+      {
+        eyebrow: 'La Semana Mayor',
+        title: 'Semana Santa',
+        cta: 'Descubrir',
+        route: 'semanaSanta',
+      },
+      { eyebrow: 'Conciertos', title: 'Música sacra', cta: 'Ver más', route: 'musica' },
+    ] as { eyebrow: string; title: string; cta: string; route: RouteKey }[],
+  },
+
+  en: {
+    title: 'Calendar of celebrations',
+    description:
+      'Calendar of celebrations at the Churches of the Casco Antiguo of Panama: patronal feasts, processions, Holy Week, Corpus Christi and Christmas.',
+    hero: {
+      crumb: 'Calendar',
+      eyebrow: 'Calendar of celebrations',
+      title: 'A year',
+      titleEm: 'of faith and tradition',
+      intro:
+        'Patronal feasts, Holy Week, Corpus Christi and Christmas in the churches of the Casco Antiguo.',
+      alt: 'Candlelit procession along a street in the Casco Antiguo, seen from a balcony',
+    },
+    calendar: { eyebrow: 'Every year', title: 'Liturgical', titleEm: 'calendar' },
+    processions: {
+      label: 'Feasts with a procession',
+      before: `Every year, ${processionCount} feasts are celebrated with a procession through the streets of the Casco Antiguo, and all of them set out at ${time}. In the calendar they are marked as `,
+      after: '. Join us.',
+    },
+    movable: {
+      id: 'movable-feasts',
+      nav: 'Movable feasts',
+      eyebrow: 'Dates that change every year',
+      title: 'Holy Week',
+      titleEm: 'and movable feasts',
+      text: 'They depend on Easter Sunday, which falls between March 22 and April 25.',
+      note: 'In {year}, Easter Sunday falls on {date}.',
+    },
+    about: {
+      title: 'About these dates',
+      before:
+        'Dates follow the liturgical calendar and the patronal feasts of each church. Times for special Masses, processions and concerts are announced on our Instagram ',
+      after: '.',
+    },
+    labels: {
+      everywhere: 'Churches of the Casco Antiguo',
+      procession: 'Procession',
+      book: 'Book',
+      between: 'Between',
+      and: 'and',
+      pages: { semanaSanta: 'Holy Week in the Casco Antiguo' },
+    } satisfies AgendaLabels,
+    next: 'Next date',
+    related: [
+      { eyebrow: 'Every week', title: 'Mass times', cta: 'See times', route: 'horarios' },
+      { eyebrow: 'Processions', title: 'Holy Week', cta: 'Discover', route: 'semanaSanta' },
+      { eyebrow: 'Concerts', title: 'Sacred music', cta: 'Learn more', route: 'musica' },
+    ] as { eyebrow: string; title: string; cta: string; route: RouteKey }[],
+  },
+} as const;
+
+const c = content[lang];
+
+/** Fiestas de fecha fija agrupadas por mes (solo los meses que tienen alguna) */
+const months = monthNames[lang].long
+  .map((name, index) => ({
+    id: name.toLowerCase(),
+    name,
+    events: fixedEvents.filter((event) => event.month === index + 1).sort((a, b) => a.day - b.day),
+  }))
+  .filter((month) => month.events.length > 0);
+---
+
+<BaseLayout lang={lang} route="agenda" title={c.title} description={c.description}>
+  <PageHero
+    lang={lang}
+    section="nav.liturgia"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    focus="48% 50%"
+    cue={t('hero.cue')}
+    compact
+  />
+
+  <SubNav
+    label={t('a11y.sections')}
+    class=""
+    items={[
+      ...months.map((month) => ({ id: month.id, label: month.name })),
+      { id: c.movable.id, label: c.movable.nav },
+    ]}
+  />
+
+  <div data-agenda data-months={JSON.stringify(monthNames[lang].short)} data-next-label={c.next}>
+    <!-- 01 · Calendario de fecha fija -->
+    <section class="pt-16 pb-16 md:pt-24 md:pb-20">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <SectionHeading
+          n="01"
+          eyebrow={c.calendar.eyebrow}
+          title={c.calendar.title}
+          titleEm={c.calendar.titleEm}
+          class="mb-8"
+        />
+
+        <div
+          class="bg-stone mb-12 grid grid-cols-1 items-center gap-4 border-l-[3px] border-crimson p-6 sm:grid-cols-[auto_1fr] sm:gap-10 md:p-8"
+          data-reveal="2"
+        >
+          <div>
+            <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-crimson uppercase">
+              {c.processions.label}
+            </p>
+            <p class="font-display text-5xl leading-none font-bold whitespace-nowrap md:text-6xl">
+              {time}
+            </p>
+          </div>
+          <p class="leading-relaxed text-gray-700">
+            {c.processions.before}
+            <span class="font-semibold text-crimson">
+              {c.labels.procession} {time}
+            </span>
+            {c.processions.after}
+          </p>
+        </div>
+
+        {months.map((month) => (
+          <div id={month.id}>
+            <h3 class="font-display mt-2 mb-4 border-b border-gray-200 py-3 text-2xl font-bold md:text-3xl">
+              {month.name}
+            </h3>
+            <ol class="mb-10 space-y-3">
+              {month.events.map((event) => (
+                <AgendaEvent lang={lang} event={event} labels={c.labels} as="h4" />
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- 02 · Semana Santa y fiestas móviles -->
+    <section id={c.movable.id} class="bg-stone band-tint border-y border-gray-200 py-16 md:py-24">
+      <div class="mx-auto max-w-5xl px-5 sm:px-8">
+        <div class="mb-10">
+          <SectionHeading
+            n="02"
+            eyebrow={c.movable.eyebrow}
+            title={c.movable.title}
+            titleEm={c.movable.titleEm}
+            class="mb-4"
+          />
+          <p class="max-w-2xl leading-relaxed text-gray-600" data-reveal="2">
+            {c.movable.text}
+          </p>
+          <p
+            class="mt-2 max-w-2xl font-semibold text-navy"
+            data-easter-note
+            data-template={c.movable.note}
+            hidden
+          ></p>
+        </div>
+        <ol class="space-y-3">
+          {movableEvents.map((event) => (
+            <AgendaEvent lang={lang} event={event} labels={c.labels} />
+          ))}
+        </ol>
+
+        <div class="mt-12 border-l-[3px] border-crimson bg-white p-6 md:p-7">
+          <p class="mb-1 font-semibold">{c.about.title}</p>
+          <p class="text-sm leading-relaxed text-gray-600">
+            {c.about.before}
+            <a
+              href={social.instagram}
+              target="_blank"
+              rel="noopener"
+              class="font-semibold text-crimson"
+            >
+              {social.instagramHandle}
+            </a>
+            {c.about.after}
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Páginas relacionadas -->
+  <section class="band-dark py-16 md:py-20">
+    <ul class="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 sm:px-8 md:grid-cols-3">
+      {c.related.map((item, i) => (
+        <li data-reveal={String(i)}>
+          <a
+            href={routePath(item.route, lang)}
+            class="group block h-full border border-white/15 p-7 transition-colors hover:border-white/50"
+          >
+            <p class="eyebrow eyebrow-light mb-3">{item.eyebrow}</p>
+            <p class="font-display mb-5 text-3xl font-bold text-white">{item.title}</p>
+            <span class="link-arrow text-white!">
+              {item.cta}
+              <Icon name="arrow-right" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/agenda';
+</script>

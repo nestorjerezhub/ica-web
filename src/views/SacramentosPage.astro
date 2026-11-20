@@ -1,0 +1,479 @@
+---
+/**
+ * Sacramentos y servicios parroquiales, en español o inglés.
+ * La usan src/pages/sacramentos.astro y src/pages/en/sacraments.astro.
+ *
+ * Los requisitos de cada sacramento están en "content". Los teléfonos salen
+ * de src/data/site.ts y el horario de la secretaría, de src/data/schedule.ts.
+ * Las anclas (#servicios, #bautismo…) son las mismas en los dos idiomas: el
+ * menú enlaza a #servicios.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import MobileCta from '../components/page/MobileCta.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import SubNav from '../components/page/SubNav.astro';
+import { formatRange, officeHours } from '../data/schedule';
+import { contact, mapsUrl, places, whatsappShareUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/churches/merced/nave.jpeg';
+import massPhoto from '../assets/sacramentos/comunidad.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Un requisito: texto, aclaración opcional en gris y nota debajo */
+interface Requirement {
+  text: string;
+  aside?: string;
+  note?: string;
+}
+
+interface Sacrament {
+  id: string;
+  name: string;
+  /** Periodo de inscripción */
+  enrollment?: string;
+  requirements: Requirement[];
+  donation?: { label: string; amounts: string[] };
+  /** Cifras destacadas (testigos del matrimonio) */
+  figures?: { value: string; text: string }[];
+}
+
+const weekdays = `${officeHours.weekdays.days[lang]}, ${formatRange(officeHours.weekdays, lang)}`;
+const saturday = `${officeHours.saturday.days[lang]}, ${formatRange(officeHours.saturday, lang)}`;
+
+const content = {
+  es: {
+    title: 'Sacramentos y servicios parroquiales',
+    description:
+      'Requisitos para Bautismo, Primera Comunión, Confirmación y Matrimonio en la Parroquia Nuestra Señora de la Merced, Casco Antiguo de Panamá.',
+    hero: {
+      crumb: 'Sacramentos',
+      eyebrow: 'Parroquia Nuestra Señora de la Merced',
+      title: 'Sacramentos',
+      intro:
+        'Bautismo, Primera Comunión, Confirmación y Matrimonio. Prepara tus documentos antes de acudir a la secretaría parroquial.',
+      alt: 'Misa en la Iglesia Nuestra Señora de la Merced, vista desde el coro',
+    },
+    subnav: { servicios: 'Secretaría' },
+    office: {
+      eyebrow: 'Servicios parroquiales',
+      title: 'La secretaría',
+      titleEm: 'de la parroquia',
+      before: 'Toda solicitud debe tramitarse ',
+      strong: 'presencialmente',
+      after:
+        ' en la oficina de secretaría de la Parroquia Nuestra Señora de la Merced. Para tu orientación, aquí encontrarás los requisitos de cada sacramento.',
+      where: {
+        label: 'Dónde',
+        place: 'Iglesia Nuestra Señora de la Merced',
+        text: 'Oficinas parroquiales, Casco Antiguo',
+      },
+      hoursLabel: 'Horario de atención',
+    },
+    card: {
+      eyebrow: 'Sacramento',
+      share: 'Compartir lista por WhatsApp',
+      sharedFrom: 'Parroquia Nuestra Señora de la Merced, Casco Antiguo',
+      sharedFooter: 'Trámite presencial en la secretaría parroquial',
+      requirementsFor: 'Requisitos para',
+      phone: 'Teléfono',
+    },
+    sacraments: [
+      {
+        id: 'bautismo',
+        name: 'Bautismo',
+        requirements: [
+          { text: 'Copia del certificado de nacimiento del niño o niña a bautizar' },
+          { text: 'Copia del certificado de nacimiento de la mamá' },
+          { text: 'Copia del certificado de nacimiento del papá' },
+          { text: 'Copia de la cédula de la madrina' },
+          { text: 'Copia de la cédula del padrino' },
+        ],
+      },
+      {
+        id: 'primera-comunion',
+        name: 'Primera Comunión',
+        enrollment: 'Inscripciones en febrero y marzo',
+        requirements: [
+          { text: 'Copia del certificado de nacimiento' },
+          { text: 'Copia del certificado de bautismo' },
+        ],
+        donation: { label: 'Donativos', amounts: ['B/. 15.00', 'B/. 30.00'] },
+      },
+      {
+        id: 'confirmacion',
+        name: 'Confirmación',
+        enrollment: 'Inscripciones en febrero y marzo',
+        requirements: [
+          { text: 'Copia del certificado de nacimiento' },
+          { text: 'Copia del certificado de bautismo' },
+        ],
+        donation: { label: 'Donativo', amounts: ['B/. 15.00'] },
+      },
+      {
+        id: 'matrimonio',
+        name: 'Matrimonio',
+        requirements: [
+          {
+            text: 'Partida de bautismo actualizada de ambos contrayentes',
+            note: 'Si eres extranjero, toda la documentación debe pasar por la Cancillería de tu país de origen y, al llegar a Panamá, legalizarse en la Arquidiócesis.',
+          },
+          { text: 'Certificado de nacimiento de ambos contrayentes' },
+          { text: 'Certificado de constancia de matrimonio civil' },
+          { text: 'Certificado de catequesis prematrimonial' },
+          { text: 'Permiso de la parroquia a la que pertenecen el novio o la novia' },
+          { text: 'Certificado de Primera Comunión', aside: '(no indispensable)' },
+          { text: 'Certificado de Confirmación', aside: '(no indispensable)' },
+        ],
+        figures: [
+          {
+            value: '2',
+            text: 'Testigos de la novia para el expediente, preferiblemente familiares',
+          },
+          {
+            value: '2',
+            text: 'Testigos del novio para el expediente, preferiblemente familiares',
+          },
+          { value: '2', text: 'Testigos para el día de la boda' },
+        ],
+      },
+    ] as Sacrament[],
+    joiner: 'y',
+    mass: { eyebrow: 'Liturgia', title: 'Horarios de misa', cta: 'Ver horarios' },
+    mobile: { call: 'Llamar' },
+  },
+
+  en: {
+    title: 'Sacraments and parish services',
+    description:
+      'Requirements for Baptism, First Communion, Confirmation and Marriage at the Parish of Our Lady of Mercy (La Merced) in the Casco Antiguo of Panama.',
+    hero: {
+      crumb: 'Sacraments',
+      eyebrow: 'Parish of Our Lady of Mercy',
+      title: 'Sacraments',
+      intro:
+        'Baptism, First Communion, Confirmation and Marriage. Have your documents ready before you visit the parish office.',
+      alt: 'Mass at the Church of Our Lady of Mercy, seen from the choir loft',
+    },
+    subnav: { servicios: 'Parish office' },
+    office: {
+      eyebrow: 'Parish services',
+      title: 'The parish',
+      titleEm: 'office',
+      before: 'All requests must be made ',
+      strong: 'in person',
+      after:
+        ' at the office of the Parish of Our Lady of Mercy (La Merced). For your guidance, here are the requirements for each sacrament.',
+      where: {
+        label: 'Where',
+        place: 'Church of Our Lady of Mercy',
+        text: 'Parish offices, Casco Antiguo',
+      },
+      hoursLabel: 'Office hours',
+    },
+    card: {
+      eyebrow: 'Sacrament',
+      share: 'Share the list on WhatsApp',
+      sharedFrom: 'Parish of Our Lady of Mercy (La Merced), Casco Antiguo',
+      sharedFooter: 'Applications are made in person at the parish office',
+      requirementsFor: 'Requirements for',
+      phone: 'Phone',
+    },
+    sacraments: [
+      {
+        id: 'bautismo',
+        name: 'Baptism',
+        requirements: [
+          { text: 'Copy of the birth certificate of the child to be baptized' },
+          { text: 'Copy of the mother’s birth certificate' },
+          { text: 'Copy of the father’s birth certificate' },
+          { text: 'Copy of the godmother’s ID card (cédula)' },
+          { text: 'Copy of the godfather’s ID card (cédula)' },
+        ],
+      },
+      {
+        id: 'primera-comunion',
+        name: 'First Communion',
+        enrollment: 'Enrollment in February and March',
+        requirements: [
+          { text: 'Copy of the birth certificate' },
+          { text: 'Copy of the baptism certificate' },
+        ],
+        donation: { label: 'Donations', amounts: ['B/. 15.00', 'B/. 30.00'] },
+      },
+      {
+        id: 'confirmacion',
+        name: 'Confirmation',
+        enrollment: 'Enrollment in February and March',
+        requirements: [
+          { text: 'Copy of the birth certificate' },
+          { text: 'Copy of the baptism certificate' },
+        ],
+        donation: { label: 'Donation', amounts: ['B/. 15.00'] },
+      },
+      {
+        id: 'matrimonio',
+        name: 'Marriage',
+        requirements: [
+          {
+            text: 'Updated baptism record for both bride and groom',
+            note: 'If you are a foreign national, all documents must be processed by the Ministry of Foreign Affairs of your home country and, once in Panama, legalized by the Archdiocese.',
+          },
+          { text: 'Birth certificate for both bride and groom' },
+          { text: 'Civil marriage certificate' },
+          { text: 'Marriage preparation course certificate' },
+          { text: 'Permission from the parish to which the bride or groom belongs' },
+          { text: 'First Communion certificate', aside: '(optional)' },
+          { text: 'Confirmation certificate', aside: '(optional)' },
+        ],
+        figures: [
+          {
+            value: '2',
+            text: 'Witnesses for the bride for the marriage file, preferably relatives',
+          },
+          {
+            value: '2',
+            text: 'Witnesses for the groom for the marriage file, preferably relatives',
+          },
+          { value: '2', text: 'Witnesses for the wedding day' },
+        ],
+      },
+    ] as Sacrament[],
+    joiner: 'and',
+    mass: { eyebrow: 'Liturgy', title: 'Mass times', cta: 'See times' },
+    mobile: { call: 'Call' },
+  },
+} as const;
+
+const c = content[lang];
+const directions = mapsUrl(places.merced);
+const phoneHref = `tel:${contact.phone.link}`;
+
+/** Texto que se comparte por WhatsApp: requisitos, horario y teléfono de la secretaría */
+function shareText(sacrament: Sacrament): string {
+  const lines = [
+    `${c.card.requirementsFor} ${sacrament.name}`,
+    c.card.sharedFrom,
+    '',
+    ...sacrament.requirements.map(
+      (item) =>
+        `- ${item.text}${item.aside ? ` ${item.aside}` : ''}${item.note ? `. ${item.note}` : ''}`,
+    ),
+    ...(sacrament.figures ?? []).map((figure) => `- ${figure.value} · ${figure.text}`),
+    '',
+    `${c.card.sharedFooter}.`,
+    `${c.office.hoursLabel}:`,
+    weekdays,
+    saturday,
+    `${c.card.phone}: ${contact.phone.display}`,
+  ];
+  return lines.join('\n');
+}
+---
+
+<BaseLayout
+  lang={lang}
+  route="sacramentos"
+  title={c.title}
+  description={c.description}
+  accent="#8a1525"
+>
+  <PageHero
+    lang={lang}
+    section="nav.liturgia"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    cue={t('hero.cue')}
+    compact
+  />
+
+  <SubNav
+    label={t('a11y.sections')}
+    class=""
+    items={[
+      { id: 'servicios', label: c.subnav.servicios },
+      ...c.sacraments.map((sacrament) => ({ id: sacrament.id, label: sacrament.name })),
+    ]}
+  />
+
+  <!-- 01 · Secretaría parroquial -->
+  <section id="servicios" class="py-16 md:py-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <SectionHeading
+          n="01"
+          eyebrow={c.office.eyebrow}
+          title={c.office.title}
+          titleEm={c.office.titleEm}
+          class="mb-6"
+        />
+        <p class="leading-relaxed text-gray-700" data-reveal="2">
+          {c.office.before}
+          <strong>{c.office.strong}</strong>
+          {c.office.after}
+        </p>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal="2">
+        <div class="band-navy grid grid-cols-1 gap-8 p-7 text-white sm:grid-cols-2 md:p-10">
+          <div>
+            <p class="mb-3 text-[10.5px] font-bold tracking-[.25em] text-white/60 uppercase">
+              {c.office.where.label}
+            </p>
+            <p class="font-display mb-2 text-2xl leading-tight font-bold">{c.office.where.place}</p>
+            <p class="text-sm text-white/70">{c.office.where.text}</p>
+            <a
+              href={directions}
+              target="_blank"
+              rel="noopener"
+              class="link-arrow mt-4 text-[#e8613a]!"
+            >
+              {t('church.directions')}
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+          <div>
+            <p class="mb-3 text-[10.5px] font-bold tracking-[.25em] text-white/60 uppercase">
+              {c.office.hoursLabel}
+            </p>
+            <p class="font-display mb-2 text-2xl leading-tight font-bold">
+              {officeHours.weekdays.days[lang]}
+            </p>
+            <p class="text-sm text-white/70">{formatRange(officeHours.weekdays, lang)}</p>
+            <p class="text-sm text-white/70">
+              {officeHours.saturday.days[lang]} · {formatRange(officeHours.saturday, lang)}
+            </p>
+            <p class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              <a href={phoneHref} class="font-semibold text-white hover:text-[#e8613a]">
+                {contact.phone.display}
+              </a>
+              {contact.phonesExtra.map((phone) => (
+                <a href={`tel:${phone.link}`} class="text-white/75 hover:text-[#e8613a]">
+                  {phone.display}
+                </a>
+              ))}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requisitos de cada sacramento -->
+  <section class="bg-stone band-tint border-t border-gray-200 py-16 md:py-24">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-6 px-5 sm:px-8 lg:grid-cols-2 lg:gap-8">
+      {c.sacraments.map((sacrament, i) => (
+        <article
+          id={sacrament.id}
+          class:list={[
+            'border border-gray-200 bg-white p-7 md:p-9',
+            sacrament.figures && 'lg:row-span-2',
+          ]}
+          data-reveal={String(i % 2)}
+        >
+          <p class="eyebrow mb-2">{c.card.eyebrow}</p>
+          <h2 class="font-display mb-6 text-4xl leading-none font-bold">{sacrament.name}</h2>
+
+          {sacrament.enrollment && (
+            <p class="mb-4 inline-flex items-center gap-2 bg-[#fbf3f4] px-3 py-2 text-[11px] font-bold tracking-[.16em] text-[#8a1525] uppercase">
+              <Icon name="calendar" class="h-4 w-4" />
+              {sacrament.enrollment}
+            </p>
+          )}
+
+          <ul class="checklist">
+            {sacrament.requirements.map((item) => (
+              <li>
+                {item.text}
+                {item.aside && <span class="text-gray-500"> {item.aside}</span>}
+                {item.note && <span class="mt-1 block text-xs text-gray-500">{item.note}</span>}
+              </li>
+            ))}
+          </ul>
+
+          {sacrament.donation && (
+            <p class="mt-5 border-t border-gray-200 pt-5 text-sm text-gray-600">
+              {sacrament.donation.label}:{' '}
+              {sacrament.donation.amounts.map((amount, n) => (
+                <>
+                  {n > 0 && ` ${c.joiner} `}
+                  <strong class="text-navy">{amount}</strong>
+                </>
+              ))}
+            </p>
+          )}
+
+          {sacrament.figures && (
+            <dl class="mt-7 grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 sm:grid-cols-3">
+              {sacrament.figures.map((figure) => (
+                <div class="flex flex-col-reverse justify-end bg-[#faf7f5] p-4">
+                  <dt class="mt-2 text-xs leading-snug text-gray-600">{figure.text}</dt>
+                  <dd class="font-display text-3xl leading-none font-bold text-[#8a1525]">
+                    {figure.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <a
+            href={whatsappShareUrl(shareText(sacrament))}
+            target="_blank"
+            rel="noopener"
+            class="link-arrow mt-7"
+          >
+            <Icon name="whatsapp" />
+            {c.card.share}
+          </a>
+        </article>
+      ))}
+
+      <!-- Enlace a los horarios de misa -->
+      <a
+        href={routePath('horarios', lang, 'misas')}
+        class="group relative flex min-h-[260px] items-end overflow-hidden text-white"
+        data-reveal="2"
+      >
+        <div class="card-media absolute inset-0">
+          <Image
+            src={massPhoto}
+            alt=""
+            widths={[480, 720]}
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
+        </div>
+        <div class="absolute inset-0 bg-linear-to-t from-black/90 to-black/10 to-70%"></div>
+        <div class="relative p-7">
+          <p class="eyebrow eyebrow-light mb-2">{c.mass.eyebrow}</p>
+          <p class="font-display mb-3 text-3xl leading-none font-bold">{c.mass.title}</p>
+          <span class="link-arrow text-white!">
+            {c.mass.cta}
+            <Icon name="arrow-right" />
+          </span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <MobileCta
+    slot="after-footer"
+    lang={lang}
+    primary={{ href: directions, label: t('church.directions'), external: true }}
+    secondary={{ kind: 'link', href: phoneHref, label: c.mobile.call }}
+  />
+</BaseLayout>

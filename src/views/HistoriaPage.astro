@@ -13,6 +13,7 @@ import SectionHeading from '../components/page/SectionHeading.astro';
 import SubNav from '../components/page/SubNav.astro';
 import Timeline from '../components/page/Timeline.astro';
 import { churchCards } from '../data/churches';
+import { formatRange, visitHours } from '../data/schedule';
 import { contact, docs, mailtoUrl } from '../data/site';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
@@ -183,8 +184,8 @@ const content = {
         'Realizada en colaboración con el Centro de Investigaciones Históricas, Antropológicas y Culturales AIP y la Embajada de España.',
       whereLabel: 'Dónde y cuándo',
       place: 'Catedral Basílica Santa María la Antigua',
-      days: 'Lunes a domingo',
-      hours: '7:00 a.m. a 7:00 p.m.',
+      days: visitHours.catedral.days.es,
+      hours: formatRange(visitHours.catedral, 'es'),
       cta: 'Conocer la Catedral',
     },
     archive: {
@@ -195,7 +196,11 @@ const content = {
       latin: 'Archivum Arcidiocesanum Historicum · Panamá',
       text: 'El Archivo Histórico de la Arquidiócesis de Panamá tiene su sede en el Oratorio San Felipe Neri. La consulta se realiza con cita previa.',
       seat: { label: 'Sede', value: 'Oratorio San Felipe Neri' },
-      hours: { label: 'Consulta', days: 'Martes a jueves', time: '9:00 a.m. a 5:00 p.m.' },
+      hours: {
+        label: 'Consulta',
+        days: visitHours.archive.days.es,
+        time: formatRange(visitHours.archive, 'es'),
+      },
       appointment: { label: 'Cita previa', subject: 'Cita Archivo Histórico Arquidiocesano' },
     },
     map: {
@@ -347,8 +352,8 @@ const content = {
         'Created in collaboration with the AIP Center for Historical, Anthropological and Cultural Research and the Embassy of Spain.',
       whereLabel: 'Where and when',
       place: 'Cathedral Basilica of Santa María la Antigua',
-      days: 'Monday to Sunday',
-      hours: '7:00 a.m. to 7:00 p.m.',
+      days: visitHours.catedral.days.en,
+      hours: formatRange(visitHours.catedral, 'en'),
       cta: 'Discover the Cathedral',
     },
     archive: {
@@ -361,8 +366,8 @@ const content = {
       seat: { label: 'Location', value: 'San Felipe Neri Oratory' },
       hours: {
         label: 'Research hours',
-        days: 'Tuesday to Thursday',
-        time: '9:00 a.m. to 5:00 p.m.',
+        days: visitHours.archive.days.en,
+        time: formatRange(visitHours.archive, 'en'),
       },
       appointment: {
         label: 'Appointments',

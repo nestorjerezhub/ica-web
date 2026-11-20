@@ -1,0 +1,326 @@
+---
+/**
+ * Horarios de misa, de visita y de oficina, en español o inglés.
+ * La usan src/pages/horarios.astro y src/pages/en/schedule.astro.
+ *
+ * Las horas no se escriben aquí: están en src/data/schedule.ts.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { getChurch } from '../data/churches';
+import {
+  formatRange,
+  formatTime,
+  massTimes,
+  officeHours,
+  visitHours,
+  type OpeningHours,
+} from '../data/schedule';
+import { social } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/visitas/interior-fieles-2.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Color de la página de Historia, para el Archivo Histórico */
+const historyColor = '#1a5a6a';
+
+interface VisitTile {
+  place: string;
+  hours: OpeningHours;
+  note: string;
+  cta: string;
+  href: string;
+  color: string;
+}
+
+const content = {
+  es: {
+    title: 'Horarios de misa y visita',
+    description:
+      'Horarios de misa de la Merced y la Catedral Basílica, y de visita del Mirador, la Catedral, las oficinas parroquiales y el Archivo Histórico del Casco Antiguo.',
+    hero: {
+      crumb: 'Horarios',
+      eyebrow: 'Misas · Visitas · Oficinas',
+      title: 'Horarios',
+      intro: 'Todo lo que necesitas para planificar tu misa o tu visita.',
+      alt: 'Fieles reunidos en el interior de una iglesia del Casco Antiguo',
+    },
+    masses: {
+      eyebrow: 'Horario de misas',
+      title: 'Celebra',
+      titleEm: 'con nosotros',
+      link: 'Conocer la iglesia',
+      noteBefore:
+        'Los horarios pueden variar en festividades y durante la Semana Santa. Los cambios se anuncian en ',
+      noteAfter: '.',
+    },
+    visits: {
+      eyebrow: 'Visitas y oficinas',
+      title: 'Cuándo',
+      titleEm: 'visitarnos',
+      tiles: [
+        {
+          place: 'Mirador San Francisco',
+          hours: visitHours.mirador,
+          note: visitHours.mirador.days.es,
+          cta: 'Ver mirador',
+          href: routePath('mirador', 'es'),
+          color: getChurch('san-francisco').color,
+        },
+        {
+          place: 'Catedral Basílica',
+          hours: visitHours.catedral,
+          note: `${visitHours.catedral.days.es} · Exposición Nova Civitas`,
+          cta: 'Ver catedral',
+          href: routePath('catedral', 'es'),
+          color: getChurch('catedral').color,
+        },
+        {
+          place: 'Oficinas parroquiales',
+          hours: officeHours.weekdays,
+          note: `${officeHours.weekdays.days.es} · Sábados de ${formatRange(officeHours.saturday, 'es')} · Iglesia de la Merced`,
+          cta: 'Sacramentos',
+          href: routePath('sacramentos', 'es', 'servicios'),
+          color: getChurch('merced').color,
+        },
+        {
+          place: 'Archivo Histórico',
+          hours: visitHours.archive,
+          note: `${visitHours.archive.days.es} · Con cita previa`,
+          cta: 'Ver archivo',
+          href: routePath('historia', 'es', 'archivo'),
+          color: historyColor,
+        },
+      ] as VisitTile[],
+    },
+    closing: {
+      text: '¿Buscas fiestas patronales, Semana Santa o Corpus Christi?',
+      agenda: 'Ver agenda',
+      visits: 'Visitas guiadas',
+    },
+  },
+
+  en: {
+    title: 'Mass and visiting times',
+    description:
+      'Mass times at La Merced and the Cathedral Basilica, and visiting hours for the Lookout, the Cathedral, the parish offices and the Historical Archive of the Casco Antiguo.',
+    hero: {
+      crumb: 'Schedule',
+      eyebrow: 'Masses · Visits · Offices',
+      title: 'Schedule',
+      intro: 'Everything you need to plan your Mass or your visit.',
+      alt: 'Worshippers gathered inside a church in the Casco Antiguo',
+    },
+    masses: {
+      eyebrow: 'Mass times',
+      title: 'Celebrate',
+      titleEm: 'with us',
+      link: 'About the church',
+      noteBefore: 'Times may change on feast days and during Holy Week. Changes are announced on ',
+      noteAfter: '.',
+    },
+    visits: {
+      eyebrow: 'Visits and offices',
+      title: 'When',
+      titleEm: 'to visit',
+      tiles: [
+        {
+          place: 'San Francisco Lookout',
+          hours: visitHours.mirador,
+          note: visitHours.mirador.days.en,
+          cta: 'See the lookout',
+          href: routePath('mirador', 'en'),
+          color: getChurch('san-francisco').color,
+        },
+        {
+          place: 'Cathedral Basilica',
+          hours: visitHours.catedral,
+          note: `${visitHours.catedral.days.en} · Nova Civitas exhibition`,
+          cta: 'See the cathedral',
+          href: routePath('catedral', 'en'),
+          color: getChurch('catedral').color,
+        },
+        {
+          place: 'Parish offices',
+          hours: officeHours.weekdays,
+          note: `${officeHours.weekdays.days.en} · Saturdays from ${formatRange(officeHours.saturday, 'en')} · La Merced Church`,
+          cta: 'Sacraments',
+          href: routePath('sacramentos', 'en', 'servicios'),
+          color: getChurch('merced').color,
+        },
+        {
+          place: 'Historical Archive',
+          hours: visitHours.archive,
+          note: `${visitHours.archive.days.en} · By appointment`,
+          cta: 'See the archive',
+          href: routePath('historia', 'en', 'archivo'),
+          color: historyColor,
+        },
+      ] as VisitTile[],
+    },
+    closing: {
+      text: 'Looking for patronal feasts, Holy Week or Corpus Christi?',
+      agenda: 'See the calendar',
+      visits: 'Guided tours',
+    },
+  },
+} as const;
+
+const c = content[lang];
+
+/** Misas de cada iglesia, con su nombre, escudo y página */
+const masses = massTimes.map((schedule) => ({ ...schedule, church: getChurch(schedule.church) }));
+---
+
+<BaseLayout
+  lang={lang}
+  route="horarios"
+  title={c.title}
+  description={c.description}
+  accent="#7a1520"
+>
+  <PageHero
+    lang={lang}
+    section="nav.liturgia"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    cue={t('hero.cue')}
+    compact
+  />
+
+  <!-- 01 · Misas -->
+  <section id="misas" class="py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeading
+        n="01"
+        eyebrow={c.masses.eyebrow}
+        title={c.masses.title}
+        titleEm={c.masses.titleEm}
+        class="mb-10"
+      />
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {masses.map((schedule, i) => (
+          <article
+            class="border border-t-[3px] border-gray-200 bg-white p-7 md:p-9"
+            style={`border-top-color: ${schedule.church.color}`}
+            data-reveal={String(i)}
+          >
+            <div class="mb-6 flex items-center gap-4">
+              <Image src={schedule.church.crest} alt="" class="h-14 w-auto" />
+              <div>
+                <p class="eyebrow mb-1" style={`color: ${schedule.church.color}`}>
+                  {schedule.label[lang]}
+                </p>
+                <h3 class="font-display text-2xl leading-tight font-bold">
+                  {schedule.church.name[lang]}
+                </h3>
+              </div>
+            </div>
+            <dl class="divide-y divide-gray-200 border-y border-gray-200">
+              {schedule.rows.map((row) => (
+                <div class="flex justify-between gap-6 py-4">
+                  <dt class="font-semibold">{row.days[lang]}</dt>
+                  <dd class="tabular flex flex-wrap justify-end gap-x-3 gap-y-1 text-right">
+                    {row.times.map((time) => (
+                      <span class="whitespace-nowrap">{formatTime(time, lang)}</span>
+                    ))}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {schedule.church.route && (
+              <a
+                href={routePath(schedule.church.route, lang)}
+                class="link-arrow mt-6"
+                style={`color: ${schedule.church.color}`}
+              >
+                {c.masses.link}
+                <Icon name="arrow-right" />
+              </a>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="mt-6 text-sm text-gray-600" data-reveal>
+        {c.masses.noteBefore}
+        <a
+          href={social.instagram}
+          target="_blank"
+          rel="noopener"
+          class="font-semibold text-(--accent)"
+        >
+          {social.instagramHandle}
+        </a>
+        {c.masses.noteAfter}
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 · Visitas y oficinas -->
+  <section id="visitas" class="bg-stone band-tint border-y border-gray-200 py-16 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeading
+        n="02"
+        eyebrow={c.visits.eyebrow}
+        title={c.visits.title}
+        titleEm={c.visits.titleEm}
+        class="mb-12"
+      />
+      <ul class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {c.visits.tiles.map((tile, i) => (
+          <li data-reveal={String(i)}>
+            <a
+              href={tile.href}
+              class="tile group flex h-full flex-col p-7"
+              style={`--accent: ${tile.color}`}
+            >
+              <p class="eyebrow mb-4">{tile.place}</p>
+              <p class="font-display mb-2 text-4xl leading-none font-bold">
+                {formatRange(tile.hours, lang, 'short')}
+              </p>
+              <p class="mb-6 text-sm leading-relaxed text-gray-600">{tile.note}</p>
+              <span class="link-arrow mt-auto">
+                {tile.cta}
+                <Icon name="arrow-right" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Cierre: agenda y visitas -->
+  <section class="py-16 md:py-20">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
+      <p class="font-display max-w-2xl text-3xl leading-tight font-bold md:text-4xl" data-reveal>
+        {c.closing.text}
+      </p>
+      <div class="flex flex-wrap gap-3" data-reveal="1">
+        <a href={routePath('agenda', lang)} class="btn btn-primary">
+          {c.closing.agenda}
+          <Icon name="arrow-right" />
+        </a>
+        <a href={routePath('visitas', lang)} class="btn btn-outline">
+          {c.closing.visits}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
