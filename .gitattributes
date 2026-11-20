@@ -1,0 +1,15 @@
+# Guarda el texto con saltos de línea LF en el repositorio, aunque se edite en Windows
+* text=auto eol=lf
+
+# Archivos binarios: nunca convertir
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.mp4 binary
+*.webm binary
+*.pdf binary
+*.woff binary
+*.woff2 binary

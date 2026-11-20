@@ -1,0 +1,36 @@
+---
+/**
+ * Plantilla base de todas las páginas.
+ *
+ * Por ahora solo define el idioma, los estilos globales, el título y la
+ * descripción. En la Fase 2 se suman el menú, el footer, las tipografías,
+ * el favicon y las etiquetas para compartir en redes (Open Graph).
+ */
+import '../styles/global.css';
+
+interface Props {
+  /** Título de la pestaña y de Google. Se completa con el nombre del sitio. */
+  title: string;
+  /** Resumen de la página para Google (150 a 160 caracteres). */
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = `${title} · Iglesias del Casco Antiguo`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <!-- Mientras el sitio esté en construcción, Google no debe indexarlo -->
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

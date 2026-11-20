@@ -1,0 +1,39 @@
+---
+/**
+ * Página de inicio provisional (Fase 1).
+ * Solo sirve para comprobar que Astro, Tailwind y los colores de marca
+ * funcionan. En la Fase 2 se reemplaza por el home real.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const swatches = [
+  { name: 'Crimson', className: 'bg-crimson' },
+  { name: 'Catedral', className: 'bg-catedral' },
+  { name: 'San José', className: 'bg-jose' },
+  { name: 'La Merced', className: 'bg-merced' },
+  { name: 'Santo Domingo', className: 'bg-domingo' },
+  { name: 'San Francisco', className: 'bg-francisco' },
+  { name: 'San Felipe', className: 'bg-felipe' },
+];
+---
+
+<BaseLayout
+  title="En construcción"
+  description="Nuevo sitio de las Iglesias del Casco Antiguo de Panamá, en construcción."
+>
+  <main class="mx-auto max-w-3xl px-5 py-24">
+    <p class="text-crimson mb-4 text-xs font-bold tracking-[.3em] uppercase">Fase 1</p>
+    <h1 class="font-display mb-6 text-5xl font-bold">Iglesias del Casco Antiguo</h1>
+    <p class="mb-10 text-lg text-gray-600">
+      Base del proyecto lista: Astro, Tailwind y los colores de la marca.
+    </p>
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      {swatches.map((swatch) => (
+        <li class="border-stone-md border">
+          <div class:list={['h-16', swatch.className]} />
+          <p class="p-3 text-sm">{swatch.name}</p>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>
