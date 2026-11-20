@@ -28,17 +28,32 @@ Se ejecutan desde esta carpeta, en una terminal:
 
 ```text
 ica-web/
-├── public/            Archivos que se publican tal cual (favicon, PDFs, videos)
+├── public/            Archivos que se publican tal cual (favicon, imagen para redes)
 ├── src/
-│   ├── assets/        Imágenes que Astro optimiza automáticamente
-│   ├── components/    Piezas reutilizables: menú, footer, tarjetas, etc.
-│   ├── content/       Datos editables: agenda, iglesias, contactos
-│   ├── layouts/       Plantillas de página (head, menú y footer comunes)
-│   ├── pages/         Una ruta por archivo: index.astro es la portada
-│   └── styles/        Estilos globales y colores de la marca
-├── astro.config.mjs   Configuración de Astro
+│   ├── assets/        Imágenes que Astro optimiza automáticamente (logos, fotos)
+│   ├── components/    Piezas reutilizables: menú, footer, íconos, selector de idioma
+│   ├── content/       Colecciones de contenido: agenda, iglesias (Fase 3)
+│   ├── data/          Datos generales: contactos, horarios, estructura del menú
+│   ├── i18n/          Idiomas: textos de la interfaz y mapa de rutas ES/EN
+│   ├── layouts/       Plantilla base (encabezado SEO, menú y footer comunes)
+│   ├── pages/         Una ruta por archivo: index.astro es /, en/index.astro es /en/
+│   ├── scripts/       JavaScript del navegador (menú móvil, idioma)
+│   ├── styles/        Estilos globales y colores de la marca
+│   └── views/         Contenido de cada página, compartido por los dos idiomas
+├── astro.config.mjs   Configuración de Astro (dominio, idiomas)
 └── package.json       Dependencias y comandos
 ```
+
+## Idiomas
+
+- Español en la raíz (`/visitas/`) e inglés bajo `/en/` (`/en/visits/`). El mapa está en
+  `src/i18n/routes.ts`.
+- Los textos que se repiten (menú, footer, botones) están en `src/i18n/ui.ts`.
+- Cada página tiene su contenido en `src/views/` y dos archivos mínimos en `src/pages/` (uno por
+  idioma) que la llaman con `lang="es"` o `lang="en"`.
+- **Cambio automático:** en la primera visita, si el navegador no está en español, el visitante
+  pasa a la versión en inglés. Si elige un idioma en el selector ES | EN, se recuerda su elección.
+  Los buscadores no son redirigidos, para que Google indexe las dos versiones.
 
 ## Convenciones
 
@@ -47,15 +62,16 @@ ica-web/
   `font-display`, etc.). Están definidos en `src/styles/global.css`.
 - **Comentarios:** en español, cortos, explicando el porqué y no lo obvio.
 - **Textos del sitio:** sin raya larga (—); se usan paréntesis, comas o se reescribe la frase.
-- **Contenido:** los datos que cambian (agenda, horarios, contactos) van en `src/content/`, no
-  dentro del HTML.
+- **Datos:** lo que cambia (agenda, horarios, contactos) va en `src/data/` o `src/content/`, no
+  dentro del HTML. Un teléfono o correo se cambia en un solo lugar: `src/data/site.ts`.
+- **Indexación:** `indexable` en `src/data/site.ts` está en `false` hasta el lanzamiento.
 
 ## Estado
 
 El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
-2. ⏳ Plantilla, menú, footer y portada
+2. 🔄 Plantilla, menú, footer y portada (2a lista: idiomas, SEO, menú y footer; falta 2b: portada)
 3. ⏳ Contenido en datos y resto de páginas
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados

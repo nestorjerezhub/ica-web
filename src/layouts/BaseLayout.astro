@@ -2,35 +2,157 @@
 /**
  * Plantilla base de todas las páginas.
  *
- * Por ahora solo define el idioma, los estilos globales, el título y la
- * descripción. En la Fase 2 se suman el menú, el footer, las tipografías,
- * el favicon y las etiquetas para compartir en redes (Open Graph).
+ * Incluye:
+ * - Encabezado para Google y redes: título, descripción, dirección canónica,
+ *   versiones en otros idiomas (hreflang) e imagen para compartir (Open Graph).
+ * - Favicon, fuentes y estilos globales.
+ * - Cambio automático al inglés en la primera visita si el navegador no está
+ *   en español (ver el script más abajo).
+ * - Menú, contenido de la página y footer.
  */
+import '@fontsource-variable/inter';
+import '@fontsource-variable/cormorant-garamond/wght.css';
+import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '../styles/global.css';
 
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { indexable } from '../data/site';
+import { routes, type RouteKey } from '../i18n/routes';
+import { languages, type Lang } from '../i18n/ui';
+import { locales, useTranslations } from '../i18n/utils';
+
 interface Props {
-  /** Título de la pestaña y de Google. Se completa con el nombre del sitio. */
+  lang: Lang;
+  /** Clave de la página en src/i18n/routes.ts */
+  route: RouteKey;
+  /** Título de la página (sin el nombre del sitio, se agrega solo) */
   title: string;
-  /** Resumen de la página para Google (150 a 160 caracteres). */
+  /** Resumen para Google y redes, de 150 a 160 caracteres */
   description: string;
+  /** Imagen para compartir en redes (ruta dentro de public/). 1200×630 px. */
+  image?: string;
+  imageAlt?: string;
+  /** Color de acento de la página (por ejemplo, el color de cada iglesia) */
+  accent?: string;
 }
 
-const { title, description } = Astro.props;
-const fullTitle = `${title} · Iglesias del Casco Antiguo`;
+const {
+  lang,
+  route,
+  title,
+  description,
+  image = '/og-default.jpg',
+  imageAlt,
+  accent = 'var(--color-crimson)',
+} = Astro.props;
+
+const t = useTranslations(lang);
+const siteName = t('site.name');
+const fullTitle =
+  route === 'home' ? `${siteName} · ${t('footer.country')}` : `${title} · ${siteName}`;
+
+// Direcciones completas (Google y redes necesitan el dominio)
+const site = Astro.site ?? new URL('https://iglesiascascoantiguo.org');
+const canonical = new URL(routes[route][lang], site).href;
+const imageUrl = new URL(image, site).href;
+const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
+  lang: code,
+  href: new URL(routes[route][code], site).href,
+}));
+const otherLocales = (Object.keys(languages) as Lang[])
+  .filter((code) => code !== lang)
+  .map((code) => locales[code]);
+
+// Datos para el cambio automático de idioma
+const langRedirect = { pageLang: lang, enPath: routes[route].en };
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1923" />
+
+    {/*
+        Cambio automático de idioma. Solo actúa en páginas en español:
+        1. Si el visitante eligió idioma en el selector ES | EN, se respeta su elección.
+        2. Si no eligió, se mira el idioma del navegador: español se queda;
+           inglés o cualquier otro idioma pasa a la versión en inglés.
+        No actúa con buscadores, para que Google indexe ambas versiones.
+        Las páginas en inglés nunca redirigen: un enlace en inglés se abre en inglés.
+      */}
+    <script is:inline define:vars={langRedirect}>
+      (function () {
+        if (pageLang !== 'es') return;
+        if (/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)) return;
+        var saved = null;
+        try {
+          saved = localStorage.getItem('ica-lang');
+        } catch (e) {
+          return;
+        }
+        var preferred = saved;
+        if (!preferred) {
+          var prefs =
+            navigator.languages && navigator.languages.length
+              ? navigator.languages
+              : [navigator.language || 'es'];
+          preferred = 'en';
+          for (var i = 0; i < prefs.length; i++) {
+            var code = String(prefs[i]).slice(0, 2).toLowerCase();
+            if (code === 'es' || code === 'en') {
+              preferred = code;
+              break;
+            }
+          }
+        }
+        if (preferred === 'en') location.replace(enPath + location.hash);
+      })();
+    </script>
+
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <!-- Mientras el sitio esté en construcción, Google no debe indexarlo -->
-    <meta name="robots" content="noindex, nofollow" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Versiones de la página en cada idioma -->
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Al compartir en WhatsApp, Facebook, LinkedIn, X -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt ?? siteName} />
+    <meta property="og:locale" content={locales[lang]} />
+    {otherLocales.map((locale) => (
+      <meta property="og:locale:alternate" content={locale} />
+    ))}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
   </head>
-  <body>
-    <slot />
+  <body style={`--accent: ${accent}`}>
+    <SiteHeader lang={lang} route={route} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <SiteFooter lang={lang} />
   </body>
 </html>

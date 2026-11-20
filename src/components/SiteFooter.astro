@@ -1,0 +1,214 @@
+---
+/**
+ * Pie de página: franja de Marca País, enlaces por sección, contacto y redes.
+ * Los datos de contacto salen de src/data/site.ts.
+ */
+import { Image } from 'astro:assets';
+import logoVertical from '../assets/brand/logo-ica-vertical.png';
+import marcaPaisEs from '../assets/brand/marca-pais-es.png';
+import marcaPaisEn from '../assets/brand/marca-pais-en.png';
+import pattern from '../assets/brand/pattern-azulejo.webp';
+import Icon from './Icon.astro';
+import { contact, links, social, ticketsUrl } from '../data/site';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang, UIKey } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const year = new Date().getFullYear();
+const marcaPais = lang === 'en' ? marcaPaisEn : marcaPaisEs;
+
+interface FooterLink {
+  label: UIKey;
+  route?: RouteKey;
+  href?: string;
+}
+
+const columns: { title: UIKey; links: FooterLink[] }[] = [
+  {
+    title: 'footer.visit',
+    links: [
+      { label: 'footer.visitas', route: 'visitas' },
+      { label: 'nav.mirador', route: 'mirador' },
+      { label: 'footer.museoMerced', route: 'museoMerced' },
+      { label: 'nav.semanaSanta', route: 'semanaSanta' },
+      { label: 'footer.historia', route: 'historia' },
+      { label: 'cta.tickets', href: ticketsUrl[lang] },
+    ],
+  },
+  {
+    title: 'footer.churches',
+    links: [
+      { label: 'nav.catedral', route: 'catedral' },
+      { label: 'footer.merced', route: 'merced' },
+      { label: 'nav.sanJose', route: 'sanJose' },
+      { label: 'nav.santoDomingo', route: 'santoDomingo' },
+      { label: 'nav.sanFrancisco', route: 'sanFrancisco' },
+      { label: 'nav.sanFelipe', route: 'sanFelipe' },
+    ],
+  },
+  {
+    title: 'footer.community',
+    links: [
+      { label: 'nav.horarios', route: 'horarios' },
+      { label: 'nav.agenda', route: 'agenda' },
+      { label: 'nav.sacramentos', route: 'sacramentos' },
+      { label: 'nav.educacion', route: 'educacion' },
+      { label: 'nav.conservacion', route: 'conservacion' },
+      { label: 'nav.musica', route: 'musica' },
+    ],
+  },
+];
+
+const socialButton =
+  'flex h-11 w-11 items-center justify-center border border-white/15 text-white/55 transition-colors';
+---
+
+<footer>
+  <!-- Franja de Marca País -->
+  <div class="flex items-center justify-center border-t border-gray-200 bg-white px-6 py-7">
+    <a
+      href={links.countryBrand}
+      target="_blank"
+      rel="noopener"
+      class="opacity-90 transition-opacity hover:opacity-100"
+    >
+      <Image src={marcaPais} alt={t('footer.countryBrand')} class="h-14 w-auto md:h-[72px]" />
+    </a>
+  </div>
+
+  <div class="relative overflow-hidden bg-[#080808]">
+    <!-- Fondo de azulejo con degradado -->
+    <div
+      class="pointer-events-none absolute inset-0 opacity-80 mix-blend-screen"
+      style={`background: url('${pattern.src}') center / 520px auto repeat;`}
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-0 bg-linear-to-b from-[#080808]/35 to-[#080808]/92 to-70%"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-6 pt-14 pb-10">
+      <div class="mb-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-12">
+        <!-- Marca y redes -->
+        <div class="col-span-2 lg:col-span-3">
+          <Image src={logoVertical} alt={t('site.name')} class="-ml-2 mb-3 h-28 w-auto" />
+          <p class="mb-6 max-w-xs text-sm leading-relaxed text-white/45">{t('site.tagline')}</p>
+          <div class="flex items-center gap-2.5">
+            <a
+              href={`https://wa.me/${contact.whatsapp.link}`}
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+              class:list={[socialButton, 'hover:border-[#25d366] hover:text-[#25d366]']}
+            >
+              <Icon name="whatsapp" class="h-[18px] w-[18px]" />
+            </a>
+            <a
+              href={social.instagram}
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              class:list={[socialButton, 'hover:border-[#e8613a] hover:text-[#e8613a]']}
+            >
+              <Icon name="instagram" class="h-[18px] w-[18px]" />
+            </a>
+            <a
+              href={`mailto:${contact.email}`}
+              aria-label={t('a11y.email')}
+              class:list={[socialButton, 'hover:border-white hover:text-white']}
+            >
+              <Icon name="mail" class="h-[18px] w-[18px]" />
+            </a>
+          </div>
+        </div>
+
+        <!-- Columnas de enlaces -->
+        {columns.map((column) => (
+          <div class="lg:col-span-2">
+            <p class="mb-4 text-[10px] font-semibold tracking-[.3em] text-white/35 uppercase">
+              {t(column.title)}
+            </p>
+            <ul class="space-y-3">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.route ? routePath(link.route, lang) : link.href}
+                    target={link.href ? '_blank' : undefined}
+                    rel={link.href ? 'noopener' : undefined}
+                    class="text-sm text-white/55 transition-colors hover:text-white"
+                  >
+                    {t(link.label)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <!-- Contacto -->
+        <div class="col-span-2 lg:col-span-3">
+          <p class="mb-4 text-[10px] font-semibold tracking-[.3em] text-white/35 uppercase">
+            {t('footer.contact')}
+          </p>
+          <ul class="space-y-3 text-sm text-white/55">
+            <li class="leading-relaxed">{t('footer.offices')}</li>
+            <li>
+              {t('footer.weekdays')} ·{' '}
+              <span class="whitespace-nowrap">{contact.hours.weekdays[lang]}</span>
+            </li>
+            <li>
+              {t('footer.saturday')} ·{' '}
+              <span class="whitespace-nowrap">{contact.hours.saturday[lang]}</span>
+            </li>
+            <li>
+              <a href={`tel:${contact.phone.link}`} class="transition-colors hover:text-white">
+                {contact.phone.display}
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${contact.email}`}
+                class="break-words transition-colors hover:text-white"
+              >
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={routePath('contacto', lang)}
+                class="text-[11px] font-semibold tracking-[.22em] text-white uppercase transition-colors hover:text-[#e8613a]"
+              >
+                {t('footer.writeUs')}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Línea final -->
+      <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-center text-xs text-white/30 md:flex-row md:text-left">
+        <p>
+          © {year} {t('site.name')} · {t('footer.country')}. {t('footer.rights')}
+        </p>
+        <p class="flex items-center gap-1.5">
+          {t('footer.managedBy')}
+          <a
+            href={links.gotuuri}
+            target="_blank"
+            rel="noopener"
+            class="text-gold/70 hover:text-gold font-semibold transition-colors"
+          >
+            Gotuuri
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>

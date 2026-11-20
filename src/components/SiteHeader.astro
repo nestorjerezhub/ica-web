@@ -1,0 +1,226 @@
+---
+/**
+ * Encabezado del sitio: menú de escritorio con desplegables y menú lateral
+ * para móvil. Se muestra igual en todas las páginas; resalta la sección actual.
+ */
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo-ica-horizontal.webp';
+import Icon from './Icon.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
+import {
+  desktopLinks,
+  groupHasCurrent,
+  groups,
+  isCurrent,
+  mobileGroups,
+  mobileLinks,
+} from '../data/navigation';
+import { ticketsUrl } from '../data/site';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+}
+
+const { lang, route } = Astro.props;
+const t = useTranslations(lang);
+
+// Clases que comparten los enlaces de primer nivel del menú de escritorio
+const topLinkClass =
+  'relative flex items-center whitespace-nowrap px-2 py-4 text-[11px] font-extrabold uppercase tracking-[.07em] text-gray-600 transition-colors hover:text-navy 2xl:px-3 2xl:text-[12px] 2xl:tracking-[.1em]';
+const activeTopClass = 'text-navy shadow-[inset_0_-2px_0_var(--color-crimson)]';
+---
+
+<a
+  href="#contenido"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:text-white"
+>
+  {t('a11y.skip')}
+</a>
+
+<!-- Menú principal -->
+<nav
+  id="navbar"
+  class="fixed inset-x-0 top-0 z-50 border-b border-gray-200 bg-white/97 px-4 py-3 backdrop-blur-md transition-shadow duration-300 data-scrolled:shadow-[0_2px_16px_rgba(0,0,0,.08)] xl:px-6"
+  aria-label={t('a11y.mainNav')}
+>
+  <div class="mx-auto flex max-w-screen-2xl items-center justify-between gap-4">
+    <a
+      href={routePath('home', lang)}
+      class="flex shrink-0 items-center"
+      aria-label={t('a11y.home')}
+    >
+      <Image
+        src={logo}
+        alt={t('site.name')}
+        class="h-10 w-auto opacity-80 brightness-0 xl:h-11 2xl:h-14"
+        loading="eager"
+      />
+    </a>
+
+    <!-- Escritorio: desplegables y enlaces directos -->
+    <div class="hidden flex-1 items-center justify-center gap-0.5 xl:flex">
+      {groups.map((group) => (
+        <div class="group relative">
+          <button
+            type="button"
+            class:list={[topLinkClass, groupHasCurrent(group, route) && activeTopClass]}
+            aria-haspopup="true"
+          >
+            {t(group.label)}
+            <span
+              class="ml-[3px] text-[8px] opacity-50 transition group-focus-within:rotate-180 group-focus-within:opacity-100 group-hover:rotate-180 group-hover:opacity-100"
+              aria-hidden="true"
+            >
+              ▾
+            </span>
+          </button>
+          <div class="invisible absolute top-[calc(100%+8px)] left-0 z-[200] min-w-64 -translate-y-1.5 border border-t-[3px] border-gray-200 border-t-crimson bg-white opacity-0 shadow-[0_8px_32px_rgba(0,0,0,.12)] transition duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 before:absolute before:inset-x-0 before:-top-3 before:h-3">
+            {group.items.map((item) => (
+              <a
+                href={routePath(item.route, lang, item.hash)}
+                class:list={[
+                  'block px-[22px] py-[13px] text-[13px] font-bold whitespace-nowrap uppercase tracking-[.12em] transition-colors hover:bg-crimson/5 hover:text-crimson',
+                  isCurrent(item, route) ? 'text-crimson' : 'text-gray-700',
+                ]}
+                aria-current={isCurrent(item, route) ? 'page' : undefined}
+              >
+                {t(item.label)}
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div class="mx-1 h-4 w-px bg-black/10" aria-hidden="true"></div>
+      {desktopLinks.map((item) => (
+        <a
+          href={routePath(item.route, lang)}
+          class:list={[topLinkClass, isCurrent(item, route) && activeTopClass]}
+          aria-current={isCurrent(item, route) ? 'page' : undefined}
+        >
+          {t(item.label)}
+        </a>
+      ))}
+    </div>
+
+    <!-- Idioma, entradas y botón del menú móvil -->
+    <div class="flex shrink-0 items-center gap-3">
+      <div class="hidden xl:block">
+        <LanguageSwitch lang={lang} route={route} />
+      </div>
+      <a
+        href={ticketsUrl[lang]}
+        target="_blank"
+        rel="noopener"
+        class="bg-crimson hover:bg-crimson-dk px-3 py-2 text-[10px] font-semibold whitespace-nowrap text-white uppercase tracking-[.18em] transition-colors xl:px-4 xl:py-2.5 xl:text-[10.5px] xl:tracking-[.22em]"
+      >
+        {t('cta.tickets')}
+      </a>
+      <button
+        id="menu-open"
+        type="button"
+        class="hover:text-navy shrink-0 p-1 text-gray-700 xl:hidden"
+        aria-label={t('a11y.menuOpen')}
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+      >
+        <Icon name="menu" class="h-7 w-7" />
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Menú móvil (panel lateral). Cerrado lleva "inert" para que el teclado no entre. -->
+<div
+  id="mobile-menu"
+  class="fixed inset-y-0 right-0 z-[60] flex w-[86vw] max-w-sm translate-x-full flex-col overflow-y-auto border-l border-gray-200 bg-white transition-transform duration-400 ease-[cubic-bezier(.23,1,.32,1)] data-open:translate-x-0"
+  aria-label={t('a11y.mobileNav')}
+  inert
+>
+  <div class="flex items-center justify-between border-b border-gray-200 p-5">
+    <Image src={logo} alt={t('site.name')} class="h-10 w-auto opacity-80 brightness-0" />
+    <button
+      id="menu-close"
+      type="button"
+      class="hover:text-navy p-1 text-gray-500 transition-colors"
+      aria-label={t('a11y.menuClose')}
+    >
+      <Icon name="close" class="h-6 w-6" />
+    </button>
+  </div>
+
+  <div class="shrink-0 space-y-3 border-b border-gray-200 p-5">
+    <a
+      href={ticketsUrl[lang]}
+      target="_blank"
+      rel="noopener"
+      class="bg-crimson hover:bg-crimson-dk block w-full py-4 text-center text-[12px] font-bold text-white uppercase tracking-[.22em] transition-colors"
+    >
+      {t('cta.buyTickets')}
+    </a>
+    <LanguageSwitch lang={lang} route={route} size="md" />
+  </div>
+
+  <nav class="min-h-0 flex-1 overflow-y-auto px-5 py-2" aria-label={t('a11y.mobileNav')}>
+    {mobileGroups.map((group) => {
+      const active = groupHasCurrent(group, route);
+      return (
+        <details name="menu-movil" class="group border-b border-gray-100" open={active}>
+          <summary
+            class:list={[
+              'flex min-h-[56px] w-full cursor-pointer list-none items-center justify-between px-1 text-[15px] font-semibold transition-colors [&::-webkit-details-marker]:hidden',
+              active ? 'text-crimson' : 'text-navy',
+            ]}
+          >
+            {t(group.label)}
+            <Icon
+              name="chevron-down"
+              class="h-4 w-4 shrink-0 text-gray-400 transition-transform duration-200 group-open:rotate-180"
+            />
+          </summary>
+          <div class="mb-4 ml-1 border-l border-gray-200">
+            {group.items.map((item) => (
+              <a
+                href={routePath(item.route, lang, item.hash)}
+                class:list={[
+                  'block py-2.5 pr-2 pl-4 text-[14px] leading-snug transition-colors',
+                  isCurrent(item, route)
+                    ? 'text-crimson font-semibold'
+                    : 'hover:text-crimson text-gray-600',
+                ]}
+                aria-current={isCurrent(item, route) ? 'page' : undefined}
+                data-close-menu
+              >
+                {t(item.label)}
+              </a>
+            ))}
+          </div>
+        </details>
+      );
+    })}
+    {mobileLinks.map((item) => (
+      <a
+        href={routePath(item.route, lang)}
+        class:list={[
+          'flex min-h-[56px] w-full items-center border-b border-gray-100 px-1 text-[15px] font-semibold transition-colors',
+          isCurrent(item, route) ? 'text-crimson' : 'text-navy hover:text-crimson',
+        ]}
+        aria-current={isCurrent(item, route) ? 'page' : undefined}
+        data-close-menu
+      >
+        {t(item.label)}
+      </a>
+    ))}
+  </nav>
+</div>
+<div
+  id="menu-overlay"
+  class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm data-open:block"
+></div>
+
+<script>
+  import '../scripts/navigation';
+</script>

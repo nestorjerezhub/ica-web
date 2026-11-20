@@ -1,0 +1,59 @@
+---
+/**
+ * Selector de idioma ES | EN.
+ *
+ * Lleva a la misma página en el otro idioma y guarda la elección del visitante
+ * (ver src/scripts/language.ts), para que el cambio automático por idioma del
+ * navegador no vuelva a actuar después.
+ */
+import { routes, type RouteKey } from '../i18n/routes';
+import { languages, type Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Página actual, para enlazar a su versión en el otro idioma */
+  route: RouteKey;
+  /** Tamaño del texto: compacto en el navbar, más grande en el menú móvil */
+  size?: 'sm' | 'md';
+}
+
+const { lang, route, size = 'sm' } = Astro.props;
+const t = useTranslations(lang);
+const codes = Object.keys(languages) as Lang[];
+---
+
+<div
+  class:list={[
+    'flex items-center gap-1.5',
+    size === 'sm' ? 'text-[10px] tracking-[.2em]' : 'justify-center gap-3 text-xs tracking-widest',
+  ]}
+  role="group"
+  aria-label={t('a11y.langSwitch')}
+>
+  {codes.map((code, i) => (
+    <>
+      {i > 0 && (
+        <span class="text-black/20" aria-hidden="true">
+          |
+        </span>
+      )}
+      {code === lang ? (
+        <span class="text-navy font-bold" aria-current="true" lang={code}>
+          {code.toUpperCase()}
+        </span>
+      ) : (
+        <a
+          href={routes[route][code]}
+          class="hover:text-navy text-gray-400 transition-colors"
+          hreflang={code}
+          lang={code}
+          data-set-lang={code}
+          title={languages[code]}
+        >
+          {code.toUpperCase()}
+        </a>
+      )}
+    </>
+  ))}
+</div>

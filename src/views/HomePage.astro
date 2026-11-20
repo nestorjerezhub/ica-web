@@ -1,0 +1,44 @@
+---
+/**
+ * Portada del sitio, en español o inglés según "lang".
+ * La usan src/pages/index.astro (español) y src/pages/en/index.astro (inglés).
+ *
+ * Provisional (Fase 2a): solo muestra el menú y el footer nuevos.
+ * En la Fase 2b se migran aquí todas las secciones del home actual.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  es: {
+    description:
+      'Siete templos históricos en el corazón de Panamá, testigos de más de 350 años de fe y cultura. Visitas, agenda, horarios y entradas.',
+    eyebrow: 'Sitio en construcción',
+    title: 'Iglesias del Casco Antiguo Panamá',
+    text: 'Siete templos históricos en el corazón de Panamá, testigos de más de 350 años de fe y cultura.',
+  },
+  en: {
+    description:
+      'Seven historic churches in the heart of Panama, witnesses to more than 350 years of faith and culture. Visits, calendar, schedules and tickets.',
+    eyebrow: 'Site under construction',
+    title: 'Churches of the Casco Antiguo, Panama',
+    text: 'Seven historic churches in the heart of Panama, witnesses to more than 350 years of faith and culture.',
+  },
+}[lang];
+---
+
+<BaseLayout lang={lang} route="home" title={copy.title} description={copy.description}>
+  <section class="mx-auto max-w-4xl px-5 pt-40 pb-28 text-center">
+    <p class="text-crimson mb-5 text-[11px] font-semibold tracking-[.3em] uppercase">
+      {copy.eyebrow}
+    </p>
+    <h1 class="font-display mb-6 text-5xl leading-[.95] font-bold md:text-7xl">{copy.title}</h1>
+    <p class="mx-auto max-w-xl text-lg leading-relaxed text-gray-600">{copy.text}</p>
+  </section>
+</BaseLayout>
