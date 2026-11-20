@@ -1,0 +1,69 @@
+---
+/**
+ * Patrimonio UNESCO: título, tres cifras, cita y enlace a la historia.
+ * Los elementos aparecen al hacer scroll (data-reveal, ver src/scripts/reveal.ts).
+ */
+import Icon from '../Icon.astro';
+
+interface Props {
+  copy: {
+    title: string;
+    titleAccent: string;
+    text: string;
+    stats: { value: string; suffix?: string; label: string; color: string }[];
+    quote: string;
+    quoteSource: string;
+    cta: string;
+    ctaHref: string;
+  };
+}
+
+const { copy } = Astro.props;
+---
+
+<section class="bg-stone border-t border-gray-200 py-24">
+  <div class="mx-auto max-w-5xl px-6 text-center">
+    <h2
+      class="font-display text-navy mb-8 text-[2.25rem] leading-tight font-bold md:text-[2.75rem]"
+      data-reveal
+    >
+      {copy.title} <span class="text-crimson">{copy.titleAccent}</span>
+    </h2>
+    <p class="mx-auto mb-16 max-w-2xl text-lg leading-relaxed text-gray-500" data-reveal>
+      {copy.text}
+    </p>
+
+    <ul class="mb-16 grid grid-cols-3 gap-4 sm:gap-8" data-reveal>
+      {copy.stats.map((stat) => (
+        <li class="border-t-4 pt-4" style={`border-color: ${stat.color}`}>
+          <p
+            class="font-display mb-2 text-[2.5rem] leading-none font-black sm:text-[3.5rem]"
+            style={`color: ${stat.color}`}
+          >
+            {stat.value}
+            {stat.suffix && <span class="text-3xl">{stat.suffix}</span>}
+          </p>
+          <p class="text-[10px] tracking-[.25em] text-gray-400 uppercase">{stat.label}</p>
+        </li>
+      ))}
+    </ul>
+
+    <figure class="mx-auto max-w-xl border-l-4 border-gold pl-6 text-left" data-reveal>
+      <blockquote class="font-display mb-4 text-xl leading-relaxed text-gray-700 italic md:text-2xl">
+        “{copy.quote}”
+      </blockquote>
+      <figcaption class="text-[10px] tracking-[.3em] text-gray-400 uppercase">
+        {copy.quoteSource}
+      </figcaption>
+    </figure>
+
+    <a
+      href={copy.ctaHref}
+      class="border-navy text-navy hover:bg-navy mt-12 inline-flex items-center gap-2 border px-7 py-3.5 text-[11px] font-semibold tracking-[.2em] uppercase transition-all hover:text-white"
+      data-reveal
+    >
+      {copy.cta}
+      <Icon name="arrow-right" class="h-3.5 w-3.5" />
+    </a>
+  </div>
+</section>

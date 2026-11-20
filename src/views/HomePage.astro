@@ -3,11 +3,31 @@
  * Portada del sitio, en español o inglés según "lang".
  * La usan src/pages/index.astro (español) y src/pages/en/index.astro (inglés).
  *
- * Provisional (Fase 2a): solo muestra el menú y el footer nuevos.
- * En la Fase 2b se migran aquí todas las secciones del home actual.
+ * Los textos de esta página están aquí, en "content". Los datos compartidos
+ * (iglesias, contactos, aviso flotante) vienen de src/data/.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import InstagramStrip from '../components/InstagramStrip.astro';
+import ChurchCarousel from '../components/home/ChurchCarousel.astro';
+import FloatingSidebar from '../components/home/FloatingSidebar.astro';
+import HeritageSection from '../components/home/HeritageSection.astro';
+import HomeHero from '../components/home/HomeHero.astro';
+import ProductFeature from '../components/home/ProductFeature.astro';
+import PromoCard from '../components/home/PromoCard.astro';
+import QuickAccess from '../components/home/QuickAccess.astro';
+import { gotuuriPackages, productUrl, social } from '../data/site';
+import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
+
+import visitaTemplos from '../assets/home/visita-templos.webp';
+import miradorArcos from '../assets/home/mirador-arcos.webp';
+import museoVirgen from '../assets/home/museo-virgen-merced.webp';
+import ig1 from '../assets/instagram/ig-1.jpg';
+import ig2 from '../assets/instagram/ig-2.jpg';
+import ig3 from '../assets/instagram/ig-3.jpg';
+import ig4 from '../assets/instagram/ig-4.jpg';
+import ig5 from '../assets/instagram/ig-5.jpg';
+import ig6 from '../assets/instagram/ig-6.jpg';
 
 interface Props {
   lang: Lang;
@@ -15,30 +35,268 @@ interface Props {
 
 const { lang } = Astro.props;
 
-const copy = {
+const content = {
   es: {
+    title: 'Iglesias del Casco Antiguo',
     description:
-      'Siete templos históricos en el corazón de Panamá, testigos de más de 350 años de fe y cultura. Visitas, agenda, horarios y entradas.',
-    eyebrow: 'Sitio en construcción',
-    title: 'Iglesias del Casco Antiguo Panamá',
-    text: 'Siete templos históricos en el corazón de Panamá, testigos de más de 350 años de fe y cultura.',
+      'Siete templos históricos en el corazón del Casco Antiguo de Panamá, Patrimonio de la Humanidad. Visitas, agenda, horarios y entradas.',
+    hero: {
+      titleTop: 'Iglesias del',
+      titleBottom: 'Casco Antiguo Panamá',
+      text: 'Siete templos históricos en el corazón de Panamá, testigos de más de 350 años de fe y cultura.',
+      strip: 'Los 7 Templos',
+    },
+    sidebar: { agenda: 'Agenda', tickets: 'Entradas', directions: 'Cómo Llegar' },
+    quickAccess: {
+      agenda: {
+        title: 'Agenda',
+        text: 'Consulta las próximas celebraciones litúrgicas y eventos culturales en los siete templos.',
+        cta: 'Ver Agenda',
+      },
+      tickets: {
+        title: 'Entradas',
+        text: 'Compra tu entrada aquí y accede sin colas a los templos históricos del Casco Antiguo.',
+        cta: 'Comprar Entradas',
+      },
+      location: {
+        title: 'Dónde estamos',
+        text: 'Casco Antiguo, Ciudad de Panamá. A pasos de la Plaza de Francia y la Plaza Mayor.',
+        cta: '¿Cómo Llegar?',
+      },
+    },
+    buy: 'Comprar Entrada',
+    templos: {
+      imageAlt: 'Visitantes en la entrada de la Catedral Basílica Santa María la Antigua',
+      eyebrow: 'Recorrido a tu ritmo',
+      title: 'Visita los 6 Templos',
+      titleSecond: 'del Casco Antiguo',
+      lead: 'Una sola entrada para recorrer los seis templos más emblemáticos del Casco Antiguo: la Catedral Basílica Santa María la Antigua, San José y su Altar de Oro, Nuestra Señora de la Merced, las ruinas de Santo Domingo, San Francisco de Asís y el Oratorio San Felipe Neri.',
+      note: 'Visita no guiada: empieza en el templo que prefieras y descubre arquitectura colonial, arte sacro y las historias que dieron forma a la ciudad. Tiquete oficial de la Asociación de Iglesias del Casco Antiguo.',
+      more: 'Ver tipos de visita',
+    },
+    mirador: {
+      imageAlt:
+        'Arcos del Mirador de San Francisco de Asís con la imagen de un santo frente al cielo',
+      eyebrow: 'Las mejores vistas',
+      title: 'Mirador de',
+      titleSecond: 'San Francisco de Asís',
+      lead: 'Sube los 142 escalones de la torre del campanario de la Iglesia San Francisco de Asís, el punto más alto del Casco Antiguo, y contempla el Centro Histórico, la entrada del Canal de Panamá y la bahía con su skyline.',
+      note: 'Durante la subida conocerás la historia del templo y recibirás interpretación histórica de todo lo que se ve desde lo alto de la torre.',
+      more: 'Conoce el Mirador',
+    },
+    museo: {
+      imageAlt: 'Imagen de la Virgen de la Merced con el Niño en el Museo de la Orden de la Merced',
+      eyebrow: 'Arte sacro colonial',
+      title: 'Museo de la Orden',
+      titleSecond: 'de la Merced',
+      lead: 'Descubre la historia de la Orden Mercedaria en Panamá, desde su fundación en Panamá Viejo hasta su traslado piedra por piedra a la nueva ciudad, tras sobrevivir intacta a la destrucción de la antigua urbe.',
+      note: 'Ubicado en la Iglesia de la Merced, el museo reúne más de 100 piezas de arte religioso colonial: pinturas, platería, manuscritos y objetos cotidianos que narran el desarrollo histórico de Panamá.',
+      more: 'Conoce el Museo',
+    },
+    churches: {
+      eyebrow: 'Patrimonio de la Humanidad · UNESCO 1997',
+      title: 'Las 7 Iglesias del Casco Antiguo',
+      text: 'Siete templos históricos que custodian 500 años de fe, arte y arquitectura barroca en el corazón de Panamá.',
+      cta: 'Ver Todas las Entradas',
+    },
+    heritage: {
+      title: 'Más de 350 años',
+      titleAccent: 'de historia viva',
+      text: 'En el corazón del Casco Antiguo, Patrimonio Mundial por la UNESCO, las iglesias conservan más de cuatro siglos de historia, arte y tradiciones que forman parte de la identidad de Panamá.',
+      stats: ['Fundación', 'Templos Históricos', 'Años de Historia'],
+      quote:
+        'Un testimonio vivo de la fusión de culturas y la historia de la evangelización en América.',
+      cta: 'Conoce la historia del Casco Antiguo',
+    },
+    instagram: {
+      title: 'Síguenos en Instagram',
+      follow: 'Seguir',
+      alts: [
+        'Personaje tradicional con traje de diablo frente a un altar dorado',
+        'Celebración con el obispo y agentes de la Policía Nacional',
+        'Afiche de la procesión de Corpus Christi',
+        'Estudiantes sonriendo durante una visita escolar',
+        'Niños en un taller educativo',
+        'Misa ante el altar mayor de una de las iglesias',
+      ],
+    },
   },
   en: {
+    title: 'Churches of the Casco Antiguo',
     description:
-      'Seven historic churches in the heart of Panama, witnesses to more than 350 years of faith and culture. Visits, calendar, schedules and tickets.',
-    eyebrow: 'Site under construction',
-    title: 'Churches of the Casco Antiguo, Panama',
-    text: 'Seven historic churches in the heart of Panama, witnesses to more than 350 years of faith and culture.',
+      'Seven historic churches in the heart of Panama’s Casco Antiguo, a UNESCO World Heritage Site. Visits, calendar, schedules and tickets.',
+    hero: {
+      titleTop: 'Churches of the',
+      titleBottom: 'Casco Antiguo, Panama',
+      text: 'Seven historic churches in the heart of Panama, witnesses to more than 350 years of faith and culture.',
+      strip: 'The 7 Churches',
+    },
+    sidebar: { agenda: 'Calendar', tickets: 'Tickets', directions: 'Directions' },
+    quickAccess: {
+      agenda: {
+        title: 'Calendar',
+        text: 'See upcoming liturgical celebrations and cultural events in the seven churches.',
+        cta: 'View Calendar',
+      },
+      tickets: {
+        title: 'Tickets',
+        text: 'Buy your ticket here and skip the line at the historic churches of the Casco Antiguo.',
+        cta: 'Buy Tickets',
+      },
+      location: {
+        title: 'Where we are',
+        text: 'Casco Antiguo, Panama City. Steps away from Plaza de Francia and Plaza Mayor.',
+        cta: 'Get Directions',
+      },
+    },
+    buy: 'Buy Ticket',
+    templos: {
+      imageAlt: 'Visitors at the entrance of the Cathedral Basilica of Santa María la Antigua',
+      eyebrow: 'At your own pace',
+      title: 'Visit the 6 Churches',
+      titleSecond: 'of the Casco Antiguo',
+      lead: 'A single ticket to explore the six most iconic churches of the Casco Antiguo: the Cathedral Basilica of Santa María la Antigua, San José and its Golden Altar, Our Lady of Mercy, the ruins of Santo Domingo, San Francisco de Asís and the Oratory of San Felipe Neri.',
+      note: 'Self-guided visit: start at whichever church you like and discover colonial architecture, sacred art and the stories that shaped the city. Official ticket of the Association of Churches of the Casco Antiguo.',
+      more: 'See visit options',
+    },
+    mirador: {
+      imageAlt:
+        'Arches of the San Francisco de Asís Lookout with a statue of a saint against the sky',
+      eyebrow: 'The best views',
+      title: 'Lookout of',
+      titleSecond: 'San Francisco de Asís',
+      lead: 'Climb the 142 steps of the bell tower of the Church of San Francisco de Asís, the highest point in the Casco Antiguo, and take in the Historic District, the entrance to the Panama Canal and the bay with its skyline.',
+      note: 'On the way up you will learn the history of the church and hear about everything you can see from the top of the tower.',
+      more: 'Discover the Lookout',
+    },
+    museo: {
+      imageAlt: 'Statue of Our Lady of Mercy holding the Child in the Order of Mercy Museum',
+      eyebrow: 'Colonial sacred art',
+      title: 'Museum of the',
+      titleSecond: 'Order of Mercy',
+      lead: 'Discover the history of the Mercedarian Order in Panama, from its founding in Panamá Viejo to its stone-by-stone move to the new city, after surviving the destruction of the old one intact.',
+      note: 'Located in the Church of La Merced, the museum brings together more than 100 pieces of colonial religious art: paintings, silverwork, manuscripts and everyday objects that tell the story of Panama’s history.',
+      more: 'Discover the Museum',
+    },
+    churches: {
+      eyebrow: 'World Heritage Site · UNESCO 1997',
+      title: 'The 7 Churches of the Casco Antiguo',
+      text: 'Seven historic churches that safeguard 500 years of faith, art and baroque architecture in the heart of Panama.',
+      cta: 'See All Tickets',
+    },
+    heritage: {
+      title: 'More than 350 years',
+      titleAccent: 'of living history',
+      text: 'In the heart of the Casco Antiguo, a UNESCO World Heritage Site, the churches preserve more than four centuries of history, art and traditions that are part of Panama’s identity.',
+      stats: ['Founded', 'Historic Churches', 'Years of History'],
+      quote:
+        'A living testimony to the fusion of cultures and the history of evangelization in the Americas.',
+      cta: 'Discover the history of the Casco Antiguo',
+    },
+    instagram: {
+      title: 'Follow us on Instagram',
+      follow: 'Follow',
+      alts: [
+        'Traditional devil costume in front of a gilded altar',
+        'Celebration with the bishop and National Police officers',
+        'Corpus Christi procession poster',
+        'Students smiling during a school visit',
+        'Children at an educational workshop',
+        'Mass at the main altar of one of the churches',
+      ],
+    },
   },
 }[lang];
+
+const instagramPosts = [
+  { image: ig1, alt: content.instagram.alts[0]! },
+  { image: ig2, alt: content.instagram.alts[1]!, video: true },
+  { image: ig3, alt: content.instagram.alts[2]!, video: true },
+  { image: ig4, alt: content.instagram.alts[3]! },
+  { image: ig5, alt: content.instagram.alts[4]!, video: true },
+  { image: ig6, alt: content.instagram.alts[5]! },
+];
+
+const heritageStats = [
+  { value: '1673', label: content.heritage.stats[0]!, color: 'var(--color-catedral)' },
+  { value: '7', label: content.heritage.stats[1]!, color: 'var(--color-jose)' },
+  { value: '500', suffix: '+', label: content.heritage.stats[2]!, color: 'var(--color-felipe)' },
+];
 ---
 
-<BaseLayout lang={lang} route="home" title={copy.title} description={copy.description}>
-  <section class="mx-auto max-w-4xl px-5 pt-40 pb-28 text-center">
-    <p class="text-crimson mb-5 text-[11px] font-semibold tracking-[.3em] uppercase">
-      {copy.eyebrow}
-    </p>
-    <h1 class="font-display mb-6 text-5xl leading-[.95] font-bold md:text-7xl">{copy.title}</h1>
-    <p class="mx-auto max-w-xl text-lg leading-relaxed text-gray-600">{copy.text}</p>
-  </section>
+<BaseLayout lang={lang} route="home" title={content.title} description={content.description}>
+  <HomeHero lang={lang} copy={content.hero} />
+  <FloatingSidebar lang={lang} labels={content.sidebar} />
+  <QuickAccess lang={lang} copy={content.quickAccess} />
+
+  <ProductFeature
+    id="visita-6-templos"
+    image={visitaTemplos}
+    imageAlt={content.templos.imageAlt}
+    eyebrow={content.templos.eyebrow}
+    accent="#1a5a6a"
+    title={content.templos.title}
+    titleSecond={content.templos.titleSecond}
+    lead={content.templos.lead}
+    note={content.templos.note}
+    buyLabel={content.buy}
+    buyUrl={productUrl(lang, gotuuriPackages.seisTemplos)}
+    moreLabel={content.templos.more}
+    moreHref={routePath('visitas', lang)}
+  />
+  <ProductFeature
+    id="mirador"
+    image={miradorArcos}
+    imageAlt={content.mirador.imageAlt}
+    imageSide="right"
+    tone="stone"
+    eyebrow={content.mirador.eyebrow}
+    accent="var(--color-francisco)"
+    title={content.mirador.title}
+    titleSecond={content.mirador.titleSecond}
+    lead={content.mirador.lead}
+    note={content.mirador.note}
+    buyLabel={content.buy}
+    buyUrl={productUrl(lang, gotuuriPackages.mirador)}
+    moreLabel={content.mirador.more}
+    moreHref={routePath('mirador', lang)}
+  />
+  <ProductFeature
+    id="museo"
+    image={museoVirgen}
+    imageAlt={content.museo.imageAlt}
+    focus="50% 35%"
+    eyebrow={content.museo.eyebrow}
+    accent="var(--color-merced)"
+    title={content.museo.title}
+    titleSecond={content.museo.titleSecond}
+    lead={content.museo.lead}
+    note={content.museo.note}
+    buyLabel={content.buy}
+    buyUrl={productUrl(lang, gotuuriPackages.museoMerced)}
+    moreLabel={content.museo.more}
+    moreHref={routePath('museoMerced', lang)}
+  />
+
+  <ChurchCarousel lang={lang} copy={content.churches} />
+
+  <HeritageSection
+    copy={{
+      ...content.heritage,
+      stats: heritageStats,
+      quoteSource: 'UNESCO, 1997',
+      ctaHref: routePath('historia', lang),
+    }}
+  />
+
+  <InstagramStrip
+    lang={lang}
+    title={content.instagram.title}
+    handle={social.instagramHandle}
+    url={social.instagram}
+    followLabel={content.instagram.follow}
+    posts={instagramPosts}
+  />
+
+  <PromoCard lang={lang} slot="after-footer" />
 </BaseLayout>

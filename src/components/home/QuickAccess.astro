@@ -1,0 +1,93 @@
+---
+/**
+ * Tres accesos rápidos bajo la portada: Agenda, Entradas y Dónde estamos
+ * (estructura oficial de la clienta).
+ */
+import Icon from '../Icon.astro';
+import { ticketsUrl } from '../../data/site';
+import { routePath } from '../../i18n/routes';
+import type { Lang } from '../../i18n/ui';
+
+interface Block {
+  title: string;
+  text: string;
+  cta: string;
+}
+
+interface Props {
+  lang: Lang;
+  copy: { agenda: Block; tickets: Block; location: Block };
+}
+
+const { lang, copy } = Astro.props;
+
+const blocks = [
+  {
+    ...copy.agenda,
+    href: routePath('agenda', lang),
+    icon: 'calendar',
+    accent: 'bg-catedral',
+    featured: false,
+    external: false,
+  },
+  {
+    ...copy.tickets,
+    href: ticketsUrl[lang],
+    icon: 'ticket',
+    accent: 'bg-crimson',
+    featured: true,
+    external: true,
+  },
+  {
+    ...copy.location,
+    href: 'https://maps.google.com/?q=Casco+Antiguo+Panama+City+Panama',
+    icon: 'map-pin',
+    accent: 'bg-francisco',
+    featured: false,
+    external: true,
+  },
+] as const;
+---
+
+<section class="grid grid-cols-1 border-b border-gray-200 bg-white md:grid-cols-3">
+  {blocks.map((block, i) => (
+    <a
+      href={block.href}
+      target={block.external ? '_blank' : undefined}
+      rel={block.external ? 'noopener' : undefined}
+      class:list={[
+        'group relative flex flex-col gap-4 overflow-hidden border-gray-200 p-6 transition-colors md:gap-6 md:p-12 lg:p-16',
+        i < 2 && 'border-b md:border-r md:border-b-0',
+        block.featured ? 'bg-[#fdf8f5] hover:bg-[#faf3ee]' : 'hover:bg-stone',
+      ]}
+    >
+      <div class:list={['absolute inset-x-0 top-0 h-[3px]', block.accent]} />
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="font-display text-navy text-[1.75rem] leading-tight font-bold md:text-[2rem]">
+          {block.title}
+        </h2>
+        <span
+          class:list={[
+            'flex h-11 w-11 shrink-0 items-center justify-center border transition-colors',
+            block.featured
+              ? 'border-crimson/40 text-crimson/70 group-hover:border-crimson group-hover:text-crimson'
+              : 'group-hover:border-navy group-hover:text-navy border-[#d1cfc9] text-gray-500',
+          ]}
+        >
+          <Icon name={block.icon} class="h-5 w-5" />
+        </span>
+      </div>
+      <p class="text-xs leading-relaxed text-gray-500 md:text-base">{block.text}</p>
+      <span
+        class:list={[
+          'mt-auto w-fit px-4 py-2.5 text-[10px] font-semibold tracking-[.2em] uppercase transition-all md:px-6 md:py-3 md:text-[11px]',
+          block.featured
+            ? 'bg-crimson group-hover:bg-crimson-dk text-white'
+            : 'border-navy text-navy group-hover:bg-navy border group-hover:text-white',
+        ]}
+      >
+        {block.cta}
+      </span>
+    </a>
+  ))}
+</section>

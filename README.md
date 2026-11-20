@@ -71,7 +71,7 @@ ica-web/
 El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
-2. 🔄 Plantilla, menú, footer y portada (2a lista: idiomas, SEO, menú y footer; falta 2b: portada)
+2. ✅ Plantilla (idiomas, SEO, menú, footer) y portada en español e inglés
 3. ⏳ Contenido en datos y resto de páginas
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados

@@ -1,0 +1,98 @@
+---
+/**
+ * Fila de publicaciones de Instagram (imágenes fijas que llevan al perfil).
+ * El sitio no se conecta en vivo a Instagram: para cambiar las fotos se
+ * reemplazan los archivos o la lista de "posts".
+ *
+ * Se usa en la portada (cuenta de las iglesias) y se puede reutilizar en
+ * Música para el Coro de la Merced.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Post {
+  image: ImageMetadata;
+  alt: string;
+  /** Muestra el ícono de reproducir */
+  video?: boolean;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  handle: string;
+  url: string;
+  followLabel: string;
+  posts: Post[];
+}
+
+const { lang, title, handle, url, followLabel, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="bg-[#0c0c0c] pt-16 pb-14" aria-labelledby="instagram-title">
+  <div class="mx-auto mb-10 flex max-w-7xl flex-col justify-between gap-6 px-6 sm:flex-row sm:items-end">
+    <div>
+      <h2
+        id="instagram-title"
+        class="font-display text-[2.25rem] leading-tight font-bold text-[#e8613a] md:text-[2.75rem]"
+      >
+        {title}
+      </h2>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener"
+        class="mt-2 inline-block text-sm text-white/60 transition-colors hover:text-white"
+      >
+        {handle}
+      </a>
+    </div>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener"
+      class="inline-flex w-fit shrink-0 items-center gap-2.5 border border-[#e8613a]/50 px-6 py-3 text-[11px] tracking-[.25em] text-[#e8613a] uppercase transition-all hover:border-[#e8613a] hover:text-[#e8613a]"
+    >
+      <Icon name="instagram" class="h-4 w-4 shrink-0" />
+      {followLabel}
+    </a>
+  </div>
+
+  <ul class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:grid md:grid-cols-6 md:overflow-visible">
+    {posts.map((post) => (
+      <li class="w-[220px] shrink-0 snap-start md:w-auto">
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener"
+          class="group relative block aspect-square overflow-hidden"
+        >
+          <Image
+            src={post.image}
+            alt={post.video ? `${t('a11y.video')}: ${post.alt}` : post.alt}
+            widths={[240, 360, 480]}
+            sizes="(min-width: 768px) 16vw, 220px"
+            class:list={[
+              'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105',
+              post.video
+                ? 'brightness-75 group-hover:brightness-90'
+                : 'brightness-90 group-hover:brightness-100',
+            ]}
+          />
+          {post.video && (
+            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <span class="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/50 transition-all duration-300 group-hover:scale-110 group-hover:bg-black/70">
+                <Icon name="play" class="ml-0.5 h-5 w-5 text-white" />
+              </span>
+            </span>
+          )}
+          <span class="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/25" />
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

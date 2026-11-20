@@ -1,0 +1,95 @@
+---
+/**
+ * Accesos flotantes a la derecha (solo en pantallas grandes): Agenda,
+ * Entradas y Cómo llegar. Al pasar el mouse se abren y muestran su nombre.
+ */
+import Icon from '../Icon.astro';
+import { ticketsUrl } from '../../data/site';
+import { routePath } from '../../i18n/routes';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  labels: { agenda: string; tickets: string; directions: string };
+}
+
+const { lang, labels } = Astro.props;
+
+const items = [
+  {
+    label: labels.agenda,
+    href: routePath('agenda', lang),
+    icon: 'calendar',
+    color: 'bg-catedral',
+    external: false,
+  },
+  {
+    label: labels.tickets,
+    href: ticketsUrl[lang],
+    icon: 'ticket',
+    color: 'bg-crimson',
+    external: true,
+  },
+  {
+    label: labels.directions,
+    href: 'https://maps.google.com/?q=Casco+Antiguo+Panama',
+    icon: 'map-pin',
+    color: 'bg-francisco',
+    external: true,
+  },
+] as const;
+---
+
+<nav
+  class="fixed top-1/2 right-6 z-40 hidden -translate-y-1/2 flex-col items-end gap-2.5 xl:flex"
+  aria-label={labels.agenda + ', ' + labels.tickets + ', ' + labels.directions}
+>
+  {items.map((item) => (
+    <a
+      href={item.href}
+      target={item.external ? '_blank' : undefined}
+      rel={item.external ? 'noopener' : undefined}
+      class:list={[
+        'sidebar-item group flex h-14 w-14 items-center justify-end overflow-hidden whitespace-nowrap text-white transition-[width,box-shadow] duration-350 ease-[cubic-bezier(.23,1,.32,1)] hover:w-[190px] hover:shadow-[0_8px_28px_rgba(0,0,0,.35)] focus-visible:w-[190px]',
+        item.color,
+      ]}
+    >
+      <span class="mr-auto translate-x-2.5 pl-[18px] text-[11px] font-bold tracking-[.18em] uppercase opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-hover:delay-75 group-focus-visible:translate-x-0 group-focus-visible:opacity-100">
+        {item.label}
+      </span>
+      <span class="flex h-14 w-14 shrink-0 items-center justify-center">
+        <Icon name={item.icon} class="h-6 w-6" strokeWidth={1.8} />
+      </span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  /* Entrada escalonada al cargar la página */
+  @keyframes sidebar-in {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .sidebar-item {
+    animation: sidebar-in 0.6s ease-out 1.5s both;
+  }
+  .sidebar-item:nth-child(2) {
+    animation-delay: 1.62s;
+  }
+  .sidebar-item:nth-child(3) {
+    animation-delay: 1.74s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sidebar-item {
+      animation: none;
+    }
+  }
+</style>

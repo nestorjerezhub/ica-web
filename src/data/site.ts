@@ -42,6 +42,20 @@ export const ticketsUrl: Record<Lang, string> = {
 };
 
 /**
+ * Excepción: los tres productos de la portada enlazan a su ficha en Gotuuri.
+ * Ojo: el paquete 8 es la entrada a la Iglesia San Francisco, no el Mirador.
+ */
+export const gotuuriPackages = {
+  seisTemplos: 175,
+  mirador: 14,
+  museoMerced: 12,
+} as const;
+
+export function productUrl(lang: Lang, packageId: number): string {
+  return `https://www.gotuuri.com/${lang}/events-and-tickets/item?package=${packageId}`;
+}
+
+/**
  * Indexación en Google. Se mantiene en false mientras el sitio esté en
  * construcción y se cambia a true el día del lanzamiento (Fase 8).
  */

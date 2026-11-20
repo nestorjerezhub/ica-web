@@ -111,6 +111,10 @@ const langRedirect = { pageLang: lang, enPath: routes[route].en };
         if (preferred === 'en') location.replace(enPath + location.hash);
       })();
     </script>
+    {/* Indica que hay JavaScript, para animaciones que sin JS deben verse completas */}
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -154,5 +158,10 @@ const langRedirect = { pageLang: lang, enPath: routes[route].en };
       <slot />
     </main>
     <SiteFooter lang={lang} />
+    <slot name="after-footer" />
+
+    <script>
+      import '../scripts/reveal';
+    </script>
   </body>
 </html>

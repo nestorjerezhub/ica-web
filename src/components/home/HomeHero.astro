@@ -1,0 +1,129 @@
+---
+/**
+ * Portada con video de fondo y franja de escudos "Los 7 templos".
+ *
+ * - La foto (póster) se pinta de inmediato; el video se carga después con
+ *   src/scripts/hero-video.ts, eligiendo el archivo de móvil o de escritorio.
+ * - En móvil la portada es un cuadrado (el video de móvil viene recortado 1:1)
+ *   y la franja de escudos pasa debajo en lugar de taparla.
+ */
+import { Image } from 'astro:assets';
+import poster from '../../assets/home/hero-poster.webp';
+import logoVertical from '../../assets/brand/logo-ica-vertical.png';
+import { churches } from '../../data/churches';
+import { routePath } from '../../i18n/routes';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  copy: {
+    titleTop: string;
+    titleBottom: string;
+    text: string;
+    strip: string;
+  };
+}
+
+const { lang, copy } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="relative overflow-hidden md:h-svh" aria-labelledby="hero-title">
+  <div class="relative aspect-square overflow-hidden bg-black md:absolute md:inset-0 md:aspect-auto">
+    <Image
+      src={poster}
+      alt=""
+      widths={[640, 960, 1280, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      id="hero-poster"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+    <video
+      id="hero-video"
+      class="absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-opacity duration-700"
+      data-src-desktop="/video/hero-desktop.mp4"
+      data-src-mobile="/video/hero-mobile.mp4"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+    ></video>
+
+    <!-- Capas para que el texto se lea sobre cualquier fotograma -->
+    <div class="pointer-events-none absolute inset-0 bg-black/60"></div>
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_110%_100%_at_50%_50%,transparent_30%,rgba(0,0,0,.5)_100%)]"></div>
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-black/85"></div>
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-32 bg-linear-to-b from-black/30"></div>
+
+    <!-- Sonido: solo en móvil, donde el video ocupa toda la pantalla -->
+    <button
+      id="hero-unmute"
+      type="button"
+      class="absolute top-[4.75rem] left-1/2 z-30 flex -translate-x-1/2 items-center gap-2 rounded-full bg-black/70 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm md:hidden"
+      data-label-unmute={`🔇 ${t('a11y.unmute')}`}
+      data-label-mute={`🔊 ${t('a11y.mute')}`}
+      aria-pressed="false"
+    >
+      🔇 {t('a11y.unmute')}
+    </button>
+
+    <!-- Título -->
+    <div class="pointer-events-none absolute inset-0 z-10 flex items-center justify-center px-6 pt-16 text-center md:pt-0">
+      <div class="pointer-events-auto">
+        <Image
+          src={logoVertical}
+          alt=""
+          class="mx-auto mb-6 hidden h-28 w-auto drop-shadow-lg md:block xl:h-32"
+          loading="eager"
+        />
+        <h1
+          id="hero-title"
+          class="font-display mb-2 text-[clamp(1.75rem,8.5vw,2.5rem)] leading-[.9] font-bold text-white drop-shadow-lg md:mb-6 md:text-[clamp(3.5rem,8vw,7.5rem)]"
+        >
+          {copy.titleTop}
+          <br />
+          <span class="text-white/80">{copy.titleBottom}</span>
+        </h1>
+        <p class="mx-auto max-w-lg px-2 text-[.8125rem] leading-[1.35] text-white/65 md:px-0 md:text-lg md:leading-relaxed">
+          {copy.text}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Franja "Los 7 templos" -->
+  <div class="relative border-t border-black/5 bg-[#f3f4f6]/95 backdrop-blur-sm md:absolute md:inset-x-0 md:bottom-0">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-center gap-3 px-4 py-4 sm:gap-3.5 sm:px-6 sm:py-5">
+      <p class="text-[9px] font-semibold tracking-[.35em] text-gray-600 uppercase sm:text-[10px]">
+        {copy.strip}
+      </p>
+      <ul class="flex items-center justify-center gap-6 sm:gap-8 md:gap-12">
+        {churches.map((church) => (
+          <li class="shrink-0">
+            {church.route ? (
+              <a href={routePath(church.route, lang)} class="group block" title={church.name[lang]}>
+                <Image
+                  src={church.crest}
+                  alt={church.name[lang]}
+                  class="h-11 w-auto opacity-90 transition-all group-hover:scale-110 group-hover:opacity-100"
+                />
+              </a>
+            ) : (
+              <span title={church.name[lang]}>
+                <Image src={church.crest} alt={church.name[lang]} class="h-11 w-auto opacity-90" />
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/hero-video';
+</script>

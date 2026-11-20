@@ -1,0 +1,109 @@
+---
+/**
+ * Bloque de producto de la portada: foto a un lado y texto con dos botones
+ * (comprar en Gotuuri y conocer más). Se usa para Visita a los 6 templos,
+ * Mirador de San Francisco y Museo de la Merced.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+
+interface Props {
+  id: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  /** Encuadre de la foto (object-position) */
+  focus?: string;
+  /** Lado de la foto en escritorio */
+  imageSide?: 'left' | 'right';
+  /** Fondo del texto */
+  tone?: 'white' | 'stone';
+  eyebrow: string;
+  /** Color del texto pequeño superior */
+  accent: string;
+  title: string;
+  titleSecond: string;
+  lead: string;
+  note: string;
+  buyLabel: string;
+  buyUrl: string;
+  moreLabel: string;
+  moreHref: string;
+}
+
+const {
+  id,
+  image,
+  imageAlt,
+  focus,
+  imageSide = 'left',
+  tone = 'white',
+  eyebrow,
+  accent,
+  title,
+  titleSecond,
+  lead,
+  note,
+  buyLabel,
+  buyUrl,
+  moreLabel,
+  moreHref,
+} = Astro.props;
+
+const imageRight = imageSide === 'right';
+const buttonBase =
+  'inline-flex h-[52px] w-full shrink-0 items-center justify-center gap-2 px-4 text-[11px] font-semibold uppercase tracking-[.2em] whitespace-nowrap transition-colors sm:w-[240px]';
+---
+
+<section id={id} class="grid grid-cols-1 xl:h-[500px] xl:grid-cols-2">
+  <div
+    class:list={[
+      'relative h-[240px] overflow-hidden sm:h-[320px] xl:h-auto',
+      imageRight && 'xl:order-2',
+    ]}
+  >
+    <Image
+      src={image}
+      alt={imageAlt}
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 1280px) 50vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover"
+      style={focus ? `object-position: ${focus}` : undefined}
+    />
+  </div>
+  <div
+    class:list={[
+      'flex min-h-[616px] flex-col justify-center border-gray-200 px-6 py-10 sm:min-h-[490px] sm:px-12 sm:py-12 xl:min-h-0 xl:px-16 xl:py-0 2xl:px-20',
+      tone === 'stone' ? 'bg-stone' : 'bg-white',
+      imageRight ? 'xl:order-1 xl:border-r' : 'xl:border-l',
+    ]}
+  >
+    <p class="mb-4 text-[11px] font-semibold tracking-[.3em] uppercase" style={`color: ${accent}`}>
+      {eyebrow}
+    </p>
+    <h2 class="font-display text-navy mb-6 text-[2.25rem] leading-tight font-bold md:text-[2.75rem]">
+      {title}
+      <br />
+      <span class="text-gray-500">{titleSecond}</span>
+    </h2>
+    <p class="mb-4 text-base leading-relaxed text-gray-700">{lead}</p>
+    <p class="text-sm leading-relaxed text-gray-500">{note}</p>
+    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+      <a
+        href={buyUrl}
+        target="_blank"
+        rel="noopener"
+        class:list={[buttonBase, 'bg-crimson hover:bg-crimson-dk text-white']}
+      >
+        {buyLabel}
+      </a>
+      <a
+        href={moreHref}
+        class:list={[buttonBase, 'border-navy text-navy hover:bg-navy border hover:text-white']}
+      >
+        {moreLabel}
+        <Icon name="arrow-right" class="h-3.5 w-3.5" />
+      </a>
+    </div>
+  </div>
+</section>

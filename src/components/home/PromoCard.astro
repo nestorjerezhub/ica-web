@@ -1,0 +1,99 @@
+---
+/**
+ * Aviso flotante de la portada (evento destacado). El contenido está en
+ * src/data/promo.ts. Aparece a los 3 segundos, se recoge solo a los 8 si nadie
+ * lo toca y queda un botón pequeño para volver a abrirlo
+ * (comportamiento en src/scripts/promo.ts).
+ */
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { promo } from '../../data/promo';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Estado oculto compartido por la tarjeta y el botón (se anima al mostrarse)
+const hiddenState =
+  'data-hidden:pointer-events-none data-hidden:opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(.23,1,.32,1)]';
+---
+
+{promo.enabled && (
+  <>
+    <aside
+      id="promo-card"
+      class:list={[
+        'fixed right-6 bottom-6 z-40 w-[300px] max-w-[calc(100vw-3rem)] overflow-hidden border border-gray-200 bg-white shadow-2xl data-hidden:translate-y-6',
+        hiddenState,
+      ]}
+      aria-label={promo.badge[lang]}
+      data-hidden
+    >
+      <button
+        id="promo-close"
+        type="button"
+        class="absolute top-2.5 right-2.5 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm transition-colors hover:bg-black/70"
+        aria-label={t('a11y.closePromo')}
+      >
+        <Icon name="close" class="h-3.5 w-3.5" />
+      </button>
+      <a href={promo.url[lang]} target="_blank" rel="noopener" class="group block" tabindex="-1">
+        <div class="relative h-32 overflow-hidden">
+          <Image
+            src={promo.image}
+            alt={promo.imageAlt[lang]}
+            widths={[300, 600]}
+            sizes="300px"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-linear-to-t from-black/55 to-transparent to-60%" />
+          <span class="bg-crimson absolute top-3 left-3 px-2.5 py-1 text-[9px] font-bold tracking-[.22em] text-white uppercase">
+            {promo.badge[lang]}
+          </span>
+        </div>
+      </a>
+      <div class="p-4">
+        <p class="text-catedral mb-1.5 text-[10px] font-bold tracking-[.25em] uppercase">
+          {promo.meta[lang]}
+        </p>
+        <h2 class="font-display text-navy mb-1.5 text-lg leading-snug font-bold">
+          {promo.title[lang]}
+        </h2>
+        <p class="mb-3.5 text-xs leading-relaxed text-gray-500">{promo.text[lang]}</p>
+        <a
+          href={promo.url[lang]}
+          target="_blank"
+          rel="noopener"
+          class="bg-crimson hover:bg-crimson-dk flex w-full items-center justify-center gap-2 py-3 text-[10.5px] font-semibold tracking-[.2em] text-white uppercase transition-colors"
+        >
+          {promo.cta[lang]}
+          <Icon name="arrow-right" class="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </aside>
+
+    <button
+      id="promo-badge"
+      type="button"
+      class:list={[
+        'bg-merced fixed right-6 bottom-6 z-40 flex h-14 w-14 items-center justify-center text-white shadow-xl hover:scale-110 data-hidden:scale-50',
+        hiddenState,
+      ]}
+      aria-label={t('a11y.openPromo')}
+      title={promo.badge[lang]}
+      data-hidden
+    >
+      <Icon name="calendar" class="h-6 w-6" strokeWidth={1.8} />
+    </button>
+  </>
+)}
+
+<script>
+  // Solo actúa si el aviso está activo (si no, no encuentra los elementos)
+  import '../../scripts/promo';
+</script>

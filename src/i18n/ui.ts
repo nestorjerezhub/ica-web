@@ -30,6 +30,14 @@ const es = {
   'a11y.menuClose': 'Cerrar menú',
   'a11y.langSwitch': 'Idioma',
   'a11y.email': 'Correo electrónico',
+  'a11y.prev': 'Anterior',
+  'a11y.next': 'Siguiente',
+  'a11y.goTo': 'Ir al grupo',
+  'a11y.closePromo': 'Cerrar aviso',
+  'a11y.openPromo': 'Ver evento destacado',
+  'a11y.unmute': 'Activar sonido',
+  'a11y.mute': 'Silenciar',
+  'a11y.video': 'Publicación con video',
 
   // Menú: grupos
   'nav.liturgia': 'Liturgia',
@@ -101,6 +109,14 @@ const en: Record<UIKey, string> = {
   'a11y.menuClose': 'Close menu',
   'a11y.langSwitch': 'Language',
   'a11y.email': 'Email',
+  'a11y.prev': 'Previous',
+  'a11y.next': 'Next',
+  'a11y.goTo': 'Go to group',
+  'a11y.closePromo': 'Close notice',
+  'a11y.openPromo': 'View featured event',
+  'a11y.unmute': 'Unmute',
+  'a11y.mute': 'Mute',
+  'a11y.video': 'Video post',
 
   // Menu: groups
   'nav.liturgia': 'Liturgy',
