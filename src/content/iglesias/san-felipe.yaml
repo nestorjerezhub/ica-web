@@ -149,7 +149,7 @@ cta:
     es: 'Descubre el templo mejor preservado del Casco Antiguo y su historia como catedral temporal de Panamá.'
     en: 'Discover the best-preserved church in the Casco Antiguo and its history as Panama’s temporary cathedral.'
   priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
-  price: '$2.54'
+  price: iglesia
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: horarios

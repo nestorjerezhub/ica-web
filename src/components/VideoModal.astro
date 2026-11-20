@@ -1,0 +1,27 @@
+---
+/**
+ * Reproductor de video a pantalla completa. Va una sola vez por página;
+ * lo abre cualquier botón con [data-video] (src/scripts/video-modal.ts).
+ */
+import Icon from './Icon.astro';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<dialog class="video-modal" aria-label={t('a11y.videoPlayer')} data-video-modal>
+  <button type="button" class="vm-close" aria-label={t('a11y.close')} data-video-close>
+    <Icon name="close" class="h-5 w-5" />
+  </button>
+  <video controls playsinline preload="none"></video>
+</dialog>
+
+<script>
+  import '../scripts/video-modal';
+</script>

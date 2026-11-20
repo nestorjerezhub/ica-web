@@ -28,7 +28,7 @@ Se ejecutan desde esta carpeta, en una terminal:
 
 ```text
 ica-web/
-├── public/            Archivos que se publican tal cual (favicon, imagen para redes)
+├── public/            Archivos que se publican tal cual (favicon, videos, PDF descargables)
 ├── src/
 │   ├── assets/        Imágenes que Astro optimiza automáticamente (logos, fotos)
 │   ├── components/    Piezas reutilizables: menú, footer, íconos, selector de idioma
@@ -59,8 +59,14 @@ ica-web/
 
 Cada ficha de iglesia se arma con su archivo en `src/content/iglesias/` (por ejemplo
 `catedral.yaml`). Ahí están todos sus textos en español (`es`) e inglés (`en`), las fotos, la
-cronología y el precio. Si falta un texto o una foto no existe, `npm run build` avisa con el nombre del
-archivo y del campo.
+cronología y el producto cuyo precio se muestra. Si falta un texto o una foto no existe,
+`npm run build` avisa con el nombre del archivo y del campo.
+
+## Editar precios
+
+Los precios "Desde" de Gotuuri están en un solo lugar: `src/data/prices.ts`. Al cambiar uno ahí, se
+actualiza en todas las páginas (tarifas de Visitas, fichas de iglesias, Museo, Mirador y preguntas
+frecuentes). En ese mismo archivo se indica el mes en que se revisaron (`pricesCheckedAt`).
 
 ## Convenciones
 
@@ -79,7 +85,9 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
 2. ✅ Plantilla (idiomas, SEO, menú, footer) y portada en español e inglés
-3. 🔄 Contenido en datos y resto de páginas (listas: las 6 fichas de iglesias)
+3. 🔄 Contenido en datos y resto de páginas. Listas: las 6 fichas de iglesias y Visita Cultural
+   (Visitas, Historia, Museo de la Merced, Mirador y Semana Santa). Faltan Agenda, Horarios,
+   Sacramentos, Música, Conservación, Educación y Contacto.
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados
 6. ⏳ Analíticas

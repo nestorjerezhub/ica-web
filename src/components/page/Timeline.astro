@@ -2,22 +2,29 @@
 /**
  * Cronología: línea vertical con años y hechos. En pantallas anchas la línea
  * va al centro y los años alternan de lado (sin puntos decorativos).
+ *
+ * Cada año puede llevar su propio color (por ejemplo, el de la iglesia de la
+ * que habla); si no, usa el color de la página.
  */
 import SectionHeading from './SectionHeading.astro';
 
 interface Props {
+  /** Id de la sección, para enlazarla (#cronologia) */
+  id?: string;
   n?: string;
   eyebrow: string;
   title: string;
   titleEm?: string;
-  items: { year: string; text: string }[];
+  items: { year: string; text: string; color?: string }[];
+  /** Ancho del bloque: "narrow" en las fichas de iglesias, "wide" en Historia */
+  width?: 'narrow' | 'wide';
 }
 
-const { n, eyebrow, title, titleEm, items } = Astro.props;
+const { id, n, eyebrow, title, titleEm, items, width = 'narrow' } = Astro.props;
 ---
 
-<section class="bg-stone band-tint border-y border-gray-200 py-20 md:py-28">
-  <div class="mx-auto max-w-3xl px-6">
+<section id={id} class="bg-stone band-tint border-y border-gray-200 py-20 md:py-28">
+  <div class:list={['mx-auto px-6', width === 'wide' ? 'max-w-6xl' : 'max-w-3xl']}>
     <SectionHeading
       n={n}
       eyebrow={eyebrow}
@@ -28,7 +35,7 @@ const { n, eyebrow, title, titleEm, items } = Astro.props;
     />
     <ol class="tl tl-split">
       {items.map((item) => (
-        <li class="tl-item" data-reveal>
+        <li class="tl-item" style={item.color ? `--accent: ${item.color}` : undefined} data-reveal>
           <p class="tl-year">{item.year}</p>
           <p class="mt-2 text-sm leading-relaxed text-gray-700">{item.text}</p>
         </li>

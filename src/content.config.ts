@@ -9,6 +9,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { prices, type PriceKey } from './data/prices';
 import { routes, type RouteKey } from './i18n/routes';
 
 /** Texto en los dos idiomas */
@@ -19,6 +20,9 @@ const paragraphs = z.object({ es: z.array(z.string()), en: z.array(z.string()) }
 
 /** Una página del sitio (clave de src/i18n/routes.ts) */
 const routeKey = z.enum(Object.keys(routes) as [RouteKey, ...RouteKey[]]);
+
+/** Un producto con precio (clave de src/data/prices.ts) */
+const priceKey = z.enum(Object.keys(prices) as [PriceKey, ...PriceKey[]]);
 
 /** Valor que puede ser igual en ambos idiomas ("1674") o traducido ("S. XVIII" / "18th c.") */
 const value = z.union([z.string(), localized]);
@@ -94,8 +98,8 @@ const iglesias = defineCollection({
         title: localized,
         text: localized,
         priceLabel: localized,
-        /** Precio "desde" del listado de Gotuuri */
-        price: z.string(),
+        /** Producto cuyo precio "desde" se muestra (clave de src/data/prices.ts) */
+        price: priceKey,
         buyLabel: localized,
         /** Segundo botón: una página del sitio (clave de src/i18n/routes.ts) */
         link: z.object({ route: routeKey, label: localized }),

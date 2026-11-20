@@ -1,0 +1,26 @@
+---
+/**
+ * Menú de secciones de una página larga, fijo bajo el menú principal.
+ * Marca la sección que se está leyendo (src/scripts/subnav.ts).
+ */
+interface Props {
+  /** Nombre del menú para lectores de pantalla */
+  label: string;
+  /** Enlaces a las secciones: id de la sección (sin #) y texto */
+  items: { id: string; label: string }[];
+}
+
+const { label, items } = Astro.props;
+---
+
+<nav class="subnav mt-16" aria-label={label} data-subnav>
+  <div class="no-scrollbar mx-auto flex max-w-7xl overflow-x-auto px-2 sm:px-6">
+    {items.map((item) => (
+      <a href={`#${item.id}`}>{item.label}</a>
+    ))}
+  </div>
+</nav>
+
+<script>
+  import '../../scripts/subnav';
+</script>

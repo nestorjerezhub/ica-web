@@ -1,0 +1,470 @@
+---
+/**
+ * Museo Orden de la Merced (incluye la sección del Museo de Arte Moderno),
+ * en español o inglés. La usan src/pages/museo-merced.astro y
+ * src/pages/en/merced-museum.astro.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ClosingBand from '../components/page/ClosingBand.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import MasonryGallery from '../components/page/MasonryGallery.astro';
+import MobileCta from '../components/page/MobileCta.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { formatPrice } from '../data/prices';
+import { contact, mailtoUrl, ticketsUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPoster from '../assets/video/museo-merced-poster.webp';
+import museumLogo from '../assets/museo/logo-museo-merced.png';
+import virgenPiedra from '../assets/museo/virgen-piedra.webp';
+import virgenMerced from '../assets/museo/virgen-merced.webp';
+import sala1 from '../assets/museo/sala-1.webp';
+import escapeSala from '../assets/museo/escape-sala.webp';
+import salaRoja from '../assets/museo/sala-roja.webp';
+import vitrina from '../assets/museo/vitrina.webp';
+import sala2 from '../assets/museo/sala-2.webp';
+import visitantes from '../assets/museo/visitantes.webp';
+import schoolsPhoto from '../assets/educacion/patio.webp';
+import amcaEntrance from '../assets/museo/entrada.webp';
+import amcaLogo from '../assets/museo/logo-amca.png';
+import closingPhoto from '../assets/museo/escape-pista.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tickets = ticketsUrl[lang];
+const price = formatPrice('museoMerced');
+
+const content = {
+  es: {
+    title: 'Museo Orden de la Merced',
+    description:
+      'Museo experiencia de la Orden de la Merced en el Casco Antiguo de Panamá: más de 100 piezas entre documentos, manuscritos, imaginería, pintura colonial, orfebrería y platería.',
+    hero: {
+      crumb: 'Museo',
+      eyebrow: 'Museo experiencia · Iglesia de la Merced',
+      title: 'Museo',
+      titleEm: 'Orden de la Merced',
+      intro:
+        'Más de cien piezas que cuentan la presencia de la Orden Mercedaria en Panamá, siempre al servicio de la sociedad panameña.',
+      buy: 'Comprar entrada',
+      more: 'La colección',
+    },
+    facts: [
+      { value: '+100', label: 'Piezas en la colección', count: 100 },
+      { value: '5', label: 'Ámbitos expositivos' },
+      { value: '2', label: 'Plantas' },
+      { value: '1742', label: 'Libros parroquiales desde' },
+    ],
+    origin: {
+      logoAlt: 'Logotipo Orden de la Merced, Guardiana de la historia, Museo Experiencia',
+      logoCaption: 'Orden de la Merced · Guardiana de la historia',
+      eyebrow: 'El museo',
+      title: 'Guardiana',
+      titleEm: 'de la historia',
+      lede: 'El museo nace de la iniciativa de Fray Javier Mañas García O. de M., quien impulsó un espacio expositivo para mostrar la historia de la Orden en tierra istmeña.',
+      paragraphs: [
+        'En 2010, gracias al mecenazgo de amigos y benefactores de la Orden de la Merced, se inauguró la primera sala museística, con una muestra de los libros parroquiales que la Iglesia de la Merced salvaguarda desde 1742.',
+        'Nueve años después, en 2019, en el marco de la visita del Papa Francisco a Panamá y la Jornada Mundial de la Juventud, se amplió la oferta cultural que hoy podemos disfrutar. El diseño museográfico estuvo a cargo de EVE Museos, a través de su director Ricardo Cano y su equipo, con curaduría y coordinación de Wendy Tribaldos como contraparte panameña, en un tiempo récord de 16 semanas.',
+      ],
+      milestones: [
+        {
+          year: '1742',
+          text: 'Inicio de los libros parroquiales que custodia la Iglesia de la Merced.',
+        },
+        { year: '2010', text: 'Se inaugura la primera sala museística.' },
+        {
+          year: '2019',
+          text: 'Ampliación del museo con motivo de la JMJ y la visita del Papa Francisco.',
+        },
+      ],
+    },
+    collection: {
+      eyebrow: 'La colección',
+      title: 'Memoria histórica',
+      titleEm: 'de nuestro país',
+      text: 'Importantes documentos históricos religiosos, manuscritos, imaginería, pintura colonial, orfebrería y platería evidencian la presencia de la Orden a lo largo de la historia. El recorrido se divide en cinco ámbitos distribuidos en dos plantas.',
+      types: [
+        'Documentos históricos religiosos',
+        'Manuscritos',
+        'Imaginería',
+        'Pintura colonial',
+        'Orfebrería',
+        'Platería',
+      ],
+      photos: [
+        'Escultura de la Virgen tallada en piedra',
+        'Imagen de la Virgen de la Merced con el Niño en una sala del museo',
+        'Sala del museo con vitrinas',
+        'Participantes del Escape Room recorriendo las vitrinas del museo',
+        'Sala de bienvenida del Museo Orden de la Merced',
+        'Vitrina con imaginería y piezas de la colección',
+        'Gran sala de exhibición del museo',
+        'Visitantes frente a una vitrina iluminada',
+      ],
+    },
+    education: {
+      alt: 'Estudiantes en una actividad educativa',
+      badge: 'Talleres sin costo',
+      eyebrow: 'Un museo que enseña',
+      title: 'Parte de la oferta',
+      titleEm: 'educativa mercedaria',
+      text: 'Este museo experiencia forma parte de la oferta educativa que desarrolla la Obra Mercedaria de Panamá. Su programa está destinado a estudiantes, para comprender a través del museo y su colección la obra de la Orden Mercedaria en Panamá y la parte histórica y patrimonial de su entorno.',
+      contactBefore: 'Para grupos escolares escribe a ',
+      contactAfter: ' con al menos dos semanas de antelación.',
+      subject: 'Visita escolar al Museo de la Merced',
+      program: 'Programa educativo',
+    },
+    modernArt: {
+      alt: 'Fachada blanca con la entrada al museo y la señalización AMCA',
+      logoAlt: 'Logotipo Arte Moderno Casco Antiguo',
+      eyebrow: 'También en el Casco Antiguo',
+      title: 'Museo de',
+      titleEm: 'Arte Moderno',
+      text: 'Arte Moderno Casco Antiguo completa el recorrido cultural del barrio con una propuesta para descubrir el alma de Latinoamérica a través del arte. Reserva tu entrada en línea.',
+      cta: 'Entrada al museo',
+    },
+    closing: {
+      title: 'Una historia que',
+      titleEm: 'se recorre',
+      text: `La entrada individual está disponible desde ${price}. También está incluida en el Paquete Completo y en el Tour guiado por las iglesias.`,
+      buy: 'Comprar entrada',
+      church: 'La Iglesia de la Merced',
+      churchShort: 'La iglesia',
+    },
+  },
+
+  en: {
+    title: 'Order of Mercy Museum',
+    description:
+      'The Order of Mercy experience museum in Panama’s Casco Antiguo: over 100 pieces including documents, manuscripts, religious sculpture, colonial painting, goldwork and silverwork.',
+    hero: {
+      crumb: 'Museum',
+      eyebrow: 'Experience museum · Church of La Merced',
+      title: 'Museum of the',
+      titleEm: 'Order of Mercy',
+      intro:
+        'Over a hundred pieces that tell the story of the Mercedarian Order in Panama, always at the service of Panamanian society.',
+      buy: 'Buy ticket',
+      more: 'The collection',
+    },
+    facts: [
+      { value: '100+', label: 'Pieces in the collection', count: 100 },
+      { value: '5', label: 'Exhibition areas' },
+      { value: '2', label: 'Floors' },
+      { value: '1742', label: 'Parish records since' },
+    ],
+    origin: {
+      logoAlt: 'Order of Mercy logo, Guardian of history, Experience Museum',
+      logoCaption: 'Order of Mercy · Guardian of history',
+      eyebrow: 'The museum',
+      title: 'Guardian',
+      titleEm: 'of history',
+      lede: 'The museum was born from the initiative of Friar Javier Mañas García O. de M., who championed an exhibition space to share the history of the Order on the isthmus.',
+      paragraphs: [
+        'In 2010, thanks to the patronage of friends and benefactors of the Order of Mercy, the first museum room opened, displaying the parish records that the Church of La Merced has safeguarded since 1742.',
+        'Nine years later, in 2019, during Pope Francis’s visit to Panama and World Youth Day, the museum expanded into what visitors enjoy today. The exhibition design was led by EVE Museos, through its director Ricardo Cano and his team, with curation and coordination by Wendy Tribaldos as the Panamanian counterpart, in a record time of 16 weeks.',
+      ],
+      milestones: [
+        { year: '1742', text: 'The parish records kept by the Church of La Merced begin.' },
+        { year: '2010', text: 'The first museum room opens.' },
+        {
+          year: '2019',
+          text: 'The museum expands for World Youth Day and Pope Francis’s visit.',
+        },
+      ],
+    },
+    collection: {
+      eyebrow: 'The collection',
+      title: 'The historical memory',
+      titleEm: 'of our country',
+      text: 'Important historical religious documents, manuscripts, religious sculpture, colonial painting, goldwork and silverwork show the presence of the Order throughout history. The tour is divided into five areas across two floors.',
+      types: [
+        'Historical religious documents',
+        'Manuscripts',
+        'Religious sculpture',
+        'Colonial painting',
+        'Goldwork',
+        'Silverwork',
+      ],
+      photos: [
+        'Sculpture of the Virgin carved in stone',
+        'Image of Our Lady of Mercy with the Child in a museum room',
+        'Museum room with display cases',
+        'Escape Room participants exploring the museum display cases',
+        'Welcome room of the Order of Mercy Museum',
+        'Display case with religious sculpture and pieces from the collection',
+        'Large exhibition hall of the museum',
+        'Visitors in front of a lit display case',
+      ],
+    },
+    education: {
+      alt: 'Students during an educational activity',
+      badge: 'Free workshops',
+      eyebrow: 'A museum that teaches',
+      title: 'Part of the Mercedarian',
+      titleEm: 'education program',
+      text: 'This experience museum is part of the education program run by the Mercedarian Order in Panama. It is designed for students, to understand through the museum and its collection the work of the Order in Panama and the history and heritage of its surroundings.',
+      contactBefore: 'For school groups, write to ',
+      contactAfter: ' at least two weeks in advance.',
+      subject: 'School visit to the Merced Museum',
+      program: 'Education program',
+    },
+    modernArt: {
+      alt: 'White façade with the museum entrance and the AMCA sign',
+      logoAlt: 'Arte Moderno Casco Antiguo logo',
+      eyebrow: 'Also in the Casco Antiguo',
+      title: 'Modern',
+      titleEm: 'Art Museum',
+      text: 'Arte Moderno Casco Antiguo completes the cultural route of the neighborhood, inviting you to discover the soul of Latin America through art. Book your ticket online.',
+      cta: 'Museum tickets',
+    },
+    closing: {
+      title: 'A story you can',
+      titleEm: 'walk through',
+      text: `Single tickets start at ${price}. Entry is also included in the Complete Package and the Guided tour of the churches.`,
+      buy: 'Buy ticket',
+      church: 'The Church of La Merced',
+      churchShort: 'The church',
+    },
+  },
+} as const;
+
+const c = content[lang];
+
+const galleryImages = [
+  virgenPiedra,
+  virgenMerced,
+  sala1,
+  escapeSala,
+  salaRoja,
+  vitrina,
+  sala2,
+  visitantes,
+];
+const gallery = galleryImages.map((src, i) => ({ src, alt: c.collection.photos[i] ?? '' }));
+const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+---
+
+<BaseLayout
+  lang={lang}
+  route="museoMerced"
+  title={c.title}
+  description={c.description}
+  accent="#8a1525"
+>
+  <PageHero
+    lang={lang}
+    section="nav.visita"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPoster}
+    alt=""
+    video="/video/museo-merced.mp4"
+    cue={t('hero.cue')}
+  >
+    <Fragment slot="actions">
+      <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+        {c.hero.buy}
+        <Icon name="arrow-right" />
+      </a>
+      <a href="#coleccion" class="btn btn-ghost">
+        {c.hero.more}
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <!-- 01 · Origen del museo -->
+  <section id="origen" class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-start gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <figure class="lg:sticky lg:top-28 lg:col-span-5" data-reveal>
+        <div class="bg-stone band-tint flex items-center justify-center border border-gray-200 p-10 sm:p-14">
+          <Image src={museumLogo} alt={c.origin.logoAlt} class="h-64 w-auto sm:h-80" />
+        </div>
+        <figcaption class="mt-4 text-center text-xs tracking-[.2em] text-gray-600 uppercase">
+          {c.origin.logoCaption}
+        </figcaption>
+      </figure>
+      <div class="lg:col-span-7">
+        <SectionHeading
+          n="01"
+          eyebrow={c.origin.eyebrow}
+          title={c.origin.title}
+          titleEm={c.origin.titleEm}
+          class="mb-8"
+        />
+        <p class="lede mb-7 text-navy" data-reveal="2">
+          {c.origin.lede}
+        </p>
+        <div class="prose-ica" data-reveal="2">
+          {c.origin.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        <ol
+          class="mt-12 grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 sm:grid-cols-3"
+          data-reveal="3"
+        >
+          {c.origin.milestones.map((item) => (
+            <li class="bg-white p-6">
+              <p class="font-display text-4xl leading-none font-bold text-merced">{item.year}</p>
+              <p class="mt-3 text-sm leading-relaxed text-gray-600">{item.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- La colección -->
+  <section id="coleccion" class="band-dark vignette py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-14 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <p class="eyebrow eyebrow-light mb-5" data-reveal>
+            {c.collection.eyebrow}
+          </p>
+          <h2 class="sec-title text-white" data-reveal="1">
+            {c.collection.title} <em class="text-white/60!">{c.collection.titleEm}</em>
+          </h2>
+        </div>
+        <p class="self-end leading-relaxed text-white/70 lg:col-span-6" data-reveal="2">
+          {c.collection.text}
+        </p>
+      </div>
+      <ul
+        class="mb-14 grid grid-cols-2 gap-px border border-white/10 bg-white/10 md:grid-cols-3 lg:grid-cols-6"
+        data-reveal
+      >
+        {c.collection.types.map((type, i) => (
+          <li class="bg-black/60 p-5">
+            <span class="font-display text-xl font-bold text-[#e8613a]" aria-hidden="true">
+              {romanNumerals[i]}
+            </span>
+            <p class="mt-3 text-sm leading-snug font-semibold text-white">{type}</p>
+          </li>
+        ))}
+      </ul>
+      <MasonryGallery lang={lang} photos={gallery} />
+    </div>
+  </section>
+
+  <!-- 02 · Educación -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div class="relative" data-reveal>
+        <Image
+          src={schoolsPhoto}
+          alt={c.education.alt}
+          widths={[480, 800, 1000]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="aspect-[5/4] w-full object-cover"
+        />
+        <span class="absolute -top-4 -right-4 hidden h-28 w-28 items-center justify-center rounded-full bg-merced p-3 text-center text-[10px] leading-tight font-bold tracking-[.18em] text-white uppercase sm:flex">
+          {c.education.badge}
+        </span>
+      </div>
+      <div>
+        <SectionHeading
+          n="02"
+          eyebrow={c.education.eyebrow}
+          title={c.education.title}
+          titleEm={c.education.titleEm}
+          class="mb-7"
+        />
+        <p class="mb-5 leading-relaxed text-gray-700" data-reveal="2">
+          {c.education.text}
+        </p>
+        <p class="mb-8 text-sm leading-relaxed text-gray-600" data-reveal="2">
+          {c.education.contactBefore}
+          <a
+            href={mailtoUrl(contact.schoolsEmail, c.education.subject)}
+            class="font-semibold break-all text-merced"
+          >
+            {contact.schoolsEmail}
+          </a>
+          {c.education.contactAfter}
+        </p>
+        <a href={routePath('educacion', lang)} class="btn btn-outline" data-reveal="3">
+          {c.education.program}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Museo de Arte Moderno (el menú enlaza aquí: #arte-moderno) -->
+  <section
+    id="arte-moderno"
+    class="bg-stone band-tint border-y border-gray-200 py-20 md:py-28"
+    style="--accent: var(--color-navy)"
+  >
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <div class="group lg:col-span-7" data-reveal>
+        <div class="card-media aspect-[16/10]">
+          <Image
+            src={amcaEntrance}
+            alt={c.modernArt.alt}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-5">
+        <Image src={amcaLogo} alt={c.modernArt.logoAlt} class="mb-8 h-28 w-auto" data-reveal />
+        <SectionHeading
+          eyebrow={c.modernArt.eyebrow}
+          title={c.modernArt.title}
+          titleEm={c.modernArt.titleEm}
+          class="mb-6"
+        />
+        <p class="mb-8 leading-relaxed text-gray-700" data-reveal="2">
+          {c.modernArt.text}
+        </p>
+        <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary" data-reveal="3">
+          {c.modernArt.cta}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <ClosingBand
+    image={closingPhoto}
+    focus="70% 30%"
+    tint="20 4 8"
+    layout="stacked"
+    title={c.closing.title}
+    titleEm={c.closing.titleEm}
+    text={c.closing.text}
+  >
+    <Fragment slot="actions">
+      <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+        {c.closing.buy}
+        <Icon name="arrow-right" />
+      </a>
+      <a href={routePath('merced', lang)} class="btn btn-ghost">
+        {c.closing.church}
+      </a>
+    </Fragment>
+  </ClosingBand>
+
+  <MobileCta
+    slot="after-footer"
+    lang={lang}
+    buyLabel={c.hero.buy}
+    secondary={{ kind: 'link', href: routePath('merced', lang), label: c.closing.churchShort }}
+  />
+</BaseLayout>

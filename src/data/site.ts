@@ -28,7 +28,30 @@ export const contact = {
     weekdays: { es: '8:00 a.m. a 3:00 p.m.', en: '8:00 a.m. to 3:00 p.m.' },
     saturday: { es: '8:00 a.m. a 12:00 p.m.', en: '8:00 a.m. to 12:00 p.m.' },
   } satisfies Record<string, Record<Lang, string>>,
+
+  /** Contactos por área */
+  visits: {
+    /** Visitas guiadas y grupos */
+    email: 'museomerced@mercedpanama.org',
+    whatsapp: { display: '+507 6739-3286', link: '50767393286' } satisfies Phone,
+  },
+  /** Grupos escolares y Museo de la Merced */
+  schoolsEmail: 'katherine.gomez@mercedpanama.org',
+  /** Archivo Histórico Arquidiocesano (consultas con cita) */
+  archiveEmail: 'biblioteca.neri@mercedpanama.org',
+  /** Voluntariado y Semana Santa */
+  cofradiaEmail: 'cofradia@icapanama.org',
 } as const;
+
+/** Enlace de WhatsApp con un mensaje ya escrito */
+export function whatsappUrl(number: string, message?: string): string {
+  return `https://wa.me/${number}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}
+
+/** Enlace de correo con asunto ya escrito */
+export function mailtoUrl(email: string, subject?: string): string {
+  return `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+}
 
 export const social = {
   instagram: 'https://www.instagram.com/icascoantiguopanama/',
@@ -64,4 +87,10 @@ export const indexable = false;
 export const links = {
   gotuuri: 'https://gotuuri.com',
   countryBrand: 'https://panama.pa/',
+} as const;
+
+/** Documentos descargables (están en public/docs/) */
+export const docs = {
+  mapaCasco: '/docs/mapa-casco-antiguo.pdf',
+  programaEducativo: '/docs/programa-educativo-tipos-de-visita.pdf',
 } as const;

@@ -19,6 +19,7 @@ import PrevNext from '../components/page/PrevNext.astro';
 import SplitSection from '../components/page/SplitSection.astro';
 import Timeline from '../components/page/Timeline.astro';
 import { churchCards } from '../data/churches';
+import { formatPrice } from '../data/prices';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -145,7 +146,7 @@ const nextNumber = () => String(++sectionCount).padStart(2, '0');
     title={L(data.cta.title)}
     text={L(data.cta.text)}
     priceLabel={L(data.cta.priceLabel)}
-    price={data.cta.price}
+    price={formatPrice(data.cta.price)}
     buyLabel={L(data.cta.buyLabel)}
     link={{ href: routePath(data.cta.link.route, lang), label: L(data.cta.link.label) }}
   />

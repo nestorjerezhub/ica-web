@@ -138,7 +138,7 @@ cta:
     es: 'Conoce de cerca el Altar de Oro y la historia agustina que custodia este templo desde 1675.'
     en: 'See the Golden Altar up close and the Augustinian history this church has safeguarded since 1675.'
   priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
-  price: '$2.54'
+  price: iglesia
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: horarios

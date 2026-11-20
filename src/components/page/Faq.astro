@@ -1,0 +1,53 @@
+---
+/**
+ * Preguntas frecuentes en acordeón. Usa <details> nativo: funciona sin
+ * JavaScript y con el teclado. La primera pregunta arranca abierta.
+ *
+ * Las respuestas pueden llevar enlaces: cada respuesta es una lista de
+ * partes de texto, y una parte con "href" se vuelve enlace.
+ */
+import SectionHeading from './SectionHeading.astro';
+
+export type AnswerPart = string | { text: string; href: string; external?: boolean };
+
+interface Props {
+  n?: string;
+  eyebrow: string;
+  title: string;
+  titleEm?: string;
+  items: { question: string; answer: AnswerPart[] }[];
+}
+
+const { n, eyebrow, title, titleEm, items } = Astro.props;
+---
+
+<section class="bg-stone border-t border-gray-200 py-20 md:py-28">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-5 sm:px-8 lg:grid-cols-12">
+    <SectionHeading n={n} eyebrow={eyebrow} title={title} titleEm={titleEm} class="lg:col-span-4" />
+    <div class="lg:col-span-8" data-reveal="2">
+      {items.map((item, i) => (
+        <details class="acc" open={i === 0}>
+          <summary>
+            {item.question}
+            <span class="pm" aria-hidden="true" />
+          </summary>
+          <p class="acc-body">
+            {item.answer.map((part) =>
+              typeof part === 'string' ? (
+                part
+              ) : (
+                <a
+                  href={part.href}
+                  target={part.external ? '_blank' : undefined}
+                  rel={part.external ? 'noopener' : undefined}
+                >
+                  {part.text}
+                </a>
+              ),
+            )}
+          </p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

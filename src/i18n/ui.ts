@@ -105,6 +105,13 @@ const es = {
   'church.crestOf': 'Escudo de',
   'church.prev': 'Iglesia anterior',
   'church.next': 'Siguiente iglesia',
+  'a11y.sections': 'Secciones de la página',
+  'a11y.videoPlayer': 'Reproductor de video',
+  'hero.cue': 'Descubre',
+  'video.watch': 'Ver video',
+  'price.from': 'Desde',
+  'price.currency': 'USD',
+  'cta.buyTicket': 'Comprar entrada',
 } as const;
 
 export type UIKey = keyof typeof es;
@@ -199,6 +206,13 @@ const en: Record<UIKey, string> = {
   'church.crestOf': 'Coat of arms of',
   'church.prev': 'Previous church',
   'church.next': 'Next church',
+  'a11y.sections': 'Page sections',
+  'a11y.videoPlayer': 'Video player',
+  'hero.cue': 'Discover',
+  'video.watch': 'Watch video',
+  'price.from': 'From',
+  'price.currency': 'USD',
+  'cta.buyTicket': 'Buy ticket',
 };
 
 export const ui: Record<Lang, Record<UIKey, string>> = { es, en };

@@ -1,0 +1,38 @@
+---
+/**
+ * Visor de fotos a pantalla completa. Va dentro de una sección con
+ * [data-gallery], junto a los enlaces [data-lightbox-item] de las fotos
+ * (src/scripts/lightbox.ts).
+ */
+import Icon from '../Icon.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Foto con la que arranca el visor (la primera de la galería) */
+  firstSrc?: string;
+}
+
+const { lang, firstSrc } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<dialog class="lightbox" aria-label={t('a11y.gallery')} data-lightbox>
+  <button type="button" class="lb-close" aria-label={t('a11y.close')} data-lightbox-close>
+    <Icon name="close" class="h-5 w-5" />
+  </button>
+  <button type="button" class="lb-prev" aria-label={t('a11y.prev')} data-lightbox-prev>
+    <Icon name="chevron-left" class="h-5 w-5" />
+  </button>
+  <!-- "lazy" evita descargar la foto hasta que se abra el visor -->
+  <img src={firstSrc} alt="" loading="lazy" decoding="async" data-lightbox-image />
+  <button type="button" class="lb-next" aria-label={t('a11y.next')} data-lightbox-next>
+    <Icon name="chevron-right" class="h-5 w-5" />
+  </button>
+  <p class="lb-cap" data-lightbox-caption></p>
+</dialog>
+
+<script>
+  import '../../scripts/lightbox';
+</script>

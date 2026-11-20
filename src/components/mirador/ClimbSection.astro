@@ -1,0 +1,174 @@
+---
+/**
+ * "El ascenso" del Mirador: la sección se alarga y su contenido queda fijo
+ * mientras, al hacer scroll, un contador recorre los 142 escalones, se
+ * ilumina cada etapa y la foto de los arcos da paso a la vista de la ciudad
+ * (src/scripts/climb.ts).
+ *
+ * Sin JavaScript, o si el visitante pidió menos movimiento, se ve como una
+ * sección normal con todo el texto visible.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  /** Total de escalones */
+  steps: number;
+  label: string;
+  stepLabel: string;
+  /** Texto bajo el número: "de 142 hasta la cima" */
+  ofTotal: string;
+  stages: { title: string; text: string }[];
+  /** Foto inicial (abajo) y foto final (la vista desde arriba) */
+  startImage: ImageMetadata;
+  endImage: ImageMetadata;
+}
+
+const { steps, label, stepLabel, ofTotal, stages, startImage, endImage } = Astro.props;
+
+// Punto del recorrido (0 a 1) en que se ilumina cada etapa
+const stageStarts = [0, 0.38, 0.78];
+---
+
+<section class="climb" aria-label={label} data-climb={steps}>
+  <div class="climb-inner">
+    <div class="climb-bg" aria-hidden="true">
+      <Image src={startImage} alt="" widths={[960, 1600]} sizes="100vw" class="climb-start" />
+      <Image src={endImage} alt="" widths={[960, 1600]} sizes="100vw" class="climb-end" />
+    </div>
+    <div class="climb-shade"></div>
+    <div class="climb-rail" aria-hidden="true">
+      <i data-climb-bar></i>
+    </div>
+
+    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="eyebrow eyebrow-light mb-2">{stepLabel}</p>
+        <!-- El número cambia con el scroll: los lectores de pantalla leen el total -->
+        <p class="climb-n" aria-hidden="true" data-climb-count>
+          {steps}
+        </p>
+        <p class="mt-3 text-sm tracking-[.25em] text-white/60 uppercase">{ofTotal}</p>
+      </div>
+      <ol class="space-y-7 pr-8 sm:pr-12 lg:col-span-5">
+        {stages.map((stage, i) => (
+          <li class="stage" data-at={stageStarts[i] ?? 0}>
+            <p class="stage-title font-display mb-1 text-2xl font-bold">{stage.title}</p>
+            <p class="text-sm leading-relaxed text-white/75">{stage.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .climb {
+    position: relative;
+    background: #060a10;
+    color: #fff;
+  }
+  /* Con JavaScript la sección mide casi tres pantallas: es el "recorrido" del scroll */
+  :global(.js) .climb {
+    height: 280vh;
+  }
+  .climb-inner {
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .climb-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+  .climb-bg :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .climb-bg :global(.climb-start) {
+    filter: brightness(0.35) saturate(0.6);
+  }
+  :global(.js) .climb-bg :global(.climb-end) {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  .climb-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgb(6 10 16 / 0.92),
+      rgb(6 10 16 / 0.55) 55%,
+      rgb(6 10 16 / 0.25)
+    );
+  }
+  .climb-n {
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 30vw, 19rem);
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 0.8;
+    letter-spacing: -0.03em;
+  }
+  /* Barra vertical que se llena a medida que se sube */
+  .climb-rail {
+    position: absolute;
+    top: 18%;
+    right: clamp(16px, 4vw, 56px);
+    bottom: 18%;
+    width: 2px;
+    background: rgb(255 255 255 / 0.15);
+  }
+  .climb-rail i {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 0;
+    background: #e8613a;
+  }
+  :global(.js) .stage {
+    opacity: 0.3;
+    transition:
+      opacity 0.5s,
+      transform 0.5s var(--ease);
+  }
+  :global(.js) .stage.is-on {
+    opacity: 1;
+    transform: translateX(6px);
+  }
+  .stage.is-on .stage-title {
+    color: #e8613a;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .climb {
+      height: auto;
+    }
+    .climb-inner {
+      position: relative;
+      height: auto;
+      min-height: 100svh;
+    }
+    :global(.js) .climb-bg :global(.climb-end) {
+      opacity: 1;
+      transform: none;
+    }
+    :global(.js) .stage {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/climb';
+</script>

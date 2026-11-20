@@ -1,0 +1,704 @@
+---
+/**
+ * Historia del Casco Antiguo, en español o inglés.
+ * La usan src/pages/historia.astro y src/pages/en/history.astro.
+ */
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import VideoModal from '../components/VideoModal.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import SubNav from '../components/page/SubNav.astro';
+import Timeline from '../components/page/Timeline.astro';
+import { churchCards } from '../data/churches';
+import { contact, docs, mailtoUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/historia/patrimonio-aerea.webp';
+import videoPosterImage from '../assets/video/historia-casco-antiguo-poster.jpg';
+import mercedHistorica from '../assets/churches/merced/historica.jpg';
+import catedralBn from '../assets/churches/catedral/fachada-bn.webp';
+import sanJoseBn from '../assets/churches/san-jose/fachada-bn.webp';
+import mercedBn from '../assets/churches/merced/fachada-bn.webp';
+import santoDomingoRuinas from '../assets/churches/santo-domingo/ruinas.webp';
+import sanFranciscoBn from '../assets/churches/san-francisco/fachada-bn.webp';
+import sanFelipeNave from '../assets/churches/san-felipe/nave.webp';
+import archivePhoto from '../assets/churches/san-felipe/detalle.webp';
+import mapPreview from '../assets/historia/mapa-casco.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const videoPoster = await getImage({ src: videoPosterImage, width: 1280 });
+
+/** Colores de la cronología (además del de cada iglesia) */
+const historyColor = '#1a5a6a';
+const fireColor = '#c0392b';
+const navy = '#0f1923';
+const color = Object.fromEntries(churchCards.map((church) => [church.id, church.color]));
+
+const content = {
+  es: {
+    title: 'Historia del Casco Antiguo',
+    description:
+      'Historia del Casco Antiguo de Panamá, Patrimonio Mundial de la UNESCO desde 1997: el traslado de la ciudad en 1673, sus iglesias, la exposición Nova Civitas y el archivo arquidiocesano.',
+    hero: {
+      crumb: 'Historia',
+      alt: 'Vista aérea en blanco y negro del Casco Antiguo de Panamá y la Catedral',
+      eyebrow: 'Patrimonio Mundial · UNESCO',
+      title: 'Historia del',
+      titleEm: 'Casco Antiguo',
+      intro:
+        'En 1673 Panamá renació sobre la península del Ancón. Sus iglesias son testigos de más de tres siglos de fe, arte y vida urbana.',
+      explore: 'Recorrer la historia',
+    },
+    facts: [
+      { value: '1673', label: 'Traslado de la ciudad al Ancón' },
+      { value: '1997', label: 'Patrimonio Mundial UNESCO' },
+      { value: '2003', label: 'Se anexa Panamá Viejo' },
+      { value: 'XVII · XVIII', label: 'Siglos de sus casas e iglesias' },
+    ],
+    subnav: {
+      patrimonio: 'Patrimonio',
+      cronologia: 'Cronología',
+      iglesias: 'Iglesias',
+      exposiciones: 'Exposición',
+      archivo: 'Archivo',
+      mapa: 'Mapa',
+    },
+    heritage: {
+      eyebrow: 'Patrimonio Mundial',
+      title: 'Un distrito histórico',
+      titleEm: 'único en el mundo',
+      firstBefore:
+        'En 1997 el Casco Antiguo de Panamá se inscribe en la Lista de Patrimonio Mundial Cultural de la UNESCO. En 2003 se anexa a esta propiedad el Sitio Arqueológico Panamá Viejo, la ciudad fundacional. Hoy ambos forman la propiedad ',
+      firstEm: 'Sitio Arqueológico de Panamá Viejo y Distrito Histórico de Panamá',
+      firstAfter: '.',
+      paragraphs: [
+        'La tipología de las casas e iglesias de los siglos XVII y XVIII representa una etapa importante en el desarrollo de la sociedad colonial española en América y el mundo, uno de los criterios de su inscripción.',
+        'También se consideran excepcionales las casas del siglo XIX y principios del XX, ejemplos de los nuevos desarrollos tecnológicos que trajo la construcción del Canal de Panamá.',
+      ],
+      alt: 'Fotografía histórica de la Iglesia de la Merced y su entorno',
+      caption: 'La Iglesia de la Merced en una fotografía histórica',
+    },
+    timeline: {
+      eyebrow: 'Cronología',
+      title: 'De Panamá Viejo',
+      titleEm: 'a la ciudad de hoy',
+      items: [
+        {
+          year: '1513',
+          color: color.catedral,
+          text: 'Se establece en Santa María la Antigua del Darién la primera diócesis de tierra firme de América.',
+        },
+        {
+          year: '1671',
+          color: navy,
+          text: 'El 28 de enero, el galés Henry Morgan comanda el ataque que destruye la ciudad de Panamá.',
+        },
+        {
+          year: '1673',
+          color: historyColor,
+          text: 'El 21 de enero la ciudad se traslada a una península más abrigada y fácil de defender: el sitio del Ancón.',
+        },
+        {
+          year: '1674',
+          color: color.catedral,
+          text: 'Comienza la construcción de la Catedral, apenas un año después del traslado.',
+        },
+        {
+          year: '1675',
+          color: color['san-jose'],
+          text: 'Los Agustinos Recoletos levantan la Iglesia de San José, uno de los primeros conjuntos de la nueva ciudad.',
+        },
+        {
+          year: '1688',
+          color: color['san-felipe'],
+          text: 'Se inicia el Oratorio San Felipe Neri, cuyo claustro funcionó como hospital de sacerdotes y religiosos.',
+        },
+        {
+          year: '1720',
+          color: color.merced,
+          text: 'La Merced construye su templo de mampostería con material de su templo en Panamá Viejo: es “la de las dos ciudades”.',
+        },
+        {
+          year: '1737',
+          color: fireColor,
+          text: 'El Fuego Grande daña la Catedral en obra y destruye San José. San Felipe Neri alberga las funciones de la catedral.',
+        },
+        {
+          year: '1756',
+          color: fireColor,
+          text: 'Tras el Fuego Chico, el Oratorio San Felipe Neri queda en ruinas.',
+        },
+        {
+          year: '1821',
+          color: navy,
+          text: 'Independencia de Panamá de España. En 1822 se une a la Gran Colombia.',
+        },
+        {
+          year: '1918',
+          color: color['san-francisco'],
+          text: 'El arquitecto Leonardo Villanueva Meyer interviene San Francisco de Asís con una mezcla de estilos románico, gótico y renacentista.',
+        },
+        {
+          year: '1997',
+          color: historyColor,
+          text: 'El Casco Antiguo entra en la Lista de Patrimonio Mundial de la UNESCO. En 2003 se le anexa Panamá Viejo.',
+        },
+        {
+          year: '2019',
+          color: color.catedral,
+          text: 'El Papa Francisco visita Panamá durante la Jornada Mundial de la Juventud y consagra el altar de la Catedral Basílica.',
+        },
+      ],
+    },
+    churches: {
+      eyebrow: 'Las iglesias',
+      title: 'Cada templo,',
+      titleEm: 'un capítulo',
+      text: 'Pasa el cursor o toca cada iglesia para devolverle el color y conocer su historia.',
+      cards: {
+        catedral: { title: 'Catedral Basílica', note: 'Desde 1674' },
+        'san-jose': { title: 'San José', note: 'Altar de Oro' },
+        merced: { title: 'La Merced', note: 'La de las dos ciudades' },
+        'santo-domingo': { title: 'Santo Domingo', note: 'El Arco Chato' },
+        'san-francisco': { title: 'San Francisco de Asís', note: 'Mosaicos y mirador' },
+        'san-felipe': { title: 'San Felipe Neri', note: 'Desde 1688' },
+      } as Record<string, { title: string; note: string }>,
+    },
+    exhibition: {
+      eyebrow: 'Exposición · Catedral Basílica',
+      title: 'Nova Civitas',
+      subtitle: 'A 350 años de la fundación de la ciudad',
+      text: 'Una exhibición que presenta la evolución de la ciudad de Panamá a través de mapas históricos de los siglos XVI al XIX, con un hilo conductor: la presencia de la Santa Iglesia desde el diseño y la concepción del nuevo emplazamiento, y su permanencia hasta hoy.',
+      credits:
+        'Realizada en colaboración con el Centro de Investigaciones Históricas, Antropológicas y Culturales AIP y la Embajada de España.',
+      whereLabel: 'Dónde y cuándo',
+      place: 'Catedral Basílica Santa María la Antigua',
+      days: 'Lunes a domingo',
+      hours: '7:00 a.m. a 7:00 p.m.',
+      cta: 'Conocer la Catedral',
+    },
+    archive: {
+      alt: 'Detalle arquitectónico del Oratorio San Felipe Neri',
+      eyebrow: 'Investigación',
+      title: 'Archivo Histórico',
+      titleEm: 'Arquidiocesano',
+      latin: 'Archivum Arcidiocesanum Historicum · Panamá',
+      text: 'El Archivo Histórico de la Arquidiócesis de Panamá tiene su sede en el Oratorio San Felipe Neri. La consulta se realiza con cita previa.',
+      seat: { label: 'Sede', value: 'Oratorio San Felipe Neri' },
+      hours: { label: 'Consulta', days: 'Martes a jueves', time: '9:00 a.m. a 5:00 p.m.' },
+      appointment: { label: 'Cita previa', subject: 'Cita Archivo Histórico Arquidiocesano' },
+    },
+    map: {
+      alt: 'Mapa turístico del Casco Antiguo de Panamá',
+      eyebrow: 'Mapa',
+      title: 'Orienta',
+      titleEm: 'tu recorrido',
+      text: 'Descarga el mapa del Casco Antiguo de Panamá con iglesias, museos, plazas, monumentos y recorridos turísticos.',
+      download: 'Descargar mapa (PDF)',
+      plan: 'Planificar visita',
+    },
+  },
+
+  en: {
+    title: 'History of the Casco Antiguo',
+    description:
+      'History of Panama’s Casco Antiguo, a UNESCO World Heritage Site since 1997: the move of the city in 1673, its churches, the Nova Civitas exhibition and the archdiocesan archive.',
+    hero: {
+      crumb: 'History',
+      alt: 'Black and white aerial view of the Casco Antiguo of Panama and the Cathedral',
+      eyebrow: 'World Heritage · UNESCO',
+      title: 'History of the',
+      titleEm: 'Casco Antiguo',
+      intro:
+        'In 1673 Panama was reborn on the Ancón peninsula. Its churches bear witness to more than three centuries of faith, art and city life.',
+      explore: 'Explore the history',
+    },
+    facts: [
+      { value: '1673', label: 'The city moves to the Ancón site' },
+      { value: '1997', label: 'UNESCO World Heritage Site' },
+      { value: '2003', label: 'Panamá Viejo is added' },
+      { value: '17th · 18th', label: 'Centuries of its houses and churches' },
+    ],
+    subnav: {
+      patrimonio: 'Heritage',
+      cronologia: 'Timeline',
+      iglesias: 'Churches',
+      exposiciones: 'Exhibition',
+      archivo: 'Archive',
+      mapa: 'Map',
+    },
+    heritage: {
+      eyebrow: 'World Heritage',
+      title: 'A historic district',
+      titleEm: 'unique in the world',
+      firstBefore:
+        'In 1997 the Casco Antiguo of Panama was inscribed on UNESCO’s World Cultural Heritage List. In 2003 the Panamá Viejo Archaeological Site, the original city, was added to the property. Today both form the property ',
+      firstEm: 'Archaeological Site of Panamá Viejo and Historic District of Panamá',
+      firstAfter: '.',
+      paragraphs: [
+        'The typology of its 17th- and 18th-century houses and churches represents an important stage in the development of Spanish colonial society in the Americas and the world, one of the criteria for its inscription.',
+        'The houses of the 19th and early 20th centuries are also considered exceptional, as examples of the new technologies brought by the construction of the Panama Canal.',
+      ],
+      alt: 'Historic photograph of the Church of La Merced and its surroundings',
+      caption: 'The Church of La Merced in a historic photograph',
+    },
+    timeline: {
+      eyebrow: 'Timeline',
+      title: 'From Panamá Viejo',
+      titleEm: 'to the city of today',
+      items: [
+        {
+          year: '1513',
+          color: color.catedral,
+          text: 'The first diocese on the American mainland is established in Santa María la Antigua del Darién.',
+        },
+        {
+          year: '1671',
+          color: navy,
+          text: 'On January 28, the Welsh privateer Henry Morgan leads the attack that destroys Panama City.',
+        },
+        {
+          year: '1673',
+          color: historyColor,
+          text: 'On January 21 the city moves to a more sheltered peninsula that is easier to defend: the Ancón site.',
+        },
+        {
+          year: '1674',
+          color: color.catedral,
+          text: 'Construction of the Cathedral begins, just one year after the move.',
+        },
+        {
+          year: '1675',
+          color: color['san-jose'],
+          text: 'The Augustinian Recollects build the Church of San José, one of the first complexes of the new city.',
+        },
+        {
+          year: '1688',
+          color: color['san-felipe'],
+          text: 'Work begins on the San Felipe Neri Oratory, whose cloister served as a hospital for priests and religious.',
+        },
+        {
+          year: '1720',
+          color: color.merced,
+          text: 'La Merced builds its masonry church with materials from its church in Panamá Viejo: it is “the church of two cities”.',
+        },
+        {
+          year: '1737',
+          color: fireColor,
+          text: 'The Great Fire damages the Cathedral under construction and destroys San José. San Felipe Neri takes over the functions of the cathedral.',
+        },
+        {
+          year: '1756',
+          color: fireColor,
+          text: 'After the Small Fire, the San Felipe Neri Oratory is left in ruins.',
+        },
+        {
+          year: '1821',
+          color: navy,
+          text: 'Panama becomes independent from Spain. In 1822 it joins Gran Colombia.',
+        },
+        {
+          year: '1918',
+          color: color['san-francisco'],
+          text: 'Architect Leonardo Villanueva Meyer remodels San Francisco de Asís, blending Romanesque, Gothic and Renaissance styles.',
+        },
+        {
+          year: '1997',
+          color: historyColor,
+          text: 'The Casco Antiguo is inscribed on UNESCO’s World Heritage List. Panamá Viejo is added in 2003.',
+        },
+        {
+          year: '2019',
+          color: color.catedral,
+          text: 'Pope Francis visits Panama for World Youth Day and consecrates the altar of the Cathedral Basilica.',
+        },
+      ],
+    },
+    churches: {
+      eyebrow: 'The churches',
+      title: 'Each church,',
+      titleEm: 'a chapter',
+      text: 'Hover over or tap each church to bring back its color and discover its story.',
+      cards: {
+        catedral: { title: 'Cathedral Basilica', note: 'Since 1674' },
+        'san-jose': { title: 'San José', note: 'Golden Altar' },
+        merced: { title: 'La Merced', note: 'Church of two cities' },
+        'santo-domingo': { title: 'Santo Domingo', note: 'The Flat Arch' },
+        'san-francisco': { title: 'San Francisco de Asís', note: 'Mosaics and lookout' },
+        'san-felipe': { title: 'San Felipe Neri', note: 'Since 1688' },
+      } as Record<string, { title: string; note: string }>,
+    },
+    exhibition: {
+      eyebrow: 'Exhibition · Cathedral Basilica',
+      title: 'Nova Civitas',
+      subtitle: '350 years since the founding of the city',
+      text: 'An exhibition that traces the evolution of Panama City through historical maps from the 16th to the 19th centuries, with one common thread: the presence of the Holy Church from the design and conception of the new site to the present day.',
+      credits:
+        'Created in collaboration with the AIP Center for Historical, Anthropological and Cultural Research and the Embassy of Spain.',
+      whereLabel: 'Where and when',
+      place: 'Cathedral Basilica of Santa María la Antigua',
+      days: 'Monday to Sunday',
+      hours: '7:00 a.m. to 7:00 p.m.',
+      cta: 'Discover the Cathedral',
+    },
+    archive: {
+      alt: 'Architectural detail of the San Felipe Neri Oratory',
+      eyebrow: 'Research',
+      title: 'Archdiocesan',
+      titleEm: 'Historical Archive',
+      latin: 'Archivum Arcidiocesanum Historicum · Panamá',
+      text: 'The Historical Archive of the Archdiocese of Panama is housed in the San Felipe Neri Oratory. Research visits are by appointment only.',
+      seat: { label: 'Location', value: 'San Felipe Neri Oratory' },
+      hours: {
+        label: 'Research hours',
+        days: 'Tuesday to Thursday',
+        time: '9:00 a.m. to 5:00 p.m.',
+      },
+      appointment: {
+        label: 'Appointments',
+        subject: 'Appointment, Archdiocesan Historical Archive',
+      },
+    },
+    map: {
+      alt: 'Tourist map of the Casco Antiguo of Panama',
+      eyebrow: 'Map',
+      title: 'Find',
+      titleEm: 'your way',
+      text: 'Download the map of the Casco Antiguo of Panama with its churches, museums, squares, monuments and walking routes.',
+      download: 'Download map (PDF)',
+      plan: 'Plan your visit',
+    },
+  },
+} as const;
+
+const c = content[lang];
+
+/** Foto en blanco y negro de cada iglesia (recupera el color al pasar el cursor) */
+const churchPhotos: Record<string, typeof catedralBn> = {
+  catedral: catedralBn,
+  'san-jose': sanJoseBn,
+  merced: mercedBn,
+  'santo-domingo': santoDomingoRuinas,
+  'san-francisco': sanFranciscoBn,
+  'san-felipe': sanFelipeNave,
+};
+const churchList = churchCards.filter((church) => church.route && churchPhotos[church.id]);
+---
+
+<BaseLayout
+  lang={lang}
+  route="historia"
+  title={c.title}
+  description={c.description}
+  accent={historyColor}
+>
+  <PageHero
+    lang={lang}
+    section="nav.visita"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    focus="50% 40%"
+    cue={t('hero.cue')}
+  >
+    <Fragment slot="actions">
+      <a href="#cronologia" class="btn btn-primary">
+        {c.hero.explore}
+        <Icon name="arrow-right" />
+      </a>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        data-video="/video/historia-casco-antiguo.mp4"
+        data-video-poster={videoPoster.src}
+      >
+        <Icon name="play" />
+        {t('video.watch')}
+      </button>
+    </Fragment>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <SubNav
+    label={t('a11y.sections')}
+    items={Object.entries(c.subnav).map(([id, label]) => ({ id, label }))}
+  />
+
+  <!-- 01 · Patrimonio Mundial -->
+  <section id="patrimonio" class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <div class="lg:col-span-6">
+        <SectionHeading
+          n="01"
+          eyebrow={c.heritage.eyebrow}
+          title={c.heritage.title}
+          titleEm={c.heritage.titleEm}
+          class="mb-8"
+        />
+        <div class="prose-ica" data-reveal="2">
+          <p class="drop-cap">
+            {c.heritage.firstBefore}
+            <em>{c.heritage.firstEm}</em>
+            {c.heritage.firstAfter}
+          </p>
+          {c.heritage.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+      <figure class="lg:col-span-6" data-reveal="1">
+        <div class="img-frame">
+          <Image
+            src={mercedHistorica}
+            alt={c.heritage.alt}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="aspect-[10/7] w-full object-cover"
+          />
+        </div>
+        <figcaption class="mt-6 text-xs tracking-[.15em] text-gray-600 uppercase">
+          {c.heritage.caption}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 · Cronología -->
+  <Timeline
+    id="cronologia"
+    n="02"
+    eyebrow={c.timeline.eyebrow}
+    title={c.timeline.title}
+    titleEm={c.timeline.titleEm}
+    items={[...c.timeline.items]}
+    width="wide"
+  />
+
+  <!-- 03 · Las iglesias -->
+  <section id="iglesias" class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading
+          n="03"
+          eyebrow={c.churches.eyebrow}
+          title={c.churches.title}
+          titleEm={c.churches.titleEm}
+          class="max-w-2xl"
+        />
+        <p class="max-w-md leading-relaxed text-gray-600" data-reveal="2">
+          {c.churches.text}
+        </p>
+      </div>
+      <ul class="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-3">
+        {churchList.map((church, i) => {
+          const card = c.churches.cards[church.id]!;
+          return (
+            <li data-reveal={String(i % 3)}>
+              <a
+                href={routePath(church.route!, lang)}
+                class="bw-card group relative flex aspect-[4/5] items-end overflow-hidden text-white"
+              >
+                <Image
+                  src={churchPhotos[church.id]!}
+                  alt={church.name[lang]}
+                  widths={[400, 640, 800]}
+                  sizes="(min-width: 1024px) 33vw, 50vw"
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+                <span class="absolute inset-0 bg-linear-to-t from-black/85 to-transparent to-55%" />
+                <span class="relative p-4 md:p-6">
+                  <span class="mb-3 block h-[3px] w-8" style={`background: ${church.color}`} />
+                  <span class="font-display block text-xl leading-tight font-bold md:text-3xl">
+                    {card.title}
+                  </span>
+                  <span class="mt-1.5 block text-[10px] tracking-[.2em] text-white/70 uppercase md:text-[11px]">
+                    {card.note}
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Exposición Nova Civitas -->
+  <section id="exposiciones" class="band-navy vignette py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <p class="eyebrow eyebrow-light mb-5" data-reveal>
+          {c.exhibition.eyebrow}
+        </p>
+        <h2
+          class="font-display mb-3 text-[clamp(3rem,9vw,6rem)] leading-[.95] font-bold text-white"
+          data-reveal="1"
+        >
+          {c.exhibition.title}
+        </h2>
+        <p class="font-display mb-8 text-2xl text-white/65 italic md:text-3xl" data-reveal="1">
+          {c.exhibition.subtitle}
+        </p>
+        <p class="mb-5 max-w-2xl leading-relaxed text-white/75" data-reveal="2">
+          {c.exhibition.text}
+        </p>
+        <p class="max-w-2xl text-sm leading-relaxed text-white/60" data-reveal="2">
+          {c.exhibition.credits}
+        </p>
+      </div>
+      <div class="lg:col-span-5" data-reveal="2">
+        <div class="bg-white p-8 text-navy shadow-2xl md:p-10">
+          <p class="mb-4 text-[10.5px] font-bold tracking-[.25em] text-[#1a5a6a] uppercase">
+            {c.exhibition.whereLabel}
+          </p>
+          <p class="font-display mb-6 text-3xl leading-tight font-bold">{c.exhibition.place}</p>
+          <div class="flex items-center gap-4 border-t border-gray-200 pt-6">
+            <Icon name="clock" class="h-8 w-8 shrink-0 text-[#1a5a6a]" />
+            <div>
+              <p class="text-sm text-gray-600">{c.exhibition.days}</p>
+              <p class="font-display text-2xl font-bold">{c.exhibition.hours}</p>
+            </div>
+          </div>
+          <a href={routePath('catedral', lang)} class="link-arrow mt-7">
+            {c.exhibition.cta}
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Archivo Histórico Arquidiocesano -->
+  <section id="archivo" class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <Image
+          src={archivePhoto}
+          alt={c.archive.alt}
+          widths={[480, 800, 1000]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          class="aspect-square w-full object-cover"
+        />
+      </div>
+      <div class="lg:col-span-7">
+        <SectionHeading
+          n="04"
+          eyebrow={c.archive.eyebrow}
+          title={c.archive.title}
+          titleEm={c.archive.titleEm}
+          class="mb-4"
+        />
+        <p class="font-display mb-8 text-xl text-gray-600 italic" data-reveal="1">
+          {c.archive.latin}
+        </p>
+        <p class="mb-8 max-w-xl leading-relaxed text-gray-700" data-reveal="2">
+          {c.archive.text}
+        </p>
+        <dl
+          class="grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 sm:grid-cols-3"
+          data-reveal="3"
+        >
+          <div class="bg-white p-5">
+            <dt class="archive-label">{c.archive.seat.label}</dt>
+            <dd class="font-semibold">{c.archive.seat.value}</dd>
+          </div>
+          <div class="bg-white p-5">
+            <dt class="archive-label">{c.archive.hours.label}</dt>
+            <dd class="font-semibold">
+              {c.archive.hours.days}
+              <br />
+              {c.archive.hours.time}
+            </dd>
+          </div>
+          <div class="bg-white p-5">
+            <dt class="archive-label">{c.archive.appointment.label}</dt>
+            <dd>
+              <a
+                href={mailtoUrl(contact.archiveEmail, c.archive.appointment.subject)}
+                class="font-semibold break-all text-[#1a5a6a]"
+              >
+                {contact.archiveEmail}
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Mapa -->
+  <section id="mapa" class="bg-stone band-tint border-t border-gray-200 py-20 md:py-28">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 md:grid-cols-2">
+      <a
+        href={docs.mapaCasco}
+        target="_blank"
+        rel="noopener"
+        class="block -rotate-1 bg-white p-3 shadow-[0_30px_60px_-30px_rgba(15,25,35,.45)] transition-transform duration-500 hover:rotate-0"
+        data-reveal
+      >
+        <Image src={mapPreview} alt={c.map.alt} class="w-full" />
+      </a>
+      <div>
+        <SectionHeading
+          n="05"
+          eyebrow={c.map.eyebrow}
+          title={c.map.title}
+          titleEm={c.map.titleEm}
+          class="mb-6"
+        />
+        <p class="mb-8 leading-relaxed text-gray-700" data-reveal="2">
+          {c.map.text}
+        </p>
+        <div class="flex flex-wrap gap-3" data-reveal="3">
+          <a href={docs.mapaCasco} target="_blank" rel="noopener" class="btn btn-primary">
+            {c.map.download}
+          </a>
+          <a href={routePath('visitas', lang)} class="btn btn-outline">
+            {c.map.plan}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <VideoModal lang={lang} />
+</BaseLayout>
+
+<style>
+  /* Fotos de las iglesias: en blanco y negro hasta pasar el cursor */
+  .bw-card :global(img) {
+    filter: grayscale(1) contrast(1.05);
+    transition:
+      filter 0.8s var(--ease),
+      transform 1.1s var(--ease);
+  }
+  .bw-card:hover :global(img),
+  .bw-card:focus-visible :global(img) {
+    filter: none;
+    transform: scale(1.05);
+  }
+
+  .archive-label {
+    margin-bottom: 0.5rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+</style>

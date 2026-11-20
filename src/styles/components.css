@@ -567,6 +567,333 @@
     line-height: 1.75;
     color: var(--body);
   }
+  .acc .acc-body a {
+    font-weight: 600;
+    color: var(--accent);
+  }
+  /* Ícono + / − en un círculo: la línea vertical gira al abrir */
+  .acc .pm {
+    position: relative;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--line);
+    border-radius: 9999px;
+    transition:
+      background 0.3s,
+      border-color 0.3s,
+      transform 0.4s var(--ease);
+  }
+  .acc .pm::before,
+  .acc .pm::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 11px;
+    height: 1.5px;
+    background: var(--ink);
+    transform: translate(-50%, -50%);
+    transition:
+      transform 0.4s var(--ease),
+      background 0.3s;
+  }
+  .acc .pm::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .acc[open] .pm {
+    border-color: var(--accent);
+    background: var(--accent);
+    transform: rotate(180deg);
+  }
+  .acc[open] .pm::before,
+  .acc[open] .pm::after {
+    background: #fff;
+  }
+  .acc[open] .pm::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  /* --- Precios y tarifas ------------------------------------------------- */
+
+  /* Precio al pie de una tarjeta: "DESDE $26.07 USD" */
+  .price {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .price-l,
+  .price-r {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .price-l {
+    margin-bottom: 0.35rem;
+  }
+  .price-n {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums;
+    line-height: 0.85;
+    color: var(--ink);
+  }
+  .price-dark {
+    border-color: rgb(255 255 255 / 0.15);
+  }
+  .price-dark .price-l,
+  .price-dark .price-r {
+    color: rgb(255 255 255 / 0.6);
+  }
+  .price-dark .price-n {
+    color: #fff;
+  }
+
+  /* Precio al pie de una tarjeta pequeña (entradas por templo) */
+  .tile-price {
+    align-self: stretch;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--line);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .tile-price b {
+    margin-left: 0.15rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-variant-numeric: lining-nums;
+    letter-spacing: 0;
+    color: var(--accent);
+  }
+
+  /* Lista de tarifas: nombre a la izquierda, precio a la derecha */
+  .rate-head,
+  .rate {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+  }
+  .rate-head {
+    align-items: end;
+    padding-bottom: 0.85rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  .rate-head h3 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-crimson);
+  }
+  .rate-head span {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-align: right;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+  .rate {
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .rate-t {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+  .rate-t small {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #6b7280;
+  }
+  .rate:hover .rate-t {
+    color: var(--color-crimson);
+  }
+  .rate-a {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  /* --- Menú de secciones de una página (src/scripts/subnav.ts) ---------- */
+
+  .subnav {
+    position: sticky;
+    top: var(--nav-h, 66px);
+    z-index: 30;
+    border-bottom: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.94);
+    backdrop-filter: blur(12px);
+  }
+  .subnav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1rem;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #6b7280;
+    transition: color 0.2s;
+  }
+  /* Línea fina bajo la sección visible */
+  .subnav a::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    bottom: -1px;
+    left: 1rem;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.35s var(--ease);
+  }
+  .subnav a:hover,
+  .subnav a[aria-current='true'] {
+    color: var(--ink);
+  }
+  .subnav a[aria-current='true']::after {
+    transform: scaleX(1);
+  }
+  /* Al saltar a una sección, deja espacio para el menú y el submenú fijos */
+  html:has(.subnav) {
+    scroll-padding-top: calc(var(--nav-h, 66px) + 72px);
+  }
+
+  /* --- Video a pantalla completa (src/scripts/video-modal.ts) ----------- */
+
+  .video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 130;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 16px;
+    border: 0;
+    background: rgb(5 5 5 / 0.94);
+  }
+  .video-modal::backdrop {
+    background: transparent;
+  }
+  .video-modal[open] {
+    display: flex;
+  }
+  .video-modal video {
+    width: min(1100px, 100%);
+    max-height: 82vh;
+    background: #000;
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+  .video-modal .vm-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    color: #fff;
+    transition: border-color 0.2s;
+  }
+  .video-modal .vm-close:hover {
+    border-color: #fff;
+  }
+
+  /* Botón circular de reproducir sobre una foto */
+  .play-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 84px;
+    height: 84px;
+    border: 1px solid rgb(255 255 255 / 0.55);
+    border-radius: 9999px;
+    background: rgb(255 255 255 / 0.12);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    transition:
+      transform 0.4s var(--ease),
+      background 0.3s,
+      border-color 0.3s;
+  }
+  .group:hover .play-btn {
+    border-color: var(--color-crimson);
+    background: var(--color-crimson);
+    transform: scale(1.08);
+  }
+
+  /* --- Barra de compra fija en móvil (src/scripts/mobile-cta.ts) -------- */
+
+  .mcta {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 45;
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -10px 30px -18px rgb(0 0 0 / 0.35);
+    transform: translateY(110%);
+    transition: transform 0.45s var(--ease);
+  }
+  .mcta.is-visible {
+    transform: none;
+  }
+  .mcta .btn {
+    flex: 1;
+    padding: 0.85rem 1rem;
+  }
+  @media (min-width: 1024px) {
+    .mcta {
+      display: none;
+    }
+  }
+  /* Espacio al pie para que la barra no tape el footer */
+  @media (max-width: 1023px) {
+    body:has(.mcta) footer {
+      padding-bottom: 76px;
+    }
+  }
 
   /* Listas separadas por líneas finas (sin viñetas) */
   .checklist li {
@@ -696,6 +1023,29 @@
   }
 
   /* --- Varios ------------------------------------------------------------ */
+
+  /* Marco fino desplazado detrás de una foto, en el color de la página */
+  .img-frame {
+    position: relative;
+    isolation: isolate;
+  }
+  .img-frame::after {
+    content: '';
+    position: absolute;
+    inset: 14px -14px -14px 14px;
+    z-index: -1;
+    border: 1px solid var(--accent);
+    opacity: 0.6;
+  }
+
+  /* Comilla grande sobre una cita */
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 7rem;
+    line-height: 0.6;
+    color: var(--accent);
+    opacity: 0.85;
+  }
 
   .hairline {
     height: 1px;

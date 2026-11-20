@@ -1,0 +1,676 @@
+---
+/**
+ * Semana Santa en el Casco Antiguo, en español o inglés.
+ * La usan src/pages/semana-santa.astro y src/pages/en/holy-week.astro.
+ *
+ * Las procesiones incluyen los cambios de la clienta de noviembre de 2026
+ * (Martes y Miércoles Santo, y las cofradías del Jueves Santo).
+ */
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import VideoModal from '../components/VideoModal.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import MasonryGallery from '../components/page/MasonryGallery.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import SubNav from '../components/page/SubNav.astro';
+import { contact, mailtoUrl, social } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPoster from '../assets/video/semana-santa-poster.webp';
+import crucifijo from '../assets/semana-santa/crucifijo-procesion.webp';
+import plazaNoche from '../assets/semana-santa/plaza-noche.webp';
+import nazareno from '../assets/semana-santa/nazareno.webp';
+import multitud from '../assets/semana-santa/multitud.webp';
+import cristoYacente from '../assets/semana-santa/cristo-yacente.webp';
+import catedralCristoYacente from '../assets/churches/catedral/cristo-yacente.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const videoPoster = await getImage({ src: heroPoster, width: 1280 });
+const video = '/video/semana-santa-procesiones.mp4';
+
+/** Texto con partes en negrita: las partes { strong } se marcan */
+type RichText = (string | { strong: string })[];
+
+const content = {
+  es: {
+    title: 'Semana Santa en el Casco Antiguo',
+    description:
+      'Semana Santa en el Casco Antiguo de Panamá: procesiones del Viernes de Dolores al Domingo de Resurrección, historia, hermandades y la Visita de las 7 iglesias.',
+    hero: {
+      crumb: 'Semana Santa',
+      eyebrow: 'Casco Antiguo de Panamá',
+      title: 'Semana',
+      titleEm: 'Santa',
+      intro:
+        'La celebración de la pasión, muerte, sepultura y resurrección de Cristo, en las calles de un Patrimonio Mundial.',
+      processions: 'Ver procesiones',
+    },
+    facts: [
+      { value: '+220 mil', label: 'Visitas a las iglesias en 2024', count: 220 },
+      { value: '+500', label: 'Cofrades y voluntarios', count: 500 },
+      { value: '6', label: 'Hermandades y cofradías' },
+      { value: 'S. XVII', label: 'Primeras procesiones documentadas' },
+    ],
+    subnav: {
+      historia: 'Historia',
+      procesiones: 'Procesiones',
+      hermandades: 'Hermandades',
+      galeria: 'Galería',
+    },
+    when: {
+      label: 'Cuándo se celebra',
+      range: 'Del Viernes de Dolores al Domingo de Resurrección',
+      months: 'Marzo o abril',
+      note: 'La fecha cambia cada año según la Pascua',
+    },
+    history: {
+      alt: 'Procesión nocturna con un crucificado entre flores y cirios',
+      eyebrow: 'Historia',
+      title: 'Una tradición',
+      titleEm: 'de más de tres siglos',
+      paragraphs: [
+        'De acuerdo con las investigaciones de Susana Cabezas, historiadora, investigadora y archivóloga de la Arquidiócesis de Panamá, existen por lo menos cuatro procesiones documentadas en la Ciudad de Panamá en el siglo XVII, integradas por los mulatos hijos de españoles. Procesionaban el Jueves y el Viernes Santo.',
+        'La primera talla documentada para una procesión, mencionada por el historiador Alfredo Castillero, data de la fundación de la Nueva Panamá: una imagen de la Santísima Virgen descrita como “muy primorosa y adornada de flores y ramos”, vinculada a la Cofradía de Nuestra Señora de la Concepción y asociada al Convento de San Francisco.',
+        'Cada año, el pueblo panameño se vuelca para vivir con intensidad una de las fiestas con más tradición del país. En 2024 se registraron más de 220 mil visitas a las Iglesias del Casco Antiguo.',
+      ],
+    },
+    quote: {
+      text: 'Calles, balcones y plazas, de día y de noche, se convierten en espacios donde se fusionan la música de los tambores, el silencio de las oraciones y el olor de las flores.',
+      source: 'Semana Santa Internacional · Casco Antiguo de Panamá',
+    },
+    international: {
+      eyebrow: 'Semana Santa Internacional',
+      title: '2017:',
+      titleEm: 'recuperar las tradiciones',
+      paragraphs: [
+        'En 2017 nace la iniciativa de recuperar estas tradiciones. El Comité Arquidiocesano Amigos de las Iglesias del Casco Antiguo conforma la Cofradía del Cristo de la Buena Muerte como parte de la Parroquia Nuestra Señora de la Merced.',
+        'Desde entonces, el devoto sitio del Ancón se desborda en muestras de fe, amor y devoción durante la Semana Mayor. Panameños y visitantes participan de las solemnes procesiones, donde se funde la representación artística de las imágenes religiosas con la mística de esta magna celebración en el singular Casco Antiguo, declarado Patrimonio Mundial por la UNESCO.',
+      ],
+      photos: [
+        'Multitud en una plaza del Casco Antiguo durante una procesión nocturna',
+        'Jesús Nazareno cargando la cruz en procesión',
+        'Vista aérea de la multitud durante una procesión',
+      ],
+    },
+    processions: {
+      eyebrow: 'Procesiones',
+      title: 'La Semana Mayor',
+      titleEm: 'día a día',
+      text: 'Así se vive la Semana Mayor en el Casco Antiguo. Los horarios y recorridos se anuncian cada año en nuestro Instagram.',
+      days: [
+        {
+          day: 'Viernes de Dolores',
+          tag: 'Abre la Semana Mayor',
+          text: ['La devoción a la Virgen Dolorosa abre la Semana Mayor con su procesión solemne.'],
+        },
+        {
+          day: 'Domingo de Ramos',
+          tag: 'Una semana antes de Pascua',
+          text: ['Se conmemora la entrada de Jesús en Jerusalén, entre palmas y ramos.'],
+        },
+        {
+          day: 'Martes Santo',
+          tag: 'Cofradía Cristo de la Buena Muerte',
+          text: [
+            'Procesión de la Cofradía del Cristo de la Buena Muerte, nacida en 2017 en la Parroquia Nuestra Señora de la Merced.',
+          ],
+        },
+        {
+          day: 'Miércoles Santo',
+          tag: 'Cofradía Cristo Pobre',
+          text: ['Procesión de la Cofradía del Cristo Pobre por las calles del Casco Antiguo.'],
+        },
+        {
+          day: 'Jueves Santo',
+          tag: 'Triduo Pascual · Cofradías Santa Cena y Jesús Nazareno',
+          text: [
+            'La tradicional ',
+            { strong: 'Visita de las 7 iglesias' },
+            ': las seis iglesias de intramuros y la Capilla de la Presidencia de la República acogen la peregrinación de los feligreses. Según los vecinos, es el día con más visitantes del año en el Distrito Histórico. Ese día salen en procesión la ',
+            { strong: 'Cofradía Santa Cena' },
+            ' y la ',
+            { strong: 'Cofradía Jesús Nazareno' },
+            '.',
+          ],
+        },
+        {
+          day: 'Viernes Santo',
+          tag: 'Triduo Pascual',
+          text: [
+            'La pasión y muerte de Cristo recorren las calles del Casco Antiguo en solemne procesión.',
+          ],
+        },
+        {
+          day: 'Domingo de Resurrección',
+          tag: 'Pascua',
+          text: [
+            'El encuentro del Cristo Resucitado y la Virgen de la Gloria cierra la Semana Santa con alegría.',
+          ],
+        },
+      ] as { day: string; tag: string; text: RichText }[],
+      instagram: 'Horarios en Instagram',
+    },
+    brotherhoods: {
+      eyebrow: 'Cofrades y voluntarios',
+      title: 'Más de 500 personas',
+      titleEm: 'todo el año',
+      text: 'Más de 500 personas participan activamente durante todo el año para hacer posible esta Semana Santa. Están organizadas en una cofradía y cinco hermandades.',
+      items: [
+        'Cofradía del Cristo Redentor de la Buena Muerte',
+        'Hermandad de la Borriquita',
+        'Hermandad del Cristo Pobre',
+        'Hermandad de Jesús Nazareno',
+        'Hermandad de Jesús Yacente',
+        'Hermandad de Jesucristo Resucitado',
+      ],
+      join: '¿Quieres ser parte de la Semana Santa?',
+      joinCta: 'Quiero participar',
+      joinSubject: 'Quiero participar en la Semana Santa del Casco Antiguo',
+    },
+    gallery: {
+      eyebrow: 'Galería',
+      title: 'Fe que',
+      titleEm: 'sale a la calle',
+      photos: [
+        'Cristo yacente rodeado de flores',
+        'Jesús Nazareno en procesión nocturna',
+        'Procesión nocturna en una plaza iluminada',
+        'Crucificado en andas durante la procesión',
+        'Fieles acompañando una procesión',
+        'Imagen de Cristo yacente',
+      ],
+    },
+    related: [
+      {
+        eyebrow: 'Agenda',
+        title: 'Todas las celebraciones del año',
+        cta: 'Ver agenda',
+        route: 'agenda',
+      },
+      {
+        eyebrow: 'Parroquia',
+        title: 'Nuestra Señora de la Merced',
+        cta: 'Conocer la iglesia',
+        route: 'merced',
+      },
+      { eyebrow: 'Liturgia', title: 'Horarios de misa', cta: 'Ver horarios', route: 'horarios' },
+    ],
+  },
+
+  en: {
+    title: 'Holy Week in the Casco Antiguo',
+    description:
+      'Holy Week in Panama’s Casco Antiguo: processions from the Friday of Sorrows to Easter Sunday, history, brotherhoods and the Visit to the 7 Churches.',
+    hero: {
+      crumb: 'Holy Week',
+      eyebrow: 'Casco Antiguo of Panama',
+      title: 'Holy',
+      titleEm: 'Week',
+      intro:
+        'The celebration of the passion, death, burial and resurrection of Christ, in the streets of a World Heritage Site.',
+      processions: 'See processions',
+    },
+    facts: [
+      { value: '220K+', label: 'Church visits in 2024', count: 220 },
+      { value: '500+', label: 'Brothers, sisters and volunteers', count: 500 },
+      { value: '6', label: 'Brotherhoods' },
+      { value: '17th c.', label: 'First documented processions' },
+    ],
+    subnav: {
+      historia: 'History',
+      procesiones: 'Processions',
+      hermandades: 'Brotherhoods',
+      galeria: 'Gallery',
+    },
+    when: {
+      label: 'When it takes place',
+      range: 'From the Friday of Sorrows to Easter Sunday',
+      months: 'March or April',
+      note: 'The date changes every year with Easter',
+    },
+    history: {
+      alt: 'Night procession with a crucifix among flowers and candles',
+      eyebrow: 'History',
+      title: 'A tradition',
+      titleEm: 'over three centuries old',
+      paragraphs: [
+        'According to research by Susana Cabezas, historian, researcher and archivist of the Archdiocese of Panama, at least four processions are documented in Panama City in the 17th century, made up of the mixed-race sons of Spaniards. They processed on Holy Thursday and Good Friday.',
+        'The first documented processional statue, mentioned by historian Alfredo Castillero, dates from the founding of the new Panama: an image of the Blessed Virgin described as “very exquisite and adorned with flowers and branches”, linked to the Brotherhood of Our Lady of the Conception and associated with the Convent of San Francisco.',
+        'Every year, the people of Panama come out to live one of the country’s most traditional celebrations to the full. In 2024 the Churches of the Casco Antiguo recorded more than 220,000 visits.',
+      ],
+    },
+    quote: {
+      text: 'Streets, balconies and squares, by day and by night, become places where the music of the drums, the silence of prayer and the scent of flowers come together.',
+      source: 'International Holy Week · Casco Antiguo of Panama',
+    },
+    international: {
+      eyebrow: 'International Holy Week',
+      title: '2017:',
+      titleEm: 'reviving the traditions',
+      paragraphs: [
+        'In 2017 an initiative was born to revive these traditions. The Archdiocesan Committee of Friends of the Churches of the Casco Antiguo founded the Brotherhood of the Christ of the Good Death as part of the Parish of Our Lady of Mercy.',
+        'Since then, the devout Ancón site overflows with expressions of faith, love and devotion during Holy Week. Panamanians and visitors take part in the solemn processions, where the artistry of the religious images blends with the mystery of this great celebration in the unique Casco Antiguo, a UNESCO World Heritage Site.',
+      ],
+      photos: [
+        'Crowd in a square of the Casco Antiguo during a night procession',
+        'Jesus of Nazareth carrying the cross in procession',
+        'Aerial view of the crowd during a procession',
+      ],
+    },
+    processions: {
+      eyebrow: 'Processions',
+      title: 'Holy Week',
+      titleEm: 'day by day',
+      text: 'This is how Holy Week is lived in the Casco Antiguo. Times and routes are announced every year on our Instagram.',
+      days: [
+        {
+          day: 'Friday of Sorrows',
+          tag: 'Opens Holy Week',
+          text: ['Devotion to Our Lady of Sorrows opens Holy Week with her solemn procession.'],
+        },
+        {
+          day: 'Palm Sunday',
+          tag: 'One week before Easter',
+          text: ['The entry of Jesus into Jerusalem is remembered among palms and branches.'],
+        },
+        {
+          day: 'Holy Tuesday',
+          tag: 'Brotherhood of the Christ of the Good Death',
+          text: [
+            'Procession of the Brotherhood of the Christ of the Good Death, founded in 2017 at the Parish of Our Lady of Mercy.',
+          ],
+        },
+        {
+          day: 'Holy Wednesday',
+          tag: 'Brotherhood of the Poor Christ',
+          text: [
+            'Procession of the Brotherhood of the Poor Christ through the streets of the Casco Antiguo.',
+          ],
+        },
+        {
+          day: 'Holy Thursday',
+          tag: 'Easter Triduum · Last Supper and Jesus of Nazareth brotherhoods',
+          text: [
+            'The traditional ',
+            { strong: 'Visit to the 7 Churches' },
+            ': the six churches within the old city walls and the Chapel of the Presidency of the Republic welcome the pilgrimage of the faithful. According to residents, it is the busiest day of the year in the Historic District. On this day the ',
+            { strong: 'Last Supper Brotherhood' },
+            ' and the ',
+            { strong: 'Jesus of Nazareth Brotherhood' },
+            ' go out in procession.',
+          ],
+        },
+        {
+          day: 'Good Friday',
+          tag: 'Easter Triduum',
+          text: [
+            'The passion and death of Christ move through the streets of the Casco Antiguo in solemn procession.',
+          ],
+        },
+        {
+          day: 'Easter Sunday',
+          tag: 'Easter',
+          text: [
+            'The meeting of the Risen Christ and Our Lady of Glory joyfully closes Holy Week.',
+          ],
+        },
+      ] as { day: string; tag: string; text: RichText }[],
+      instagram: 'Times on Instagram',
+    },
+    brotherhoods: {
+      eyebrow: 'Brothers, sisters and volunteers',
+      title: 'More than 500 people',
+      titleEm: 'all year round',
+      text: 'More than 500 people take an active part all year round to make this Holy Week possible. They are organized into one confraternity and five brotherhoods.',
+      items: [
+        'Confraternity of Christ the Redeemer of the Good Death',
+        'Brotherhood of the Borriquita',
+        'Brotherhood of the Poor Christ',
+        'Brotherhood of Jesus of Nazareth',
+        'Brotherhood of the Recumbent Christ',
+        'Brotherhood of the Risen Christ',
+      ],
+      join: 'Would you like to be part of Holy Week?',
+      joinCta: 'I want to take part',
+      joinSubject: 'I want to take part in Holy Week in the Casco Antiguo',
+    },
+    gallery: {
+      eyebrow: 'Gallery',
+      title: 'Faith that',
+      titleEm: 'takes to the streets',
+      photos: [
+        'The recumbent Christ surrounded by flowers',
+        'Jesus of Nazareth in a night procession',
+        'Night procession in an illuminated square',
+        'Crucifix carried on a float during the procession',
+        'The faithful accompanying a procession',
+        'Image of the recumbent Christ',
+      ],
+    },
+    related: [
+      {
+        eyebrow: 'Calendar',
+        title: 'All the celebrations of the year',
+        cta: 'See calendar',
+        route: 'agenda',
+      },
+      {
+        eyebrow: 'Parish',
+        title: 'Our Lady of Mercy',
+        cta: 'Discover the church',
+        route: 'merced',
+      },
+      { eyebrow: 'Liturgy', title: 'Mass times', cta: 'See times', route: 'horarios' },
+    ],
+  },
+} as const;
+
+const c = content[lang];
+
+const galleryImages = [
+  cristoYacente,
+  nazareno,
+  plazaNoche,
+  crucifijo,
+  multitud,
+  catedralCristoYacente,
+];
+const gallery = galleryImages.map((src, i) => ({ src, alt: c.gallery.photos[i] ?? '' }));
+---
+
+<BaseLayout
+  lang={lang}
+  route="semanaSanta"
+  title={c.title}
+  description={c.description}
+  accent="#6b2d84"
+>
+  <PageHero
+    lang={lang}
+    section="nav.visita"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPoster}
+    alt=""
+    video="/video/semana-santa.mp4"
+    cue={t('hero.cue')}
+  >
+    <Fragment slot="actions">
+      <a href="#procesiones" class="btn btn-primary">
+        {c.hero.processions}
+        <Icon name="arrow-right" />
+      </a>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        data-video={video}
+        data-video-poster={videoPoster.src}
+      >
+        <Icon name="play" />
+        {t('video.watch')}
+      </button>
+    </Fragment>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <SubNav
+    label={t('a11y.sections')}
+    items={Object.entries(c.subnav).map(([id, label]) => ({ id, label }))}
+  />
+
+  <!-- Cuándo se celebra -->
+  <section class="border-b border-gray-200 py-14 md:py-16">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
+      <div>
+        <p class="eyebrow mb-3">{c.when.label}</p>
+        <p class="font-display text-3xl leading-tight font-bold md:text-4xl">{c.when.range}</p>
+      </div>
+      <div class="md:text-right">
+        <p class="font-display text-5xl leading-none font-bold text-[#6b2d84] md:text-6xl">
+          {c.when.months}
+        </p>
+        <p class="mt-3 text-[10px] font-semibold tracking-[.25em] text-gray-600 uppercase">
+          {c.when.note}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 · Historia -->
+  <section id="historia" class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <div class="lg:col-span-5" data-reveal>
+        <div class="img-frame">
+          <Image
+            src={crucifijo}
+            alt={c.history.alt}
+            widths={[480, 800, 1000]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <SectionHeading
+          n="01"
+          eyebrow={c.history.eyebrow}
+          title={c.history.title}
+          titleEm={c.history.titleEm}
+          class="mb-8"
+        />
+        <div class="prose-ica" data-reveal="2">
+          {c.history.paragraphs.map((paragraph, i) => (
+            <p class:list={[i === 0 && 'drop-cap']}>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cita -->
+  <section class="band-dark vignette">
+    <figure class="mx-auto max-w-5xl px-5 py-24 text-center sm:px-8 md:py-32">
+      <div class="quote-mark" style="--accent: #b07cc6" aria-hidden="true" data-reveal>
+        “
+      </div>
+      <blockquote class="pull -mt-6 text-white/90" data-reveal="1">
+        <p>{c.quote.text}</p>
+      </blockquote>
+      <figcaption
+        class="mt-8 text-[10.5px] tracking-[.3em] text-white/60 uppercase"
+        data-reveal="2"
+      >
+        {c.quote.source}
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- 02 · Semana Santa Internacional -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="order-2 lg:order-1 lg:col-span-6">
+        <SectionHeading
+          n="02"
+          eyebrow={c.international.eyebrow}
+          title={c.international.title}
+          titleEm={c.international.titleEm}
+          class="mb-8"
+        />
+        <div class="prose-ica" data-reveal="2">
+          {c.international.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+      <div class="order-1 grid grid-cols-5 gap-3 lg:order-2 lg:col-span-6" data-reveal="1">
+        <Image
+          src={plazaNoche}
+          alt={c.international.photos[0]}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="col-span-5 aspect-[16/10] w-full object-cover"
+        />
+        <Image
+          src={nazareno}
+          alt={c.international.photos[1]}
+          widths={[320, 640]}
+          sizes="(min-width: 1024px) 20vw, 40vw"
+          class="col-span-2 aspect-square w-full object-cover"
+        />
+        <Image
+          src={multitud}
+          alt={c.international.photos[2]}
+          widths={[480, 800]}
+          sizes="(min-width: 1024px) 30vw, 60vw"
+          class="col-span-3 h-full w-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Procesiones -->
+  <section id="procesiones" class="bg-stone band-tint border-y border-gray-200 py-20 md:py-28">
+    <div class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="mx-auto mb-14 max-w-2xl text-center md:mb-20">
+        <SectionHeading
+          n="03"
+          eyebrow={c.processions.eyebrow}
+          title={c.processions.title}
+          titleEm={c.processions.titleEm}
+          align="center"
+        />
+        <p class="mt-5 leading-relaxed text-gray-600" data-reveal="2">
+          {c.processions.text}
+        </p>
+      </div>
+      <ol class="tl tl-split">
+        {c.processions.days.map((item) => (
+          <li class="tl-item" data-reveal>
+            <h3 class="tl-year">{item.day}</h3>
+            <p class="mt-2 mb-2 text-[10.5px] font-bold tracking-[.22em] text-gray-600 uppercase">
+              {item.tag}
+            </p>
+            <p class="leading-relaxed text-gray-700">
+              {item.text.map((part) =>
+                typeof part === 'string' ? part : <strong>{part.strong}</strong>,
+              )}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-14 text-center" data-reveal>
+        <a href={social.instagram} target="_blank" rel="noopener" class="btn btn-outline">
+          {c.processions.instagram}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Hermandades -->
+  <section id="hermandades" class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <SectionHeading
+          n="04"
+          eyebrow={c.brotherhoods.eyebrow}
+          title={c.brotherhoods.title}
+          titleEm={c.brotherhoods.titleEm}
+          class="lg:col-span-6"
+        />
+        <p class="self-end leading-relaxed text-gray-600 lg:col-span-6" data-reveal="2">
+          {c.brotherhoods.text}
+        </p>
+      </div>
+      <ol class="grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-3">
+        {c.brotherhoods.items.map((name, i) => (
+          <li
+            class="group bg-white p-7 transition-colors hover:bg-[#faf7fb]"
+            data-reveal={String(i % 3)}
+          >
+            <span
+              class="font-display text-5xl font-bold text-[#6b2d84]/25 transition-colors group-hover:text-[#6b2d84]"
+              aria-hidden="true"
+            >
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <p class="font-display mt-3 text-2xl leading-tight font-bold">{name}</p>
+          </li>
+        ))}
+      </ol>
+      <div
+        class="mt-10 flex flex-col gap-4 bg-navy p-7 text-white sm:flex-row sm:items-center sm:gap-8 md:p-9"
+        data-reveal
+      >
+        <p class="font-display flex-1 text-2xl leading-tight font-bold md:text-3xl">
+          {c.brotherhoods.join}
+        </p>
+        <a
+          href={mailtoUrl(contact.cofradiaEmail, c.brotherhoods.joinSubject)}
+          class="btn btn-primary shrink-0"
+        >
+          {c.brotherhoods.joinCta}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria" class="band-dark py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <p class="eyebrow eyebrow-light mb-5" data-reveal>
+            {c.gallery.eyebrow}
+          </p>
+          <h2 class="sec-title text-white" data-reveal="1">
+            {c.gallery.title} <em class="text-white/60!">{c.gallery.titleEm}</em>
+          </h2>
+        </div>
+        <button
+          type="button"
+          class="btn btn-ghost self-start md:self-auto"
+          data-video={video}
+          data-video-poster={videoPoster.src}
+          data-reveal="2"
+        >
+          <Icon name="play" />
+          {t('video.watch')}
+        </button>
+      </div>
+      <MasonryGallery lang={lang} photos={gallery} />
+    </div>
+  </section>
+
+  <!-- Para seguir -->
+  <section class="py-20 md:py-24">
+    <ul class="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 sm:px-8 md:grid-cols-3">
+      {c.related.map((item, i) => (
+        <li data-reveal={i ? String(i) : ''}>
+          <a href={routePath(item.route, lang)} class="tile group flex h-full flex-col p-8">
+            <p class="eyebrow mb-4">{item.eyebrow}</p>
+            <p class="font-display mb-6 text-3xl leading-tight font-bold">{item.title}</p>
+            <span class="link-arrow mt-auto">
+              {item.cta}
+              <Icon name="arrow-right" />
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <VideoModal lang={lang} />
+</BaseLayout>

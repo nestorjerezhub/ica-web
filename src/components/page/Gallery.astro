@@ -5,7 +5,7 @@
  */
 import type { ImageMetadata } from 'astro';
 import { Image, getImage } from 'astro:assets';
-import Icon from '../Icon.astro';
+import LightboxDialog from './LightboxDialog.astro';
 import SectionHeading from './SectionHeading.astro';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
@@ -61,23 +61,5 @@ const layout = [
     </ul>
   </div>
 
-  <!-- Visor a pantalla completa -->
-  <dialog class="lightbox" aria-label={t('a11y.gallery')} data-lightbox>
-    <button type="button" class="lb-close" aria-label={t('a11y.close')} data-lightbox-close>
-      <Icon name="close" class="h-5 w-5" />
-    </button>
-    <button type="button" class="lb-prev" aria-label={t('a11y.prev')} data-lightbox-prev>
-      <Icon name="chevron-left" class="h-5 w-5" />
-    </button>
-    <!-- Arranca con la primera foto; "lazy" evita descargarla hasta que se abra el visor -->
-    <img src={fullSize[0]?.src} alt="" loading="lazy" decoding="async" data-lightbox-image />
-    <button type="button" class="lb-next" aria-label={t('a11y.next')} data-lightbox-next>
-      <Icon name="chevron-right" class="h-5 w-5" />
-    </button>
-    <p class="lb-cap" data-lightbox-caption></p>
-  </dialog>
+  <LightboxDialog lang={lang} firstSrc={fullSize[0]?.src} />
 </section>
-
-<script>
-  import '../../scripts/lightbox';
-</script>

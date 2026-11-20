@@ -1,0 +1,1085 @@
+---
+/**
+ * Visitas guiadas y entradas, en español o inglés.
+ * La usan src/pages/visitas.astro y src/pages/en/visits.astro.
+ *
+ * Los textos están aquí, en "content". Los precios salen de src/data/prices.ts
+ * y los contactos de src/data/site.ts.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ClosingBand from '../components/page/ClosingBand.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import Faq, { type AnswerPart } from '../components/page/Faq.astro';
+import ImageLinkCard from '../components/page/ImageLinkCard.astro';
+import MobileCta from '../components/page/MobileCta.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { churchCards } from '../data/churches';
+import { formatPrice, pricesCheckedAt, type PriceKey } from '../data/prices';
+import { contact, docs, mailtoUrl, ticketsUrl, whatsappUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/churches/catedral/plaza.webp';
+import guidedPhoto from '../assets/visitas/interior-fieles-3.webp';
+import completePhoto from '../assets/churches/san-francisco/torre.webp';
+import sixChurchesPhoto from '../assets/churches/catedral/fachada.webp';
+import miradorPhoto from '../assets/mirador/estatua.webp';
+import museoPhoto from '../assets/museo/escape-grupo.webp';
+import amcaLogo from '../assets/museo/logo-amca.png';
+import schoolsPhoto from '../assets/educacion/patio.webp';
+import closingPhoto from '../assets/visitas/interior-fieles-1.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tickets = ticketsUrl[lang];
+const visitsWhatsapp = contact.visits.whatsapp;
+
+const content = {
+  es: {
+    title: 'Visitas Guiadas y Entradas',
+    description:
+      'Visitas guiadas, entradas a las iglesias, Mirador de San Francisco y Museo Orden de la Merced. Conoce la historia viva del Casco Antiguo de Panamá.',
+    hero: {
+      crumb: 'Visitas',
+      alt: 'Plaza de la Catedral en el Casco Antiguo de Panamá',
+      eyebrow: 'Visitas guiadas · Entradas',
+      title: 'Conoce la historia',
+      titleEm: 'viva del Casco Antiguo',
+      intro:
+        'Recorre las iglesias del Casco Antiguo de la mano de un profesional de nuestro equipo, o a tu ritmo con tu entrada.',
+      buy: 'Comprar entradas',
+      more: 'Ver experiencias',
+    },
+    facts: [
+      { value: '6', label: 'Iglesias históricas' },
+      { value: '2 h', label: 'Visita guiada con experto' },
+      { value: '142', label: 'Escalones al mirador', count: 142 },
+      { value: '+100', label: 'Piezas en el Museo de la Merced' },
+    ],
+    experiences: {
+      eyebrow: 'Elige tu experiencia',
+      title: 'Tres maneras de',
+      titleEm: 'recorrer los templos',
+      text: 'Cada experiencia combina fe, arte e historia. Compra en línea en nuestro canal oficial o reserva una visita guiada con nuestro equipo.',
+      guided: {
+        alt: 'Interior de una de las iglesias del Casco Antiguo',
+        chip: 'Con guía experto',
+        duration: '2 horas',
+        title: 'Visita Guiada por las Iglesias',
+        text: 'Un recorrido con un guía experto por la historia, el arte y los personajes que dieron forma a Panamá. Termina con vistas panorámicas desde el mirador.',
+        includes: [
+          'Cuatro iglesias históricas',
+          'La Catedral Basílica',
+          'Un museo con tesoros culturales',
+          'El Mirador de San Francisco',
+        ],
+        cta: 'Reservar en línea',
+      },
+      complete: {
+        badge: 'La más completa',
+        alt: 'Torre del campanario de San Francisco de Asís',
+        chip: 'A tu ritmo',
+        duration: '3 horas',
+        title: 'Paquete Completo',
+        text: 'Las seis iglesias, el Museo Orden de la Merced y el ascenso a la torre del campanario de San Francisco, en una sola entrada.',
+        includes: [
+          'Entrada a las 6 iglesias',
+          'Museo Orden de la Merced',
+          'Mirador Torre del Campanario',
+        ],
+        cta: 'Comprar en línea',
+      },
+      sixChurches: {
+        alt: 'Fachada de la Catedral Basílica Santa María la Antigua',
+        chip: 'A tu ritmo',
+        duration: '3 horas',
+        title: 'Entrada a las 6 Iglesias',
+        text: 'Catedral Basílica, La Merced, San José y su Altar de Oro, Santo Domingo, San Francisco de Asís y el Oratorio San Felipe Neri.',
+        cta: 'Comprar en línea',
+      },
+    },
+    byChurch: {
+      eyebrow: 'Entradas por templo',
+      title: '¿Tienes poco tiempo?',
+      titleEm: 'Elige un templo',
+      text: 'Cada iglesia tiene su propia entrada, con una visita de alrededor de una hora. Conoce su historia antes de ir.',
+      museum: 'Museo',
+      allRates: 'Ver todas las tarifas',
+      official: 'Venta oficial a través de Gotuuri',
+    },
+    rates: {
+      eyebrow: 'Tarifas',
+      title: 'Entradas',
+      titleEm: 'y paquetes',
+      text: 'Compra en Gotuuri, el canal oficial de venta, y elige la fecha de tu visita.',
+      tickets: 'Entradas',
+      packages: 'Paquetes',
+      note: `Precios desde, en dólares (USD), tal como aparecen en Gotuuri en ${pricesCheckedAt.es}. El precio final se confirma al comprar.`,
+    },
+    culture: {
+      eyebrow: 'Más allá de los templos',
+      title: 'Museos y',
+      titleEm: 'vistas de 360°',
+      mirador: {
+        alt: 'Estatua en lo alto de la torre de San Francisco de Asís',
+        eyebrow: 'El punto más alto del Casco Antiguo',
+        title: 'Mirador San Francisco',
+        text: '142 escalones te llevarán a las mejores vistas del Casco Antiguo, la entrada del Canal y la bahía.',
+        cta: 'Descubrir el mirador',
+      },
+      museo: {
+        alt: 'Visitantes en una sala del Museo Orden de la Merced',
+        eyebrow: 'Museo experiencia',
+        title: 'Museo Orden de la Merced',
+        cta: 'Ver museo',
+      },
+      amca: {
+        logoAlt: 'Logotipo de Arte Moderno Casco Antiguo',
+        eyebrow: 'Arte Moderno Casco Antiguo',
+        title: 'Museo de Arte Moderno',
+        cta: 'Conocer más',
+      },
+    },
+    schools: {
+      eyebrow: 'Grupos y centros educativos',
+      title: 'Programa de Sensibilidad Turística',
+      titleEm: 'Histórica y Cultural',
+      text: 'Visitas guiadas adaptadas a cada grupo y talleres didácticos diseñados según las guías del Ministerio de Educación. Los talleres no tienen costo para estudiantes ni centros educativos.',
+      stats: [
+        { value: '1 h', label: 'Visita guiada, adaptada a petición del grupo' },
+        { value: '1:30 h', label: 'Visita guiada con taller didáctico' },
+      ],
+      program: 'Programa educativo',
+      guide: 'Descargar guía (PDF)',
+      alt: 'Estudiantes durante una actividad educativa en el Casco Antiguo',
+      noteLabel: 'Importante',
+      noteBefore: 'Reserva con un mínimo de ',
+      noteStrong: 'dos semanas',
+      noteAfter: ' de antelación. Se requiere un docente por grupo.',
+    },
+    plan: {
+      eyebrow: 'Antes de tu visita',
+      title: 'Planifica',
+      titleEm: 'tu recorrido',
+      items: [
+        {
+          icon: 'clock',
+          title: 'Horarios',
+          text: 'Mirador: todos los días de 9:00 a.m. a 6:00 p.m. Catedral Basílica: lunes a domingo de 7:00 a.m. a 7:00 p.m.',
+          cta: 'Todos los horarios',
+          href: routePath('horarios', 'es'),
+        },
+        {
+          icon: 'church',
+          title: 'Templos vivos',
+          text: 'Son iglesias con culto activo. Consulta los horarios de misa para disfrutar la visita sin interrumpir las celebraciones.',
+          cta: 'Horarios de misa',
+          href: routePath('horarios', 'es', 'misas'),
+        },
+        {
+          icon: 'map',
+          title: 'Mapa del Casco',
+          text: 'Descarga el mapa del Casco Antiguo con iglesias, museos, plazas y monumentos para orientarte.',
+          cta: 'Descargar mapa',
+          href: docs.mapaCasco,
+          external: true,
+        },
+        {
+          icon: 'chat',
+          title: '¿Dudas?',
+          text: `Escríbenos por WhatsApp al ${visitsWhatsapp.display} o a ${contact.visits.email} para visitas guiadas y grupos.`,
+          cta: 'Contacto',
+          href: routePath('contacto', 'es'),
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Preguntas frecuentes',
+      title: 'Todo lo que',
+      titleEm: 'necesitas saber',
+    },
+    closing: {
+      title: 'Tu visita',
+      titleEm: 'empieza aquí',
+      text: 'Sumérgete en la herencia del Casco Antiguo y aprende sobre los eventos y personajes que han dado forma a la historia de Panamá.',
+      buy: 'Comprar entradas',
+      whatsappMessage:
+        'Hola, quiero información sobre las visitas a las Iglesias del Casco Antiguo.',
+    },
+  },
+
+  en: {
+    title: 'Guided Tours and Tickets',
+    description:
+      'Guided tours, church tickets, the San Francisco Lookout and the Order of Mercy Museum. Discover the living history of Panama’s Casco Antiguo.',
+    hero: {
+      crumb: 'Visits',
+      alt: 'Cathedral Square in the Casco Antiguo of Panama',
+      eyebrow: 'Guided tours · Tickets',
+      title: 'Discover the living',
+      titleEm: 'history of the Casco Antiguo',
+      intro:
+        'Explore the churches of the Casco Antiguo with a professional from our team, or at your own pace with your ticket.',
+      buy: 'Buy tickets',
+      more: 'See experiences',
+    },
+    facts: [
+      { value: '6', label: 'Historic churches' },
+      { value: '2 h', label: 'Guided tour with an expert' },
+      { value: '142', label: 'Steps to the lookout', count: 142 },
+      { value: '100+', label: 'Pieces in the Merced Museum' },
+    ],
+    experiences: {
+      eyebrow: 'Choose your experience',
+      title: 'Three ways to',
+      titleEm: 'explore the churches',
+      text: 'Every experience brings together faith, art and history. Buy online through our official channel or book a guided tour with our team.',
+      guided: {
+        alt: 'Interior of one of the churches of the Casco Antiguo',
+        chip: 'Expert guide',
+        duration: '2 hours',
+        title: 'Guided Tour of the Churches',
+        text: 'A tour with an expert guide through the history, art and people that shaped Panama. It ends with panoramic views from the lookout.',
+        includes: [
+          'Four historic churches',
+          'The Cathedral Basilica',
+          'A museum of cultural treasures',
+          'The San Francisco Lookout',
+        ],
+        cta: 'Book online',
+      },
+      complete: {
+        badge: 'Most complete',
+        alt: 'Bell tower of the Church of San Francisco de Asís',
+        chip: 'At your own pace',
+        duration: '3 hours',
+        title: 'Complete Package',
+        text: 'The six churches, the Order of Mercy Museum and the climb up the San Francisco bell tower, all in one ticket.',
+        includes: ['Entry to the 6 churches', 'Order of Mercy Museum', 'Bell Tower Lookout'],
+        cta: 'Buy online',
+      },
+      sixChurches: {
+        alt: 'Façade of the Cathedral Basilica of Santa María la Antigua',
+        chip: 'At your own pace',
+        duration: '3 hours',
+        title: 'Entry to the 6 Churches',
+        text: 'The Cathedral Basilica, La Merced, San José and its Golden Altar, Santo Domingo, San Francisco de Asís and the San Felipe Neri Oratory.',
+        cta: 'Buy online',
+      },
+    },
+    byChurch: {
+      eyebrow: 'Tickets by church',
+      title: 'Short on time?',
+      titleEm: 'Choose one church',
+      text: 'Each church has its own ticket, for a visit of about an hour. Learn its story before you go.',
+      museum: 'Museum',
+      allRates: 'See all prices',
+      official: 'Official sales through Gotuuri',
+    },
+    rates: {
+      eyebrow: 'Prices',
+      title: 'Tickets',
+      titleEm: 'and packages',
+      text: 'Buy on Gotuuri, the official sales channel, and choose the date of your visit.',
+      tickets: 'Tickets',
+      packages: 'Packages',
+      note: `Starting prices in US dollars (USD), as listed on Gotuuri in ${pricesCheckedAt.en}. The final price is confirmed at checkout.`,
+    },
+    culture: {
+      eyebrow: 'Beyond the churches',
+      title: 'Museums and',
+      titleEm: '360° views',
+      mirador: {
+        alt: 'Statue at the top of the San Francisco de Asís tower',
+        eyebrow: 'The highest point in the Casco Antiguo',
+        title: 'San Francisco Lookout',
+        text: '142 steps lead to the best views of the Casco Antiguo, the entrance to the Canal and the bay.',
+        cta: 'Discover the lookout',
+      },
+      museo: {
+        alt: 'Visitors in a room of the Order of Mercy Museum',
+        eyebrow: 'Experience museum',
+        title: 'Order of Mercy Museum',
+        cta: 'See the museum',
+      },
+      amca: {
+        logoAlt: 'Arte Moderno Casco Antiguo logo',
+        eyebrow: 'Arte Moderno Casco Antiguo',
+        title: 'Modern Art Museum',
+        cta: 'Learn more',
+      },
+    },
+    schools: {
+      eyebrow: 'Groups and schools',
+      title: 'Historical and Cultural',
+      titleEm: 'Tourism Awareness Program',
+      text: 'Guided tours tailored to each group and hands-on workshops designed according to the Ministry of Education guidelines. Workshops are free of charge for students and schools.',
+      stats: [
+        { value: '1 h', label: 'Guided tour, tailored to the group' },
+        { value: '1:30 h', label: 'Guided tour with a workshop' },
+      ],
+      program: 'Education program',
+      guide: 'Download guide (PDF, Spanish)',
+      alt: 'Students during an educational activity in the Casco Antiguo',
+      noteLabel: 'Important',
+      noteBefore: 'Book at least ',
+      noteStrong: 'two weeks',
+      noteAfter: ' in advance. One teacher is required per group.',
+    },
+    plan: {
+      eyebrow: 'Before your visit',
+      title: 'Plan',
+      titleEm: 'your route',
+      items: [
+        {
+          icon: 'clock',
+          title: 'Opening hours',
+          text: 'Lookout: every day from 9:00 a.m. to 6:00 p.m. Cathedral Basilica: Monday to Sunday from 7:00 a.m. to 7:00 p.m.',
+          cta: 'All opening hours',
+          href: routePath('horarios', 'en'),
+        },
+        {
+          icon: 'church',
+          title: 'Living churches',
+          text: 'These are active places of worship. Check the Mass times so you can enjoy your visit without interrupting the celebrations.',
+          cta: 'Mass times',
+          href: routePath('horarios', 'en', 'misas'),
+        },
+        {
+          icon: 'map',
+          title: 'Casco Antiguo map',
+          text: 'Download the map of the Casco Antiguo with its churches, museums, squares and monuments to find your way.',
+          cta: 'Download map',
+          href: docs.mapaCasco,
+          external: true,
+        },
+        {
+          icon: 'chat',
+          title: 'Questions?',
+          text: `Message us on WhatsApp at ${visitsWhatsapp.display} or write to ${contact.visits.email} about guided tours and groups.`,
+          cta: 'Contact',
+          href: routePath('contacto', 'en'),
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Everything',
+      titleEm: 'you need to know',
+    },
+    closing: {
+      title: 'Your visit',
+      titleEm: 'starts here',
+      text: 'Immerse yourself in the heritage of the Casco Antiguo and learn about the events and people that have shaped the history of Panama.',
+      buy: 'Buy tickets',
+      whatsappMessage:
+        'Hello, I would like information about visiting the Churches of the Casco Antiguo.',
+    },
+  },
+} as const;
+
+const c = content[lang];
+
+/** Nombre corto, lema y producto de cada iglesia en "Entradas por templo" */
+type TempleInfo = { name: Record<Lang, string>; tagline: Record<Lang, string>; price: PriceKey };
+const templeInfo: Record<string, TempleInfo> = {
+  catedral: {
+    name: { es: 'Catedral Basílica', en: 'Cathedral Basilica' },
+    tagline: { es: 'Primera de tierra firme', en: 'First on the mainland' },
+    price: 'iglesia',
+  },
+  'san-jose': {
+    name: { es: 'San José', en: 'San José' },
+    tagline: { es: 'Altar de Oro', en: 'Golden Altar' },
+    price: 'iglesia',
+  },
+  merced: {
+    name: { es: 'La Merced', en: 'La Merced' },
+    tagline: { es: 'La de las dos ciudades', en: 'Church of two cities' },
+    // En La Merced se vende la entrada al museo
+    price: 'museoMerced',
+  },
+  'santo-domingo': {
+    name: { es: 'Santo Domingo', en: 'Santo Domingo' },
+    tagline: { es: 'Arco Chato', en: 'The Flat Arch' },
+    price: 'iglesia',
+  },
+  'san-francisco': {
+    name: { es: 'San Francisco', en: 'San Francisco' },
+    tagline: { es: 'Mosaicos y mirador', en: 'Mosaics and lookout' },
+    price: 'iglesia',
+  },
+  'san-felipe': {
+    name: { es: 'San Felipe Neri', en: 'San Felipe Neri' },
+    tagline: { es: 'Oratorio', en: 'Oratory' },
+    price: 'iglesia',
+  },
+};
+const temples = churchCards.filter((church) => church.route && templeInfo[church.id]);
+
+/** Listas de tarifas. Todas llevan al listado de Gotuuri. */
+const rates = {
+  tickets: [
+    {
+      name: { es: 'Catedral Basílica', en: 'Cathedral Basilica' },
+      note: { es: 'Santa María la Antigua', en: 'Santa María la Antigua' },
+      price: 'iglesia',
+    },
+    {
+      name: { es: 'Iglesia San José', en: 'Church of San José' },
+      note: { es: 'Altar de Oro', en: 'Golden Altar' },
+      price: 'iglesia',
+    },
+    {
+      name: { es: 'Iglesia Santo Domingo', en: 'Church of Santo Domingo' },
+      note: { es: 'Arco Chato', en: 'The Flat Arch' },
+      price: 'iglesia',
+    },
+    {
+      name: { es: 'Iglesia San Francisco de Asís', en: 'Church of San Francisco de Asís' },
+      note: { es: 'Iglesia', en: 'Church' },
+      price: 'iglesia',
+    },
+    {
+      name: { es: 'Oratorio San Felipe Neri', en: 'San Felipe Neri Oratory' },
+      note: { es: 'Oratorio', en: 'Oratory' },
+      price: 'iglesia',
+    },
+    {
+      name: { es: 'Museo de la Orden de la Merced', en: 'Order of Mercy Museum' },
+      note: { es: 'Más de 100 piezas de arte colonial', en: 'Over 100 pieces of colonial art' },
+      price: 'museoMerced',
+    },
+  ],
+  packages: [
+    {
+      name: { es: 'Tour guiado por las iglesias', en: 'Guided tour of the churches' },
+      note: {
+        es: 'Recorrido con guía por el Casco Antiguo',
+        en: 'Guided walk through the Casco Antiguo',
+      },
+      price: 'tourGuiado',
+    },
+    {
+      name: { es: 'Paquete Completo', en: 'Complete Package' },
+      note: {
+        es: '6 iglesias, Museo de la Merced y Mirador',
+        en: '6 churches, Merced Museum and Lookout',
+      },
+      price: 'paqueteCompleto',
+    },
+    {
+      name: { es: 'Entrada a las 6 Iglesias', en: 'Entry to the 6 Churches' },
+      note: { es: 'Las seis iglesias, a tu ritmo', en: 'All six churches, at your own pace' },
+      price: 'seisIglesias',
+    },
+    {
+      name: { es: 'Torre del Campanario y Mirador', en: 'Bell Tower and Lookout' },
+      note: {
+        es: 'San Francisco de Asís · 142 escalones',
+        en: 'San Francisco de Asís · 142 steps',
+      },
+      price: 'mirador',
+    },
+    {
+      name: { es: 'Museo BEC + Museo de la Merced', en: 'BEC Museum + Merced Museum' },
+      note: { es: 'Con degustación en el Museo BEC', en: 'With a tasting at the BEC Museum' },
+      price: 'becMasMerced',
+    },
+    {
+      name: { es: '6 Iglesias + Museo BEC', en: '6 Churches + BEC Museum' },
+      note: {
+        es: 'Con entrada general al Museo BEC',
+        en: 'With general admission to the BEC Museum',
+      },
+      price: 'seisIglesiasMasBec',
+    },
+  ],
+} satisfies Record<
+  string,
+  { name: Record<Lang, string>; note: Record<Lang, string>; price: PriceKey }[]
+>;
+
+/** Preguntas frecuentes (las respuestas pueden llevar enlaces) */
+const faq: Record<Lang, { question: string; answer: AnswerPart[] }[]> = {
+  es: [
+    {
+      question: '¿Dónde compro las entradas?',
+      answer: [
+        'En línea, a través de Gotuuri, el canal oficial de comercialización de las Iglesias del Casco Antiguo. Puedes elegir la entrada a las seis iglesias, el Paquete Completo o una entrada individual por templo.',
+      ],
+    },
+    {
+      question: '¿Cuánto cuesta la entrada?',
+      answer: [
+        `La entrada a cada iglesia está disponible desde ${formatPrice('iglesia')}. El Museo de la Orden de la Merced desde ${formatPrice('museoMerced')}, el Mirador de San Francisco desde ${formatPrice('mirador')} y la entrada a las seis iglesias desde ${formatPrice('seisIglesias')}. `,
+        { text: 'Ver todas las tarifas', href: '#tarifas' },
+        '.',
+      ],
+    },
+    {
+      question: '¿Qué incluye la visita guiada?',
+      answer: [
+        `Durante unas dos horas, un guía experto te acompaña por cuatro iglesias históricas y una Catedral Basílica. Visitarás también un museo con tesoros culturales e históricos, y terminarás en el mirador con vistas del Centro Histórico, la entrada del Canal de Panamá y la bahía con su skyline. Disponible desde ${formatPrice('tourGuiado')}.`,
+      ],
+    },
+    {
+      question: '¿Cómo reservo una visita guiada?',
+      answer: [
+        'En línea, en ',
+        { text: 'Gotuuri', href: tickets, external: true },
+        ', eligiendo la fecha y el horario. Para grupos o dudas, escríbenos por WhatsApp al ',
+        { text: visitsWhatsapp.display, href: whatsappUrl(visitsWhatsapp.link), external: true },
+        ' o al correo ',
+        { text: contact.visits.email, href: mailtoUrl(contact.visits.email) },
+        '.',
+      ],
+    },
+    {
+      question: '¿Puedo visitar con un grupo escolar?',
+      answer: [
+        `Sí. Nuestro programa educativo ofrece visitas guiadas y talleres didácticos sin costo para estudiantes y centros educativos. Reserva con al menos dos semanas de antelación escribiendo a ${contact.schoolsEmail}. Es obligatoria la presencia de un docente por grupo. `,
+        { text: 'Ver programa educativo', href: routePath('educacion', 'es') },
+        '.',
+      ],
+    },
+    {
+      question: '¿A qué hora abre el Mirador de San Francisco?',
+      answer: [
+        'Todos los días de 9:00 a.m. a 6:00 p.m. Son 142 escalones hasta lo alto de la torre.',
+      ],
+    },
+    {
+      question: '¿Puedo asistir a misa?',
+      answer: [
+        'Por supuesto. Las iglesias son templos con culto activo y todos son bienvenidos. Consulta los ',
+        { text: 'horarios de misa', href: routePath('horarios', 'es', 'misas') },
+        '.',
+      ],
+    },
+  ],
+  en: [
+    {
+      question: 'Where can I buy tickets?',
+      answer: [
+        'Online, through Gotuuri, the official sales channel of the Churches of the Casco Antiguo. You can choose entry to the six churches, the Complete Package or a single ticket for one church.',
+      ],
+    },
+    {
+      question: 'How much are tickets?',
+      answer: [
+        `Entry to each church starts at ${formatPrice('iglesia')}. The Order of Mercy Museum starts at ${formatPrice('museoMerced')}, the San Francisco Lookout at ${formatPrice('mirador')} and entry to the six churches at ${formatPrice('seisIglesias')}. `,
+        { text: 'See all prices', href: '#tarifas' },
+        '.',
+      ],
+    },
+    {
+      question: 'What does the guided tour include?',
+      answer: [
+        `For about two hours, an expert guide takes you through four historic churches and a Cathedral Basilica. You will also visit a museum of cultural and historical treasures, and finish at the lookout with views of the Historic District, the entrance to the Panama Canal and the bay with its skyline. Starting at ${formatPrice('tourGuiado')}.`,
+      ],
+    },
+    {
+      question: 'How do I book a guided tour?',
+      answer: [
+        'Online, on ',
+        { text: 'Gotuuri', href: tickets, external: true },
+        ', by choosing the date and time. For groups or questions, message us on WhatsApp at ',
+        { text: visitsWhatsapp.display, href: whatsappUrl(visitsWhatsapp.link), external: true },
+        ' or email ',
+        { text: contact.visits.email, href: mailtoUrl(contact.visits.email) },
+        '.',
+      ],
+    },
+    {
+      question: 'Can I visit with a school group?',
+      answer: [
+        `Yes. Our education program offers guided tours and hands-on workshops free of charge for students and schools. Book at least two weeks in advance by writing to ${contact.schoolsEmail}. One teacher must accompany each group. `,
+        { text: 'See the education program', href: routePath('educacion', 'en') },
+        '.',
+      ],
+    },
+    {
+      question: 'What time does the San Francisco Lookout open?',
+      answer: [
+        'Every day from 9:00 a.m. to 6:00 p.m. There are 142 steps to the top of the tower.',
+      ],
+    },
+    {
+      question: 'Can I attend Mass?',
+      answer: [
+        'Of course. The churches are active places of worship and everyone is welcome. Check the ',
+        { text: 'Mass times', href: routePath('horarios', 'en', 'misas') },
+        '.',
+      ],
+    },
+  ],
+};
+
+const whatsappHref = whatsappUrl(visitsWhatsapp.link, c.closing.whatsappMessage);
+---
+
+<BaseLayout lang={lang} route="visitas" title={c.title} description={c.description}>
+  <PageHero
+    lang={lang}
+    section="nav.visita"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    cue={t('hero.cue')}
+  >
+    <Fragment slot="actions">
+      <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+        {c.hero.buy}
+        <Icon name="arrow-right" />
+      </a>
+      <a href="#experiencias" class="btn btn-ghost">
+        {c.hero.more}
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <!-- 01 · Experiencias -->
+  <section id="experiencias" class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:mb-16 lg:flex-row lg:items-end">
+        <SectionHeading
+          n="01"
+          eyebrow={c.experiences.eyebrow}
+          title={c.experiences.title}
+          titleEm={c.experiences.titleEm}
+          class="max-w-2xl"
+        />
+        <p class="max-w-md leading-relaxed text-gray-600" data-reveal="2">
+          {c.experiences.text}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7">
+        <!-- Visita guiada -->
+        <article class="tile group flex flex-col" data-reveal>
+          <div class="card-media aspect-[4/3]">
+            <Image
+              src={guidedPhoto}
+              alt={c.experiences.guided.alt}
+              widths={[480, 800]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6 md:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="chip">{c.experiences.guided.chip}</span>
+              <span class="text-xs tracking-widest text-gray-500 uppercase">
+                {c.experiences.guided.duration}
+              </span>
+            </div>
+            <h3 class="font-display mb-3 text-[1.75rem] leading-tight font-bold">
+              {c.experiences.guided.title}
+            </h3>
+            <p class="mb-5 text-sm leading-relaxed text-gray-600">{c.experiences.guided.text}</p>
+            <ul class="mb-7 divide-y divide-gray-200 border-y border-gray-200 text-sm text-gray-700">
+              {c.experiences.guided.includes.map((item) => (
+                <li class="py-2.5">{item}</li>
+              ))}
+            </ul>
+            <div class="price mt-auto">
+              <div>
+                <p class="price-l">{t('price.from')}</p>
+                <p class="price-n">{formatPrice('tourGuiado')}</p>
+              </div>
+              <p class="price-r">{t('price.currency')}</p>
+            </div>
+            <a href={tickets} target="_blank" rel="noopener" class="btn btn-outline w-full">
+              {c.experiences.guided.cta}
+            </a>
+          </div>
+        </article>
+
+        <!-- Paquete completo (destacado) -->
+        <article
+          class="group relative flex flex-col overflow-hidden bg-navy text-white shadow-2xl md:-translate-y-4"
+          data-reveal="1"
+        >
+          <span class="absolute top-4 left-4 z-10 bg-crimson px-3 py-1.5 text-[9.5px] font-bold tracking-[.22em] text-white uppercase">
+            {c.experiences.complete.badge}
+          </span>
+          <div class="card-media aspect-[4/3]">
+            <Image
+              src={completePhoto}
+              alt={c.experiences.complete.alt}
+              widths={[480, 800]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6 md:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="chip border-white/20! bg-transparent! text-white/80!">
+                {c.experiences.complete.chip}
+              </span>
+              <span class="text-xs tracking-widest text-white/60 uppercase">
+                {c.experiences.complete.duration}
+              </span>
+            </div>
+            <h3 class="font-display mb-3 text-[1.75rem] leading-tight font-bold">
+              {c.experiences.complete.title}
+            </h3>
+            <p class="mb-5 text-sm leading-relaxed text-white/70">{c.experiences.complete.text}</p>
+            <ul class="mb-7 divide-y divide-white/10 border-y border-white/10 text-sm text-white/80">
+              {c.experiences.complete.includes.map((item) => (
+                <li class="py-2.5">{item}</li>
+              ))}
+            </ul>
+            <div class="price price-dark mt-auto">
+              <div>
+                <p class="price-l">{t('price.from')}</p>
+                <p class="price-n">{formatPrice('paqueteCompleto')}</p>
+              </div>
+              <p class="price-r">{t('price.currency')}</p>
+            </div>
+            <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary w-full">
+              {c.experiences.complete.cta}
+              <Icon name="arrow-right" />
+            </a>
+          </div>
+        </article>
+
+        <!-- Entrada a las 6 iglesias -->
+        <article class="tile group flex flex-col" data-reveal="2">
+          <div class="card-media aspect-[4/3]">
+            <Image
+              src={sixChurchesPhoto}
+              alt={c.experiences.sixChurches.alt}
+              widths={[480, 800]}
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6 md:p-7">
+            <div class="mb-4 flex items-center justify-between">
+              <span class="chip">{c.experiences.sixChurches.chip}</span>
+              <span class="text-xs tracking-widest text-gray-500 uppercase">
+                {c.experiences.sixChurches.duration}
+              </span>
+            </div>
+            <h3 class="font-display mb-3 text-[1.75rem] leading-tight font-bold">
+              {c.experiences.sixChurches.title}
+            </h3>
+            <p class="mb-5 text-sm leading-relaxed text-gray-600">
+              {c.experiences.sixChurches.text}
+            </p>
+            <ul class="mb-7 flex flex-wrap gap-1.5">
+              {temples.map((church) => (
+                <li>
+                  <Image src={church.crest} alt={church.name[lang]} class="h-10 w-auto" />
+                </li>
+              ))}
+            </ul>
+            <div class="price mt-auto">
+              <div>
+                <p class="price-l">{t('price.from')}</p>
+                <p class="price-n">{formatPrice('seisIglesias')}</p>
+              </div>
+              <p class="price-r">{t('price.currency')}</p>
+            </div>
+            <a href={tickets} target="_blank" rel="noopener" class="btn btn-outline w-full">
+              {c.experiences.sixChurches.cta}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Entradas por templo -->
+  <section class="band-tint bg-stone border-y border-gray-200 py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-10 max-w-2xl md:mb-14">
+        <SectionHeading
+          n="02"
+          eyebrow={c.byChurch.eyebrow}
+          title={c.byChurch.title}
+          titleEm={c.byChurch.titleEm}
+        />
+        <p class="mt-5 leading-relaxed text-gray-600" data-reveal="2">
+          {c.byChurch.text}
+        </p>
+      </div>
+
+      <!-- En móvil se desliza de lado; desde tablet es una cuadrícula -->
+      <ul class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6">
+        {temples.map((church, i) => {
+          const info = templeInfo[church.id]!;
+          return (
+            <li class="w-[46vw] shrink-0 snap-start sm:w-auto" data-reveal={String(Math.min(i, 4))}>
+              <a
+                href={routePath(church.route!, lang)}
+                class="tile group flex h-full flex-col items-center p-5 text-center"
+                style={`--accent: ${church.color}`}
+              >
+                <Image
+                  src={church.crest}
+                  alt=""
+                  class="mb-4 h-20 w-auto transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="font-display text-lg leading-tight font-bold">{info.name[lang]}</span>
+                <span class="mt-2 mb-4 text-[10px] tracking-[.2em] text-gray-500 uppercase">
+                  {info.tagline[lang]}
+                </span>
+                <span class="tile-price">
+                  {info.price === 'museoMerced' ? c.byChurch.museum : t('price.from')}
+                  <b>{formatPrice(info.price)}</b>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" data-reveal>
+        <a href="#tarifas" class="btn btn-primary">
+          {c.byChurch.allRates}
+          <Icon name="arrow-right" />
+        </a>
+        <span class="text-sm text-gray-600">{c.byChurch.official}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Tarifas -->
+  <section id="tarifas" class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:mb-14 lg:flex-row lg:items-end">
+        <SectionHeading
+          n="03"
+          eyebrow={c.rates.eyebrow}
+          title={c.rates.title}
+          titleEm={c.rates.titleEm}
+          class="max-w-2xl"
+        />
+        <p class="max-w-md leading-relaxed text-gray-600" data-reveal="2">
+          {c.rates.text}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
+        {[
+          { heading: c.rates.tickets, items: rates.tickets },
+          { heading: c.rates.packages, items: rates.packages },
+        ].map((list, i) => (
+          <div data-reveal={i ? '1' : ''}>
+            <div class="rate-head">
+              <h3>{list.heading}</h3>
+              <span>{t('price.from')}</span>
+            </div>
+            <ul>
+              {list.items.map((item) => (
+                <li>
+                  <a href={tickets} target="_blank" rel="noopener" class="rate">
+                    <span class="rate-t">
+                      {item.name[lang]}
+                      <small>{item.note[lang]}</small>
+                    </span>
+                    <span class="rate-a">{formatPrice(item.price)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 max-w-3xl text-xs leading-relaxed text-gray-600" data-reveal>
+        {c.rates.note}
+      </p>
+    </div>
+  </section>
+
+  <!-- 04 · Museos y mirador -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeading
+        n="04"
+        eyebrow={c.culture.eyebrow}
+        title={c.culture.title}
+        titleEm={c.culture.titleEm}
+        class="mb-12 max-w-2xl"
+      />
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+        <ImageLinkCard
+          href={routePath('mirador', lang)}
+          image={miradorPhoto}
+          alt={c.culture.mirador.alt}
+          eyebrow={c.culture.mirador.eyebrow}
+          title={c.culture.mirador.title}
+          text={c.culture.mirador.text}
+          cta={c.culture.mirador.cta}
+          size="lg"
+          sizes="(min-width: 768px) 58vw, 100vw"
+          class="min-h-[420px] md:col-span-7 md:min-h-[520px]"
+        />
+        <div class="grid grid-rows-2 gap-5 md:col-span-5">
+          <ImageLinkCard
+            href={routePath('museoMerced', lang)}
+            image={museoPhoto}
+            alt={c.culture.museo.alt}
+            eyebrow={c.culture.museo.eyebrow}
+            title={c.culture.museo.title}
+            cta={c.culture.museo.cta}
+            sizes="(min-width: 768px) 42vw, 100vw"
+            class="min-h-[250px]"
+            reveal="1"
+          />
+          <a
+            href={routePath('museoMerced', lang, 'arte-moderno')}
+            class="band-navy group relative flex min-h-[250px] items-end"
+            data-reveal="2"
+          >
+            <Image
+              src={amcaLogo}
+              alt={c.culture.amca.logoAlt}
+              class="absolute top-6 right-6 h-24 w-auto bg-white p-2"
+            />
+            <div class="relative p-7">
+              <p class="eyebrow eyebrow-light mb-2">{c.culture.amca.eyebrow}</p>
+              <h3 class="font-display mb-3 text-3xl leading-none font-bold">
+                {c.culture.amca.title}
+              </h3>
+              <span class="link-arrow text-white!">
+                {c.culture.amca.cta}
+                <Icon name="arrow-right" />
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grupos y centros educativos -->
+  <section class="band-navy vignette py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow eyebrow-light mb-5" data-reveal>
+          {c.schools.eyebrow}
+        </p>
+        <h2 class="sec-title mb-6 text-white" data-reveal="1">
+          {c.schools.title} <em class="text-white/60!">{c.schools.titleEm}</em>
+        </h2>
+        <p class="mb-8 leading-relaxed text-white/75" data-reveal="2">
+          {c.schools.text}
+        </p>
+        <dl class="mb-9 grid grid-cols-2 gap-px bg-white/10" data-reveal="3">
+          {c.schools.stats.map((stat) => (
+            <div class="flex flex-col-reverse bg-navy/90 p-5">
+              <dt class="mt-1 text-sm text-white/70">{stat.label}</dt>
+              <dd class="font-display text-3xl font-bold text-[#e8613a]">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="flex flex-wrap gap-3" data-reveal="4">
+          <a href={routePath('educacion', lang)} class="btn btn-light">
+            {c.schools.program}
+          </a>
+          <a href={docs.programaEducativo} target="_blank" rel="noopener" class="btn btn-ghost">
+            {c.schools.guide}
+          </a>
+        </div>
+      </div>
+      <div class="relative" data-reveal="2">
+        <Image
+          src={schoolsPhoto}
+          alt={c.schools.alt}
+          widths={[480, 800, 1000]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="aspect-square w-full object-cover"
+        />
+        <div class="absolute -bottom-6 -left-4 max-w-[16rem] bg-white p-5 text-navy shadow-2xl sm:-left-8">
+          <p class="mb-1 text-[10px] font-bold tracking-[.25em] text-crimson uppercase">
+            {c.schools.noteLabel}
+          </p>
+          <p class="text-sm leading-snug">
+            {c.schools.noteBefore}
+            <strong>{c.schools.noteStrong}</strong>
+            {c.schools.noteAfter}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · Antes de tu visita -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeading
+        n="05"
+        eyebrow={c.plan.eyebrow}
+        title={c.plan.title}
+        titleEm={c.plan.titleEm}
+        class="mb-12 max-w-2xl"
+      />
+      <ul class="grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 sm:grid-cols-2 lg:grid-cols-4">
+        {c.plan.items.map((item, i) => (
+          <li class="bg-white p-7" data-reveal={i ? String(i) : ''}>
+            <Icon name={item.icon} class="mb-5 h-7 w-7 text-crimson" />
+            <h3 class="font-display mb-2 text-2xl font-bold">{item.title}</h3>
+            <p class="mb-4 text-sm leading-relaxed text-gray-600">{item.text}</p>
+            <a
+              href={item.href}
+              class="link-arrow"
+              target={'external' in item ? '_blank' : undefined}
+              rel={'external' in item ? 'noopener' : undefined}
+            >
+              {item.cta}
+              <Icon name="arrow-right" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 · Preguntas frecuentes -->
+  <Faq
+    n="06"
+    eyebrow={c.faq.eyebrow}
+    title={c.faq.title}
+    titleEm={c.faq.titleEm}
+    items={faq[lang]}
+  />
+
+  <ClosingBand
+    image={closingPhoto}
+    title={c.closing.title}
+    titleEm={c.closing.titleEm}
+    text={c.closing.text}
+  >
+    <Fragment slot="actions">
+      <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+        {c.closing.buy}
+        <Icon name="arrow-right" />
+      </a>
+      <a href={whatsappHref} target="_blank" rel="noopener" class="btn btn-ghost">
+        WhatsApp
+      </a>
+    </Fragment>
+  </ClosingBand>
+
+  <MobileCta
+    slot="after-footer"
+    lang={lang}
+    buyLabel={c.hero.buy}
+    secondary={{ kind: 'whatsapp', href: whatsappHref }}
+  />
+</BaseLayout>

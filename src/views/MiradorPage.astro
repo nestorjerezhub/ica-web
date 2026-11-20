@@ -1,0 +1,597 @@
+---
+/**
+ * Mirador de San Francisco de Asís, en español o inglés.
+ * La usan src/pages/mirador.astro y src/pages/en/lookout.astro.
+ */
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import VideoModal from '../components/VideoModal.astro';
+import ClimbSection from '../components/mirador/ClimbSection.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import ImageLinkCard from '../components/page/ImageLinkCard.astro';
+import MobileCta from '../components/page/MobileCta.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { formatPrice } from '../data/prices';
+import { contact, ticketsUrl, whatsappUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+
+import heroPoster from '../assets/video/mirador-poster.webp';
+import arcos from '../assets/mirador/arcos.webp';
+import skyline from '../assets/mirador/skyline.webp';
+import bahia from '../assets/mirador/bahia.webp';
+import centroHistorico from '../assets/home/hero-poster.webp';
+import afiche from '../assets/mirador/afiche.webp';
+import churchFacade from '../assets/churches/san-francisco/fachada.webp';
+import museoPhoto from '../assets/museo/escape-sala.webp';
+import visitsPhoto from '../assets/visitas/interior-fieles-2.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const tickets = ticketsUrl[lang];
+const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent('Iglesia San Francisco de Asís, Casco Antiguo, Panamá')}`;
+
+// Póster del video de la iglesia (se ve mientras carga)
+const videoPoster = await getImage({ src: skyline, width: 1280 });
+
+const content = {
+  es: {
+    title: 'Mirador San Francisco de Asís',
+    description:
+      'Sube los 142 escalones de la torre de San Francisco de Asís, el punto más alto del Casco Antiguo. Vistas del Centro Histórico, la entrada del Canal y la bahía de Panamá.',
+    hero: {
+      crumb: 'Mirador',
+      eyebrow: 'El punto más alto del Casco Antiguo',
+      title: 'Mirador',
+      titleEm: 'San Francisco de Asís',
+      intro:
+        '142 escalones te llevarán a las mejores vistas del Casco Antiguo, la entrada del Canal de Panamá y la bahía con su skyline.',
+      buy: 'Comprar entrada',
+      more: 'La experiencia',
+      cue: 'Sube',
+    },
+    facts: [
+      { value: '142', label: 'Escalones', count: 142 },
+      { value: '360°', label: 'Vista de la ciudad' },
+      { value: '7 días', label: 'Abierto toda la semana' },
+      { value: '9 a 6', label: 'De 9:00 a.m. a 6:00 p.m.' },
+    ],
+    experience: {
+      eyebrow: 'La experiencia',
+      title: 'Una manera diferente',
+      titleEm: 'de conocer Panamá',
+      paragraphs: [
+        'Vive la experiencia del Mirador de San Francisco de Asís, el punto más alto de todo el Casco Antiguo. Mientras subes, conocerás la historia de este templo y recibirás información e interpretación histórica de las vistas desde lo alto de la torre.',
+        'Desde arriba podrás ver el Centro Histórico, la entrada del Canal de Panamá y la bahía con su impresionante skyline. Una manera diferente de aprender más sobre nuestro Casco Antiguo y la Ciudad de Panamá.',
+      ],
+      alt: 'Arcos de la torre del campanario de San Francisco de Asís con la estatua de un santo',
+      book: 'Reservar subida',
+      church: 'La iglesia',
+    },
+    climb: {
+      label: 'El ascenso de 142 escalones',
+      step: 'Escalón',
+      ofTotal: 'de 142 hasta la cima',
+      stages: [
+        {
+          title: 'La torre del campanario',
+          text: 'Su campanario es el punto más alto del Casco Antiguo y está rodeado de imágenes de santos jesuitas.',
+        },
+        {
+          title: 'Historia en cada tramo',
+          text: 'Información e interpretación histórica acompañan las vistas, para entender la ciudad que se abre a tus pies.',
+        },
+        {
+          title: 'La recompensa',
+          text: 'El Centro Histórico, la entrada del Canal de Panamá y la bahía con su skyline, en una sola mirada.',
+        },
+      ],
+    },
+    views: {
+      eyebrow: 'Lo que verás',
+      title: 'Tres paisajes',
+      titleEm: 'desde la torre',
+      items: [
+        {
+          alt: 'Vista aérea del Casco Antiguo de Panamá al atardecer',
+          title: 'El Centro Histórico',
+          text: 'Tejados, cúpulas y plazas del Casco Antiguo, Patrimonio Mundial.',
+        },
+        {
+          alt: 'El mar y la costa vistos desde la torre de San Francisco',
+          title: 'La entrada del Canal',
+          text: 'El Pacífico y la ruta de los barcos que cruzan el istmo.',
+        },
+        {
+          alt: 'Skyline de la Ciudad de Panamá sobre los tejados del Casco Antiguo',
+          title: 'La bahía y su skyline',
+          text: 'La ciudad moderna frente a la ciudad colonial, separadas por el mar.',
+        },
+      ],
+    },
+    plan: {
+      eyebrow: 'Planifica tu subida',
+      title: 'Información',
+      titleEm: 'práctica',
+      posterAlt:
+        'Afiche del Mirador de San Francisco de Asís: 142 escalones te llevarán a las mejores vistas del Casco Antiguo. Todos los días de 9:00 a.m. a 6:00 p.m.',
+      hours: { label: 'Horario', top: 'Todos los días', main: '9:00 a.m. a 6:00 p.m.' },
+      where: {
+        label: 'Dónde',
+        text: 'Iglesia San Francisco de Asís, Casco Antiguo, Ciudad de Panamá.',
+        link: 'Cómo llegar',
+      },
+      climb: { label: 'Subida', text: '142 escalones hasta lo alto de la torre del campanario.' },
+      price: { label: 'Precio', top: 'Desde' },
+      included: {
+        label: 'Incluido en',
+        text: 'Paquete Completo y Tour guiado por las iglesias.',
+        link: 'Ver tarifas',
+      },
+      buy: 'Comprar entrada',
+      more: 'Otras experiencias',
+    },
+    church: {
+      videoLabel: 'Ver video: el Casco Antiguo y el mirador',
+      videoCaption: 'Ver video · 1 min',
+      eyebrow: 'El templo bajo el mirador',
+      title: 'Iglesia San Francisco',
+      titleEm: 'de Asís',
+      paragraphs: [
+        'Los franciscanos eligieron un solar frente al mar, junto a uno de los baluartes de la muralla. El templo actual es una intervención del siglo XX que fusiona los estilos románico, gótico y renacentista.',
+        'Su presbiterio está decorado con mosaicos venecianos de esmalte de vidrio y oro, restaurados en 2015 por el Estudio del Mosaico del Vaticano.',
+      ],
+      cta: 'Conocer la iglesia',
+    },
+    related: {
+      eyebrow: 'Completa tu visita',
+      museo: {
+        alt: 'Visitantes recorriendo las vitrinas del Museo Orden de la Merced',
+        eyebrow: 'Museo experiencia',
+        title: 'Museo Orden de la Merced',
+        cta: 'Ver museo',
+      },
+      visits: {
+        alt: 'Fieles en el interior de una iglesia del Casco Antiguo',
+        eyebrow: 'Con guía experto',
+        title: 'Visita guiada por las iglesias',
+        cta: 'Ver visitas',
+      },
+    },
+    whatsappMessage: 'Hola, quiero información sobre el Mirador de San Francisco.',
+  },
+
+  en: {
+    title: 'San Francisco de Asís Lookout',
+    description:
+      'Climb the 142 steps of the San Francisco de Asís tower, the highest point in the Casco Antiguo, for views of the Historic District, the Canal entrance and Panama Bay.',
+    hero: {
+      crumb: 'Lookout',
+      eyebrow: 'The highest point in the Casco Antiguo',
+      title: 'San Francisco de Asís',
+      titleEm: 'Lookout',
+      intro:
+        '142 steps lead to the best views of the Casco Antiguo, the entrance to the Panama Canal and the bay with its skyline.',
+      buy: 'Buy ticket',
+      more: 'The experience',
+      cue: 'Climb',
+    },
+    facts: [
+      { value: '142', label: 'Steps', count: 142 },
+      { value: '360°', label: 'View of the city' },
+      { value: '7 days', label: 'Open all week' },
+      { value: '9 to 6', label: 'From 9:00 a.m. to 6:00 p.m.' },
+    ],
+    experience: {
+      eyebrow: 'The experience',
+      title: 'A different way',
+      titleEm: 'to discover Panama',
+      paragraphs: [
+        'Experience the San Francisco de Asís Lookout, the highest point in the entire Casco Antiguo. As you climb, you will learn the history of this church and receive historical information and interpretation of the views from the top of the tower.',
+        'From above you will see the Historic District, the entrance to the Panama Canal and the bay with its impressive skyline. A different way to learn more about our Casco Antiguo and Panama City.',
+      ],
+      alt: 'Arches of the San Francisco de Asís bell tower with the statue of a saint',
+      book: 'Book your climb',
+      church: 'The church',
+    },
+    climb: {
+      label: 'The climb of 142 steps',
+      step: 'Step',
+      ofTotal: 'of 142 to the top',
+      stages: [
+        {
+          title: 'The bell tower',
+          text: 'Its bell tower is the highest point in the Casco Antiguo and is surrounded by statues of Jesuit saints.',
+        },
+        {
+          title: 'History at every turn',
+          text: 'Historical information and interpretation accompany the views, so you can understand the city that opens up at your feet.',
+        },
+        {
+          title: 'The reward',
+          text: 'The Historic District, the entrance to the Panama Canal and the bay with its skyline, all at a glance.',
+        },
+      ],
+    },
+    views: {
+      eyebrow: 'What you will see',
+      title: 'Three landscapes',
+      titleEm: 'from the tower',
+      items: [
+        {
+          alt: 'Aerial view of the Casco Antiguo of Panama at sunset',
+          title: 'The Historic District',
+          text: 'Rooftops, domes and squares of the Casco Antiguo, a World Heritage Site.',
+        },
+        {
+          alt: 'The sea and the coast seen from the San Francisco tower',
+          title: 'The Canal entrance',
+          text: 'The Pacific and the route of the ships that cross the isthmus.',
+        },
+        {
+          alt: 'Panama City skyline above the rooftops of the Casco Antiguo',
+          title: 'The bay and its skyline',
+          text: 'The modern city facing the colonial city, separated by the sea.',
+        },
+      ],
+    },
+    plan: {
+      eyebrow: 'Plan your climb',
+      title: 'Practical',
+      titleEm: 'information',
+      posterAlt:
+        'San Francisco de Asís Lookout poster: 142 steps lead to the best views of the Casco Antiguo. Every day from 9:00 a.m. to 6:00 p.m.',
+      hours: { label: 'Hours', top: 'Every day', main: '9:00 a.m. to 6:00 p.m.' },
+      where: {
+        label: 'Where',
+        text: 'Church of San Francisco de Asís, Casco Antiguo, Panama City.',
+        link: 'Get directions',
+      },
+      climb: { label: 'The climb', text: '142 steps to the top of the bell tower.' },
+      price: { label: 'Price', top: 'From' },
+      included: {
+        label: 'Included in',
+        text: 'Complete Package and Guided tour of the churches.',
+        link: 'See prices',
+      },
+      buy: 'Buy ticket',
+      more: 'Other experiences',
+    },
+    church: {
+      videoLabel: 'Watch video: the Casco Antiguo and the lookout',
+      videoCaption: 'Watch video · 1 min',
+      eyebrow: 'The church below the lookout',
+      title: 'Church of San Francisco',
+      titleEm: 'de Asís',
+      paragraphs: [
+        'The Franciscans chose a plot facing the sea, next to one of the bastions of the city wall. The present church is a 20th-century intervention that blends Romanesque, Gothic and Renaissance styles.',
+        'Its presbytery is decorated with Venetian mosaics of glass enamel and gold, restored in 2015 by the Vatican Mosaic Studio.',
+      ],
+      cta: 'Discover the church',
+    },
+    related: {
+      eyebrow: 'Complete your visit',
+      museo: {
+        alt: 'Visitors exploring the display cases of the Order of Mercy Museum',
+        eyebrow: 'Experience museum',
+        title: 'Order of Mercy Museum',
+        cta: 'See the museum',
+      },
+      visits: {
+        alt: 'Worshippers inside a church of the Casco Antiguo',
+        eyebrow: 'Expert guide',
+        title: 'Guided tour of the churches',
+        cta: 'See tours',
+      },
+    },
+    whatsappMessage: 'Hello, I would like information about the San Francisco Lookout.',
+  },
+} as const;
+
+const c = content[lang];
+const viewPhotos = [centroHistorico, bahia, skyline];
+const whatsappHref = whatsappUrl(contact.visits.whatsapp.link, c.whatsappMessage);
+---
+
+<BaseLayout
+  lang={lang}
+  route="mirador"
+  title={c.title}
+  description={c.description}
+  accent="#1a4a8a"
+>
+  <PageHero
+    lang={lang}
+    section="nav.visita"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPoster}
+    alt=""
+    video="/video/mirador.mp4"
+    cue={c.hero.cue}
+  >
+    <Fragment slot="actions">
+      <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+        {c.hero.buy}
+        <Icon name="arrow-right" />
+      </a>
+      <a href="#experiencia" class="btn btn-ghost">
+        {c.hero.more}
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <!-- 01 · La experiencia -->
+  <section id="experiencia" class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+      <div class="order-2 lg:order-1 lg:col-span-6">
+        <SectionHeading
+          n="01"
+          eyebrow={c.experience.eyebrow}
+          title={c.experience.title}
+          titleEm={c.experience.titleEm}
+          class="mb-7"
+        />
+        <div class="prose-ica" data-reveal="2">
+          {c.experience.paragraphs.map((paragraph, i) => (
+            <p class:list={[i === 0 && 'drop-cap']}>{paragraph}</p>
+          ))}
+        </div>
+        <div class="mt-9 flex flex-wrap gap-3" data-reveal="3">
+          <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+            {c.experience.book}
+          </a>
+          <a href={routePath('sanFrancisco', lang)} class="btn btn-outline">
+            {c.experience.church}
+          </a>
+        </div>
+      </div>
+      <div class="order-1 lg:order-2 lg:col-span-6" data-reveal="1">
+        <div class="img-frame">
+          <Image
+            src={arcos}
+            alt={c.experience.alt}
+            widths={[640, 960, 1200]}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClimbSection
+    steps={142}
+    label={c.climb.label}
+    stepLabel={c.climb.step}
+    ofTotal={c.climb.ofTotal}
+    stages={[...c.climb.stages]}
+    startImage={arcos}
+    endImage={skyline}
+  />
+
+  <!-- 02 · Lo que verás -->
+  <section class="bg-stone band-tint py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <SectionHeading
+        n="02"
+        eyebrow={c.views.eyebrow}
+        title={c.views.title}
+        titleEm={c.views.titleEm}
+        class="mb-12 max-w-2xl"
+      />
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+        {c.views.items.map((item, i) => (
+          <figure class:list={['group', i === 1 && 'md:mt-14']} data-reveal={i ? String(i) : ''}>
+            <div class="card-media aspect-[4/5]">
+              <Image
+                src={viewPhotos[i]!}
+                alt={item.alt}
+                widths={[480, 800]}
+                sizes="(min-width: 768px) 33vw, 100vw"
+              />
+            </div>
+            <figcaption class="pt-5">
+              <p class="font-display text-[1.65rem] leading-tight font-bold">{item.title}</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-gray-600">{item.text}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · Planifica tu subida -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-8 md:grid-cols-12">
+      <div class="md:col-span-5" data-reveal>
+        <Image
+          src={afiche}
+          alt={c.plan.posterAlt}
+          widths={[400, 700]}
+          sizes="(min-width: 768px) 384px, 90vw"
+          class="mx-auto w-full max-w-sm shadow-[0_40px_80px_-30px_rgba(15,25,35,.5)]"
+        />
+      </div>
+      <div class="md:col-span-7">
+        <SectionHeading
+          n="03"
+          eyebrow={c.plan.eyebrow}
+          title={c.plan.title}
+          titleEm={c.plan.titleEm}
+          class="mb-9"
+        />
+        <dl class="divide-y divide-gray-200 border-y border-gray-200" data-reveal="2">
+          <div class="grid grid-cols-3 gap-4 py-5">
+            <dt class="plan-label">{c.plan.hours.label}</dt>
+            <dd class="col-span-2 text-navy">
+              {c.plan.hours.top}
+              <br />
+              <span class="font-display text-2xl font-bold">{c.plan.hours.main}</span>
+            </dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-5">
+            <dt class="plan-label">{c.plan.where.label}</dt>
+            <dd class="col-span-2 text-gray-700">
+              {c.plan.where.text}{' '}
+              <a
+                href={mapsUrl}
+                target="_blank"
+                rel="noopener"
+                class="font-semibold whitespace-nowrap text-francisco"
+              >
+                {c.plan.where.link} →
+              </a>
+            </dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-5">
+            <dt class="plan-label">{c.plan.climb.label}</dt>
+            <dd class="col-span-2 text-gray-700">{c.plan.climb.text}</dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-5">
+            <dt class="plan-label">{c.plan.price.label}</dt>
+            <dd class="col-span-2 text-navy">
+              {c.plan.price.top}
+              <br />
+              <span class="font-display text-2xl font-bold">{formatPrice('mirador')}</span>
+            </dd>
+          </div>
+          <div class="grid grid-cols-3 gap-4 py-5">
+            <dt class="plan-label">{c.plan.included.label}</dt>
+            <dd class="col-span-2 text-gray-700">
+              {c.plan.included.text}{' '}
+              <a
+                href={routePath('visitas', lang, 'tarifas')}
+                class="font-semibold whitespace-nowrap text-francisco"
+              >
+                {c.plan.included.link} →
+              </a>
+            </dd>
+          </div>
+        </dl>
+        <div class="mt-9 flex flex-wrap gap-3" data-reveal="3">
+          <a href={tickets} target="_blank" rel="noopener" class="btn btn-primary">
+            {c.plan.buy}
+            <Icon name="arrow-right" />
+          </a>
+          <a href={routePath('visitas', lang)} class="btn btn-outline">
+            {c.plan.more}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- La iglesia, con video -->
+  <section class="band-navy vignette">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 md:py-28 lg:grid-cols-2 lg:gap-20">
+      <button
+        type="button"
+        class="group relative block aspect-[4/3] w-full overflow-hidden text-left"
+        aria-label={c.church.videoLabel}
+        data-video="/video/casco-antiguo-mirador.mp4"
+        data-video-poster={videoPoster.src}
+        data-reveal
+      >
+        <Image
+          src={churchFacade}
+          alt=""
+          widths={[640, 960, 1200]}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+        />
+        <span class="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20"></span>
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="play-btn">
+            <Icon name="play" class="ml-1 h-7 w-7" />
+          </span>
+        </span>
+        <span class="absolute bottom-5 left-5 text-[10.5px] font-semibold tracking-[.25em] text-white uppercase">
+          {c.church.videoCaption}
+        </span>
+      </button>
+      <div>
+        <p class="eyebrow eyebrow-light mb-5" data-reveal>
+          {c.church.eyebrow}
+        </p>
+        <h2 class="sec-title mb-7 text-white" data-reveal="1">
+          {c.church.title} <em class="text-white/60!">{c.church.titleEm}</em>
+        </h2>
+        <div class="space-y-4 leading-relaxed text-white/75" data-reveal="2">
+          {c.church.paragraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+        <a
+          href={routePath('sanFrancisco', lang)}
+          class="link-arrow mt-8 text-white!"
+          data-reveal="3"
+        >
+          {c.church.cta}
+          <Icon name="arrow-right" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Completa tu visita -->
+  <section class="py-20 md:py-24">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <p class="sec-num mb-8" data-n="04" data-reveal>
+        {c.related.eyebrow}
+      </p>
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+        <ImageLinkCard
+          href={routePath('museoMerced', lang)}
+          image={museoPhoto}
+          alt={c.related.museo.alt}
+          eyebrow={c.related.museo.eyebrow}
+          title={c.related.museo.title}
+          cta={c.related.museo.cta}
+          class="min-h-[300px]"
+        />
+        <ImageLinkCard
+          href={routePath('visitas', lang)}
+          image={visitsPhoto}
+          alt={c.related.visits.alt}
+          eyebrow={c.related.visits.eyebrow}
+          title={c.related.visits.title}
+          cta={c.related.visits.cta}
+          class="min-h-[300px]"
+          reveal="1"
+        />
+      </div>
+    </div>
+  </section>
+
+  <VideoModal lang={lang} />
+
+  <MobileCta
+    slot="after-footer"
+    lang={lang}
+    buyLabel={c.hero.buy}
+    secondary={{ kind: 'whatsapp', href: whatsappHref }}
+  />
+</BaseLayout>
+
+<style>
+  /* Etiqueta de cada fila de "Información práctica" */
+  .plan-label {
+    padding-top: 0.25rem;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+</style>

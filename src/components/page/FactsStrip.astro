@@ -2,21 +2,49 @@
 /**
  * Cinta de datos bajo la portada: cifras cortas con su etiqueta
  * (por ejemplo "1674 · Inicio de la construcción").
+ *
+ * Con "count", ese número cuenta desde cero al aparecer en pantalla
+ * (src/scripts/count-up.ts). Ejemplo: { value: '+500', count: 500 }.
  */
 interface Props {
-  facts: { value: string; label: string }[];
+  facts: { value: string; label: string; count?: number }[];
 }
 
 const { facts } = Astro.props;
+
+/** Separa el texto en lo que va antes y después del número que cuenta */
+function splitAround(value: string, count: number) {
+  const number = String(count);
+  const at = value.indexOf(number);
+  if (at === -1) return null;
+  return { before: value.slice(0, at), number, after: value.slice(at + number.length) };
+}
 ---
 
 <div class="facts">
   <dl class="facts-track">
-    {facts.map((fact) => (
-      <div class="flex flex-col-reverse">
-        <dt class="fact-l">{fact.label}</dt>
-        <dd class="fact-n">{fact.value}</dd>
-      </div>
-    ))}
+    {facts.map((fact) => {
+      const parts = fact.count !== undefined ? splitAround(fact.value, fact.count) : null;
+      return (
+        <div class="flex flex-col-reverse">
+          <dt class="fact-l">{fact.label}</dt>
+          <dd class="fact-n">
+            {parts ? (
+              <>
+                {parts.before}
+                <span data-count={parts.number}>{parts.number}</span>
+                {parts.after}
+              </>
+            ) : (
+              fact.value
+            )}
+          </dd>
+        </div>
+      );
+    })}
   </dl>
 </div>
+
+<script>
+  import '../../scripts/count-up';
+</script>

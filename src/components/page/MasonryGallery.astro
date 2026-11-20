@@ -1,0 +1,41 @@
+---
+/**
+ * Galería en mosaico (columnas de alto libre) con muchas fotos. Al tocar una
+ * se abre el visor a pantalla completa. Va dentro de una sección propia,
+ * que es la que pone el título y el fondo.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import LightboxDialog from './LightboxDialog.astro';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  photos: { src: ImageMetadata; alt: string }[];
+}
+
+const { lang, photos } = Astro.props;
+
+// Versión grande de cada foto, la que se ve en el visor
+const fullSize = await Promise.all(
+  photos.map((photo) => getImage({ src: photo.src, width: 1600 })),
+);
+---
+
+<div data-gallery>
+  <ul class="masonry" data-reveal>
+    {photos.map((photo, i) => (
+      <li>
+        <a href={fullSize[i]?.src} class="lb-thumb" data-lightbox-item>
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 768px) 33vw, 50vw"
+          />
+        </a>
+      </li>
+    ))}
+  </ul>
+  <LightboxDialog lang={lang} firstSrc={fullSize[0]?.src} />
+</div>

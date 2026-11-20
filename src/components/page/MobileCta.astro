@@ -1,0 +1,47 @@
+---
+/**
+ * Barra fija al pie de la pantalla en móvil con la compra de entradas y un
+ * segundo botón (WhatsApp o un enlace). Aparece al pasar la portada
+ * (src/scripts/mobile-cta.ts). En pantallas grandes no se muestra.
+ *
+ * Se coloca en el slot "after-footer" de BaseLayout.
+ */
+import Icon from '../Icon.astro';
+import { ticketsUrl } from '../../data/site';
+import type { Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  /** Texto del botón de compra */
+  buyLabel: string;
+  /** Botón secundario: WhatsApp (solo ícono) o un enlace con texto */
+  secondary: { kind: 'whatsapp'; href: string } | { kind: 'link'; href: string; label: string };
+}
+
+const { lang, buyLabel, secondary } = Astro.props;
+---
+
+<div class="mcta" aria-label={buyLabel} role="region" data-mobile-cta inert>
+  {secondary.kind === 'whatsapp' ? (
+    <a
+      href={secondary.href}
+      target="_blank"
+      rel="noopener"
+      class="btn btn-outline flex-none! px-4!"
+      aria-label="WhatsApp"
+    >
+      <Icon name="whatsapp" class="h-5! w-5!" />
+    </a>
+  ) : (
+    <a href={secondary.href} class="btn btn-outline">
+      {secondary.label}
+    </a>
+  )}
+  <a href={ticketsUrl[lang]} target="_blank" rel="noopener" class="btn btn-primary">
+    {buyLabel}
+  </a>
+</div>
+
+<script>
+  import '../../scripts/mobile-cta';
+</script>

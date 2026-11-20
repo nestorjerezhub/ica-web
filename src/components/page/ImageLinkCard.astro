@@ -1,0 +1,66 @@
+---
+/**
+ * Tarjeta-enlace con foto de fondo, degradado oscuro y texto abajo
+ * (por ejemplo, "Mirador San Francisco · Descubrir el mirador").
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+
+interface Props {
+  href: string;
+  image: ImageMetadata;
+  alt: string;
+  eyebrow: string;
+  title: string;
+  text?: string;
+  cta: string;
+  /** Tamaño del título */
+  size?: 'lg' | 'md';
+  /** Ancho que ocupa la foto en pantallas grandes, para elegir su resolución */
+  sizes?: string;
+  class?: string;
+  reveal?: string;
+}
+
+const {
+  href,
+  image,
+  alt,
+  eyebrow,
+  title,
+  text,
+  cta,
+  size = 'md',
+  sizes = '(min-width: 768px) 50vw, 100vw',
+  class: className,
+  reveal = '',
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['group relative flex items-end overflow-hidden text-white', className]}
+  data-reveal={reveal}
+>
+  <div class="card-media absolute inset-0">
+    <Image src={image} alt={alt} widths={[480, 800, 1200]} sizes={sizes} />
+  </div>
+  <div class="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 via-60% to-black/5"></div>
+  <div class:list={['relative', size === 'lg' ? 'p-7 md:p-10' : 'p-7']}>
+    <p class="eyebrow eyebrow-light mb-3">{eyebrow}</p>
+    <h3
+      class:list={[
+        'font-display mb-3 leading-none font-bold',
+        size === 'lg' ? 'text-4xl md:text-5xl' : 'text-3xl',
+      ]}
+    >
+      {title}
+    </h3>
+    {text && <p class="mb-6 max-w-md text-white/75">{text}</p>}
+    <span class="link-arrow text-white!">
+      {cta}
+      <Icon name="arrow-right" />
+    </span>
+  </div>
+</a>

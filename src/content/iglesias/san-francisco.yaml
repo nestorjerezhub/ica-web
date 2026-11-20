@@ -154,7 +154,7 @@ cta:
     es: 'Disfruta de la vista panorámica desde la torre más alta del Casco Antiguo y conoce sus mosaicos restaurados.'
     en: 'Enjoy the panoramic view from the tallest tower in the Casco Antiguo and discover its restored mosaics.'
   priceLabel: { es: 'Entrada al Mirador desde', en: 'Lookout tickets from' }
-  price: '$9.07'
+  price: mirador
   buyLabel: { es: 'Reservar mirador', en: 'Book the lookout' }
   link:
     route: mirador
