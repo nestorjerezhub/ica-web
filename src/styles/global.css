@@ -8,6 +8,7 @@
    ========================================================================== */
 
 @import 'tailwindcss';
+@import './components.css';
 
 /* --- 2. Tokens de marca --------------------------------------------------
    Mismos nombres que usaba el sitio anterior (assets/tw.js), para que las
@@ -101,6 +102,20 @@
   .js [data-reveal].is-visible {
     opacity: 1;
     transform: none;
+  }
+
+  /* Retraso escalonado: data-reveal="1" a "4" */
+  .js [data-reveal='1'] {
+    transition-delay: 0.08s;
+  }
+  .js [data-reveal='2'] {
+    transition-delay: 0.16s;
+  }
+  .js [data-reveal='3'] {
+    transition-delay: 0.24s;
+  }
+  .js [data-reveal='4'] {
+    transition-delay: 0.32s;
   }
 
   @media (prefers-reduced-motion: reduce) {

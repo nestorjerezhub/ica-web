@@ -1,0 +1,55 @@
+---
+/**
+ * Enlaces a la página anterior y siguiente al final de una ficha
+ * (por ejemplo, de una iglesia a la otra).
+ */
+import Icon from '../Icon.astro';
+
+interface Link {
+  label: string;
+  title: string;
+  href: string;
+}
+
+interface Props {
+  prev: Link;
+  next: Link;
+}
+
+const { prev, next } = Astro.props;
+---
+
+<nav class="grid grid-cols-1 border-t border-gray-200 md:grid-cols-2">
+  <a
+    href={prev.href}
+    rel="prev"
+    class="group hover:bg-stone flex items-center gap-4 border-b border-gray-200 p-8 transition-colors md:border-r md:border-b-0 md:p-10"
+  >
+    <Icon
+      name="chevron-left"
+      class="group-hover:text-navy h-5 w-5 text-gray-400 transition-all group-hover:-translate-x-1"
+    />
+    <span>
+      <span class="mb-1 block text-[10px] tracking-[.2em] text-gray-500 uppercase">
+        {prev.label}
+      </span>{' '}
+      <span class="font-display text-navy block text-xl font-bold">{prev.title}</span>
+    </span>
+  </a>
+  <a
+    href={next.href}
+    rel="next"
+    class="group hover:bg-stone flex items-center justify-end gap-4 p-8 text-right transition-colors md:p-10"
+  >
+    <span>
+      <span class="mb-1 block text-[10px] tracking-[.2em] text-gray-500 uppercase">
+        {next.label}
+      </span>{' '}
+      <span class="font-display text-navy block text-xl font-bold">{next.title}</span>
+    </span>
+    <Icon
+      name="chevron-right"
+      class="group-hover:text-navy h-5 w-5 text-gray-400 transition-all group-hover:translate-x-1"
+    />
+  </a>
+</nav>

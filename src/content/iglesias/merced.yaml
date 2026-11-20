@@ -1,0 +1,173 @@
+# Iglesia Nuestra Señora de la Merced
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+
+heroBg: '#140709'
+maps: 'Iglesia de la Merced Casco Antiguo Panama'
+
+seo:
+  title:
+    es: 'Nuestra Señora de la Merced'
+    en: 'Our Lady of Mercy (La Merced)'
+  description:
+    es: 'Iglesia Nuestra Señora de la Merced: conocida como “la de las dos ciudades”, sobrevivió al ataque pirata de Henry Morgan en el Casco Antiguo de Panamá.'
+    en: 'Church of Our Lady of Mercy, known as “the church of two cities”: it survived Henry Morgan’s pirate raid and stands in Panama’s Casco Antiguo.'
+
+hero:
+  photo:
+    src: ../../assets/churches/merced/nave.jpeg
+    focus: '50% 50%'
+    alt:
+      es: 'Nave central de la Iglesia de la Merced durante una celebración'
+      en: 'Central nave of the Church of La Merced during a celebration'
+  crumb:
+    es: 'La Merced'
+    en: 'La Merced'
+  title:
+    es: 'Nuestra Señora'
+    en: 'Our Lady'
+  titleEm:
+    es: 'de la Merced'
+    en: 'of Mercy'
+  intro:
+    es: 'Conocida como “la de las dos ciudades”, sobrevivió al asalto pirata de Henry Morgan en 1671 e incorpora elementos del Panamá Viejo en su construcción.'
+    en: 'Known as “the church of two cities”, it survived Henry Morgan’s pirate raid in 1671 and incorporates elements from Panamá Viejo in its construction.'
+
+facts:
+  - value: '1673'
+    label: { es: 'Asignación del Solar', en: 'Plot assigned' }
+  - value: '1720'
+    label: { es: 'Templo de Mampostería', en: 'Masonry church' }
+  - value: '1956'
+    label: { es: 'Monumento Histórico', en: 'Historic monument' }
+  - value: '2010'
+    label: { es: 'Museo Inaugurado', en: 'Museum opened' }
+
+lede:
+  es: 'Se le conoce como “la de las dos ciudades”, al contener elementos de Panamá Viejo y de la nueva ciudad amurallada en una misma estructura.'
+  en: 'It is known as “the church of two cities” because it brings together elements of Panamá Viejo and of the new walled city in a single structure.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'Sobrevivió al asalto'
+      en: 'It survived the raid'
+    titleEm:
+      es: 'de Henry Morgan'
+      en: 'of Henry Morgan'
+    paragraphs:
+      es:
+        - 'El convento mercedario sobrevivió al ataque pirata de 1671 liderado por Henry Morgan a la antigua ciudad de Panamá, al encontrarse fuera del área que fue destruida por el fuego. Los piratas ocuparon el templo durante un mes, usándolo como cuartel y prisión improvisada.'
+        - 'Tras el traslado de la ciudad el 21 de enero de 1673 a una península más defendible, al convento mercedario se le asignó un solar a la entrada de la nueva ciudad amurallada.'
+      en:
+        - 'The Mercedarian convent survived the 1671 pirate attack on the old city of Panama led by Henry Morgan, because it stood outside the area destroyed by the fire. The pirates occupied the church for a month, using it as barracks and a makeshift prison.'
+        - 'After the city moved on January 21, 1673, to a more defensible peninsula, the Mercedarian convent was given a plot at the entrance of the new walled city.'
+    photo:
+      src: ../../assets/churches/merced/historica.jpg
+      alt:
+        es: 'Fotografía histórica de la Iglesia de La Merced (archivo Muybridge)'
+        en: 'Historic photograph of the Church of La Merced (Muybridge archive)'
+
+  - eyebrow: { es: 'Arquitectura', en: 'Architecture' }
+    title:
+      es: 'La de las'
+      en: 'The church of'
+    titleEm:
+      es: 'dos ciudades'
+      en: 'two cities'
+    paragraphs:
+      es:
+        - 'La construcción del templo de mampostería inició en 1720, incorporando materiales de la estructura original del primer asentamiento de Panamá. Por esta razón se le conoce como “la de las dos ciudades”, al contener elementos de Panamá Viejo y de la nueva ciudad.'
+        - 'El conjunto de Nuestra Señora de la Merced fue declarado Monumento Histórico Nacional en 1956, mediante el Decreto de Gabinete 672.'
+      en:
+        - 'Construction of the masonry church began in 1720, incorporating materials from the original structure of Panama’s first settlement. That is why it is known as “the church of two cities”: it contains elements of both Panamá Viejo and the new city.'
+        - 'The Our Lady of Mercy complex was declared a National Historic Monument in 1956 by Cabinet Decree 672.'
+    photo:
+      src: ../../assets/churches/merced/fachada.webp
+      focus: '65% 45%'
+      alt:
+        es: 'Fachada de piedra de la Iglesia de la Merced al anochecer, durante la procesión de la Virgen'
+        en: 'Stone facade of the Church of La Merced at dusk, during the procession of the Virgin'
+
+timeline:
+  title: { es: 'Trescientos cincuenta años', en: 'Three hundred and fifty years' }
+  titleEm: { es: 'de historia', en: 'of history' }
+  items:
+    - year: '1673'
+      text:
+        es: 'Se asigna el solar para la construcción del nuevo convento mercedario.'
+        en: 'A plot is assigned for the new Mercedarian convent.'
+    - year: '1720'
+      text:
+        es: 'Inicia la construcción del templo de mampostería.'
+        en: 'Construction of the masonry church begins.'
+    - year: '1861'
+      text:
+        es: 'Se expropia la propiedad y se expulsa a los frailes mercedarios.'
+        en: 'The property is expropriated and the Mercedarian friars are expelled.'
+    - year: '1956'
+      text:
+        es: 'Declarado Monumento Histórico Nacional.'
+        en: 'Declared a National Historic Monument.'
+    - year: '1963'
+      text:
+        es: 'Un incendio por corto circuito daña el retablo original.'
+        en: 'A fire caused by a short circuit damages the original altarpiece.'
+    - year: '1983'
+      text:
+        es: 'Se reestablece la Orden Mercedaria en el templo.'
+        en: 'The Mercedarian Order returns to the church.'
+    - year: '2010'
+      text:
+        es: 'Se inaugura el Museo de la Orden Mercedaria y reabre la capilla exterior.'
+        en: 'The Museum of the Mercedarian Order opens and the outdoor chapel reopens.'
+    - year: '2023'
+      text:
+        es: 'Se completa la restauración de la fachada.'
+        en: 'Restoration of the facade is completed.'
+
+gallery:
+  title: { es: 'Tesoros', en: 'Treasures' }
+  titleEm: { es: 'de La Merced', en: 'of La Merced' }
+  photos:
+    - src: ../../assets/museo/sala-roja.webp
+      alt:
+        es: 'Sala de bienvenida del Museo Orden de la Merced'
+        en: 'Welcome room of the Order of Mercy Museum'
+    - src: ../../assets/churches/merced/altar.webp
+      focus: '35% 50%'
+      alt:
+        es: 'Altar mayor de la Iglesia de la Merced con el ambón y el escudo mercedario'
+        en: 'Main altar of the Church of La Merced with the lectern and the Mercedarian coat of arms'
+    - src: ../../assets/museo/virgen-piedra.webp
+      alt:
+        es: 'Escultura de la Virgen tallada en piedra'
+        en: 'Statue of the Virgin carved in stone'
+
+details:
+  title: { es: 'Lo que hace única', en: 'What makes' }
+  titleEm: { es: 'a la Merced', en: 'La Merced unique' }
+  items:
+    - title: { es: 'La de las Dos Ciudades', en: 'The church of two cities' }
+      text:
+        es: 'Incorpora materiales de Panamá Viejo y de la nueva ciudad amurallada en una misma estructura de 1720.'
+        en: 'It combines materials from Panamá Viejo and from the new walled city in a single structure dating from 1720.'
+    - title: { es: 'Museo de la Orden Mercedaria', en: 'Museum of the Mercedarian Order' }
+      text:
+        es: 'Inaugurado en 2010, exhibe piezas religiosas e históricas vinculadas a los más de 350 años del templo.'
+        en: 'Opened in 2010, it displays religious and historical pieces linked to the church’s more than 350 years of history.'
+    - title: { es: 'Fachada Restaurada', en: 'Restored facade' }
+      text:
+        es: 'Su fachada barroca completó un proceso integral de restauración en 2023.'
+        en: 'Its baroque facade completed a full restoration in 2023.'
+
+cta:
+  title: { es: 'Visita Nuestra Señora de la Merced', en: 'Visit Our Lady of Mercy' }
+  text:
+    es: 'Recorre el Museo de la Orden Mercedaria y descubre la historia que sobrevivió al ataque pirata de 1671.'
+    en: 'Tour the Museum of the Mercedarian Order and discover the history that survived the pirate attack of 1671.'
+  priceLabel: { es: 'Entrada al Museo desde', en: 'Museum tickets from' }
+  price: '$6.07'
+  buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
+  link:
+    route: horarios
+    label: { es: 'Horarios de misa', en: 'Mass times' }

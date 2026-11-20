@@ -1,0 +1,156 @@
+# Oratorio San Felipe Neri
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+
+heroBg: '#141007'
+maps: 'Oratorio San Felipe Neri Casco Antiguo Panama'
+
+seo:
+  title:
+    es: 'Oratorio San Felipe Neri'
+    en: 'Oratory of San Felipe Neri'
+  description:
+    es: 'Oratorio San Felipe Neri: el templo mejor preservado del Casco Antiguo, que llegó a funcionar como catedral temporal de Panamá tras el incendio de 1737.'
+    en: 'Oratory of San Felipe Neri: the best-preserved church in the Casco Antiguo, which served as Panama’s temporary cathedral after the fire of 1737.'
+
+hero:
+  photo:
+    src: ../../assets/churches/san-felipe/nave.webp
+    focus: '50% 45%'
+    alt:
+      es: 'Nave y altar del Oratorio San Felipe Neri'
+      en: 'Nave and altar of the Oratory of San Felipe Neri'
+  crumb:
+    es: 'San Felipe Neri'
+    en: 'San Felipe Neri'
+  title:
+    es: 'San Felipe'
+    en: 'San Felipe'
+  titleEm:
+    es: 'Neri'
+    en: 'Neri'
+  intro:
+    es: 'El oratorio mejor preservado del Casco Antiguo, que llegó a funcionar como catedral temporal de Panamá tras el incendio de 1737.'
+    en: 'The best-preserved oratory in the Casco Antiguo, which served as Panama’s temporary cathedral after the fire of 1737.'
+
+facts:
+  - value: '1688'
+    label: { es: 'Construcción Original', en: 'Original construction' }
+  - value: '1737'
+    label: { es: 'Catedral Temporal', en: 'Temporary cathedral' }
+  - value: '1999'
+    label: { es: 'Inicio Restauración', en: 'Restoration begins' }
+  - value: '2004'
+    label: { es: 'Restauración Integral', en: 'Full restoration' }
+
+lede:
+  es: 'El más íntimo y mejor preservado de los oratorios del Casco Antiguo, que durante un tiempo llegó a ejercer funciones de catedral.'
+  en: 'The most intimate and best-preserved of the oratories in the Casco Antiguo, which for a time even served as the cathedral.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'Catedral temporal'
+      en: 'Temporary cathedral'
+    titleEm:
+      es: 'tras el incendio'
+      en: 'after the fire'
+    paragraphs:
+      es:
+        - 'Construido en 1688, su claustro funcionó como hospital para sacerdotes enfermos. Cuando el gran incendio de 1737 destruyó buena parte de la ciudad, el oratorio asumió temporalmente las funciones de catedral de Panamá.'
+        - 'En 1756 un segundo incendio dejó el templo en ruinas, marcando el inicio de un largo período de reconstrucción.'
+      en:
+        - 'Built in 1688, its cloister served as a hospital for sick priests. When the great fire of 1737 destroyed much of the city, the oratory temporarily took on the role of Panama’s cathedral.'
+        - 'In 1756 a second fire left the church in ruins, beginning a long period of reconstruction.'
+    photo:
+      src: ../../assets/churches/san-felipe/vitral.webp
+      focus: '50% 40%'
+      alt:
+        es: 'Vitral en el Oratorio San Felipe Neri'
+        en: 'Stained-glass window in the Oratory of San Felipe Neri'
+
+  - eyebrow: { es: 'Arquitectura', en: 'Architecture' }
+    title:
+      es: 'Trescientos años'
+      en: 'Three hundred years'
+    titleEm:
+      es: 'de restauración'
+      en: 'of restoration'
+    paragraphs:
+      es:
+        - 'En 1875 llegaron al lugar las Hijas de la Caridad de San Vicente de Paúl. Una edificación construida en 1904 terminó obscureciendo la fachada original del oratorio durante décadas.'
+        - 'En 1995 surgió una iniciativa ciudadana de restauración que, tras años de trabajo, devolvió al templo su estado integral entre 1999 y 2004, consolidándolo como uno de los más cuidados del Casco Antiguo.'
+      en:
+        - 'In 1875 the Daughters of Charity of Saint Vincent de Paul arrived. A building constructed in 1904 ended up hiding the oratory’s original facade for decades.'
+        - 'In 1995 a citizen restoration initiative emerged that, after years of work, fully restored the church between 1999 and 2004, making it one of the best cared for in the Casco Antiguo.'
+    photo:
+      src: ../../assets/churches/san-felipe/boveda.webp
+      focus: '50% 40%'
+      alt:
+        es: 'Bóveda restaurada del Oratorio San Felipe Neri'
+        en: 'Restored vault of the Oratory of San Felipe Neri'
+
+timeline:
+  title: { es: 'Más de tres siglos', en: 'More than three centuries' }
+  titleEm: { es: 'de historia', en: 'of history' }
+  items:
+    - year: '1688'
+      text:
+        es: 'Construcción original del oratorio y su claustro, usado como hospital de sacerdotes.'
+        en: 'Original construction of the oratory and its cloister, used as a hospital for priests.'
+    - year: '1737'
+      text:
+        es: 'Tras el gran incendio, el oratorio ejerce funciones de catedral temporal.'
+        en: 'After the great fire, the oratory serves as the temporary cathedral.'
+    - year: '1756'
+      text:
+        es: 'Un segundo incendio deja al templo en ruinas.'
+        en: 'A second fire leaves the church in ruins.'
+    - year: '1875'
+      text:
+        es: 'Llegan las Hijas de la Caridad de San Vicente de Paúl.'
+        en: 'The Daughters of Charity of Saint Vincent de Paul arrive.'
+    - year: '1904'
+      text:
+        es: 'Una nueva edificación oculta la fachada original del oratorio.'
+        en: 'A new building hides the oratory’s original facade.'
+    - year: '1995'
+      text:
+        es: 'Inicia una iniciativa ciudadana de restauración del templo.'
+        en: 'A citizen initiative to restore the church begins.'
+    - year: '1999'
+      text:
+        es: 'Comienzan las obras de restauración integral.'
+        en: 'Full restoration work begins.'
+    - year: '2004'
+      text:
+        es: 'Se completa la restauración integral del oratorio.'
+        en: 'The full restoration of the oratory is completed.'
+
+details:
+  title: { es: 'Lo que hace único', en: 'What makes' }
+  titleEm: { es: 'a San Felipe Neri', en: 'San Felipe Neri unique' }
+  items:
+    - title: { es: 'Más de 300 Años de Historia', en: 'More than 300 years of history' }
+      text:
+        es: 'Construido en 1688, es uno de los templos más antiguos que aún se conservan en el Casco Antiguo.'
+        en: 'Built in 1688, it is one of the oldest churches still standing in the Casco Antiguo.'
+    - title: { es: 'Funciones de Catedral', en: 'A cathedral’s role' }
+      text:
+        es: 'Tras el incendio de 1737, ejerció temporalmente como catedral de Panamá.'
+        en: 'After the fire of 1737, it temporarily served as Panama’s cathedral.'
+    - title: { es: 'Restauración Integral', en: 'Full restoration' }
+      text:
+        es: 'Una iniciativa ciudadana devolvió al oratorio su esplendor entre 1999 y 2004.'
+        en: 'A citizen initiative brought back the oratory’s splendor between 1999 and 2004.'
+
+cta:
+  title: { es: 'Visita el Oratorio San Felipe Neri', en: 'Visit the Oratory of San Felipe Neri' }
+  text:
+    es: 'Descubre el templo mejor preservado del Casco Antiguo y su historia como catedral temporal de Panamá.'
+    en: 'Discover the best-preserved church in the Casco Antiguo and its history as Panama’s temporary cathedral.'
+  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
+  price: '$2.54'
+  buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
+  link:
+    route: horarios
+    label: { es: 'Horarios de misa', en: 'Mass times' }

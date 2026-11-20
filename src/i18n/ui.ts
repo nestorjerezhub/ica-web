@@ -90,6 +90,21 @@ const es = {
   'footer.rights': 'Todos los derechos reservados.',
   'footer.managedBy': 'Gestión digital y comercialización',
   'footer.countryBrand': 'Panamá, Anfitrión del mundo',
+
+  // Páginas internas
+  'crumbs.home': 'Inicio',
+  'a11y.breadcrumb': 'Ruta de navegación',
+  'a11y.gallery': 'Galería de imágenes',
+  'a11y.close': 'Cerrar',
+  'section.timeline': 'Cronología',
+  'section.gallery': 'Galería',
+  'section.details': 'Detalles que no te puedes perder',
+  'gallery.hint': 'Toca una imagen para ampliarla',
+  'church.book': 'Reservar visita',
+  'church.directions': 'Cómo llegar',
+  'church.crestOf': 'Escudo de',
+  'church.prev': 'Iglesia anterior',
+  'church.next': 'Siguiente iglesia',
 } as const;
 
 export type UIKey = keyof typeof es;
@@ -169,6 +184,21 @@ const en: Record<UIKey, string> = {
   'footer.rights': 'All rights reserved.',
   'footer.managedBy': 'Digital management and sales by',
   'footer.countryBrand': 'Panama, Host to the world',
+
+  // Inner pages
+  'crumbs.home': 'Home',
+  'a11y.breadcrumb': 'Breadcrumb',
+  'a11y.gallery': 'Image gallery',
+  'a11y.close': 'Close',
+  'section.timeline': 'Timeline',
+  'section.gallery': 'Gallery',
+  'section.details': 'Details you can’t miss',
+  'gallery.hint': 'Tap an image to enlarge it',
+  'church.book': 'Book a visit',
+  'church.directions': 'Get directions',
+  'church.crestOf': 'Coat of arms of',
+  'church.prev': 'Previous church',
+  'church.next': 'Next church',
 };
 
 export const ui: Record<Lang, Record<UIKey, string>> = { es, en };

@@ -1,0 +1,157 @@
+---
+/**
+ * Ficha de una iglesia, en español o inglés.
+ *
+ * El contenido sale de src/content/iglesias/<id>.yaml y los datos fijos de la
+ * iglesia (color, escudo, ruta) de src/data/churches.ts. Las seis fichas usan
+ * esta misma plantilla; las secciones opcionales (galería, Arco Chato) solo
+ * aparecen si el archivo de la iglesia las tiene.
+ */
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChurchCta from '../components/church/ChurchCta.astro';
+import ChurchDetails from '../components/church/ChurchDetails.astro';
+import ChurchFeature from '../components/church/ChurchFeature.astro';
+import ChurchHero from '../components/church/ChurchHero.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import Gallery from '../components/page/Gallery.astro';
+import PrevNext from '../components/page/PrevNext.astro';
+import SplitSection from '../components/page/SplitSection.astro';
+import Timeline from '../components/page/Timeline.astro';
+import { churchCards } from '../data/churches';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Id de la iglesia: nombre del archivo en src/content/iglesias/ */
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+const t = useTranslations(lang);
+
+const entry = await getEntry('iglesias', id);
+const index = churchCards.findIndex((church) => church.id === id);
+const church = churchCards[index];
+if (!entry || !church?.route) {
+  throw new Error(`Falta la iglesia "${id}" en src/content/iglesias o en src/data/churches.ts`);
+}
+const data = entry.data;
+
+// Texto en el idioma de la página (los valores que no cambian vienen como texto simple)
+const L = (value: string | { es: string; en: string }) =>
+  typeof value === 'string' ? value : value[lang];
+
+// Iglesia anterior y siguiente (en círculo)
+const prev = churchCards[(index - 1 + churchCards.length) % churchCards.length]!;
+const next = churchCards[(index + 1) % churchCards.length]!;
+
+// Numeración de secciones: 01, 02, 03…
+let sectionCount = 0;
+const nextNumber = () => String(++sectionCount).padStart(2, '0');
+---
+
+<BaseLayout
+  lang={lang}
+  route={church.route}
+  title={L(data.seo.title)}
+  description={L(data.seo.description)}
+  accent={church.color}
+>
+  <ChurchHero
+    lang={lang}
+    color={church.color}
+    background={data.heroBg}
+    crest={church.crest}
+    name={church.name[lang]}
+    crumb={L(data.hero.crumb)}
+    title={L(data.hero.title)}
+    titleEm={L(data.hero.titleEm)}
+    intro={L(data.hero.intro)}
+    photo={{ src: data.hero.photo.src, alt: L(data.hero.photo.alt), focus: data.hero.photo.focus }}
+    maps={data.maps}
+  />
+
+  <FactsStrip facts={data.facts.map((fact) => ({ value: L(fact.value), label: L(fact.label) }))} />
+
+  <section class="px-6 py-20 md:py-28">
+    <p class="lede mx-auto max-w-3xl text-center" data-reveal>
+      {L(data.lede)}
+    </p>
+  </section>
+
+  {data.sections.map((section, i) => (
+    <SplitSection
+      image={section.photo.src}
+      alt={L(section.photo.alt)}
+      focus={section.photo.focus}
+      imageSide={i % 2 ? 'right' : 'left'}
+      tone={i % 2 ? 'stone' : 'white'}
+      n={nextNumber()}
+      eyebrow={L(section.eyebrow)}
+      title={L(section.title)}
+      titleEm={L(section.titleEm)}
+      paragraphs={section.paragraphs[lang]}
+    />
+  ))}
+
+  {data.feature && (
+    <ChurchFeature
+      lang={lang}
+      diagram={data.feature.diagram}
+      eyebrow={L(data.feature.eyebrow)}
+      title={L(data.feature.title)}
+      titleEm={L(data.feature.titleEm)}
+      paragraphs={data.feature.paragraphs[lang]}
+    />
+  )}
+
+  <Timeline
+    n={nextNumber()}
+    eyebrow={t('section.timeline')}
+    title={L(data.timeline.title)}
+    titleEm={L(data.timeline.titleEm)}
+    items={data.timeline.items.map((item) => ({ year: L(item.year), text: L(item.text) }))}
+  />
+
+  {data.gallery && (
+    <Gallery
+      lang={lang}
+      n={nextNumber()}
+      title={L(data.gallery.title)}
+      titleEm={L(data.gallery.titleEm)}
+      photos={data.gallery.photos.map((photo) => ({
+        src: photo.src,
+        alt: L(photo.alt),
+        focus: photo.focus,
+      }))}
+    />
+  )}
+
+  <ChurchDetails
+    n={nextNumber()}
+    eyebrow={t('section.details')}
+    title={L(data.details.title)}
+    titleEm={L(data.details.titleEm)}
+    color={church.color}
+    items={data.details.items.map((item) => ({ title: L(item.title), text: L(item.text) }))}
+  />
+
+  <ChurchCta
+    lang={lang}
+    crest={church.crest}
+    title={L(data.cta.title)}
+    text={L(data.cta.text)}
+    priceLabel={L(data.cta.priceLabel)}
+    price={data.cta.price}
+    buyLabel={L(data.cta.buyLabel)}
+    link={{ href: routePath(data.cta.link.route, lang), label: L(data.cta.link.label) }}
+  />
+
+  <PrevNext
+    prev={{ label: t('church.prev'), title: prev.card!.title, href: routePath(prev.route!, lang) }}
+    next={{ label: t('church.next'), title: next.card!.title, href: routePath(next.route!, lang) }}
+  />
+</BaseLayout>

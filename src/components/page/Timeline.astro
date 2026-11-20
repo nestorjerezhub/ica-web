@@ -1,0 +1,38 @@
+---
+/**
+ * Cronología: línea vertical con años y hechos. En pantallas anchas la línea
+ * va al centro y los años alternan de lado (sin puntos decorativos).
+ */
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  n?: string;
+  eyebrow: string;
+  title: string;
+  titleEm?: string;
+  items: { year: string; text: string }[];
+}
+
+const { n, eyebrow, title, titleEm, items } = Astro.props;
+---
+
+<section class="bg-stone band-tint border-y border-gray-200 py-20 md:py-28">
+  <div class="mx-auto max-w-3xl px-6">
+    <SectionHeading
+      n={n}
+      eyebrow={eyebrow}
+      title={title}
+      titleEm={titleEm}
+      align="center"
+      class="mb-14"
+    />
+    <ol class="tl tl-split">
+      {items.map((item) => (
+        <li class="tl-item" data-reveal>
+          <p class="tl-year">{item.year}</p>
+          <p class="mt-2 text-sm leading-relaxed text-gray-700">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

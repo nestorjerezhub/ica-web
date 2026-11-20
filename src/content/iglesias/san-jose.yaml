@@ -1,0 +1,145 @@
+# Iglesia San José
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+# Pendiente: la clienta enviará una foto a color de la fachada para la sección Historia.
+
+heroBg: '#07120f'
+maps: 'Iglesia San Jose Casco Antiguo Panama'
+
+seo:
+  title:
+    es: 'Iglesia San José'
+    en: 'Church of San José'
+  description:
+    es: 'Iglesia San José: hogar del célebre Altar de Oro, la segunda iglesia más visitada del Casco Antiguo de Panamá.'
+    en: 'Church of San José: home of the famous Golden Altar and the second most visited church in Panama’s Casco Antiguo.'
+
+hero:
+  photo:
+    src: ../../assets/churches/san-jose/altar-penumbra.webp
+    focus: '50% 45%'
+    alt:
+      es: 'El Altar de Oro de la Iglesia San José en penumbra'
+      en: 'The Golden Altar of the Church of San José in half-light'
+  crumb:
+    es: 'San José'
+    en: 'San José'
+  title:
+    es: 'Iglesia'
+    en: 'Church of'
+  titleEm:
+    es: 'San José'
+    en: 'San José'
+  intro:
+    es: 'La segunda iglesia más visitada del Casco Antiguo, célebre por su Altar de Oro, una pieza barroca del siglo XVIII tallada en madera y recubierta en pan de oro.'
+    en: 'The second most visited church in the Casco Antiguo, famous for its Golden Altar, an 18th-century baroque piece carved in wood and covered in gold leaf.'
+
+facts:
+  - value: '1675'
+    label: { es: 'Fundación', en: 'Founded' }
+  - value: '1737'
+    label: { es: 'Incendio y Reconstrucción', en: 'Fire and rebuilding' }
+  - value: { es: 'S. XVIII', en: '18th c.' }
+    label: { es: 'Altar de Oro', en: 'Golden Altar' }
+  - value: '#2'
+    label: { es: 'Iglesia Más Visitada', en: 'Most visited church' }
+
+lede:
+  es: 'Existe una leyenda urbana que asegura que el Altar de Oro fue pintado de negro para esconderlo de los piratas en 1671, aunque el estilo artístico de la pieza no corresponde a esa época.'
+  en: 'An urban legend says the Golden Altar was painted black to hide it from pirates in 1671, although the artistic style of the piece does not match that period.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'Construida por la'
+      en: 'Built by the'
+    titleEm:
+      es: 'Orden Agustina Recoleta'
+      en: 'Augustinian Recollects'
+    paragraphs:
+      es:
+        - 'La Orden Agustina Recoleta lideró la construcción de este templo y su convento, terminado dos años después del traslado de la ciudad al sitio del Ancón. Fue de las primeras edificaciones de la nueva ciudad, lo que explica su fachada sencilla y poco ornamentada.'
+        - 'En 1737, un gran incendio destruyó la iglesia y el convento, dando inicio a un largo proceso de reconstrucción que definió en buena parte la imagen actual del templo.'
+      en:
+        - 'The Order of Augustinian Recollects led the construction of this church and its convent, completed two years after the city moved to the Ancón site. It was one of the first buildings of the new city, which explains its simple, sparsely decorated facade.'
+        - 'In 1737 a great fire destroyed the church and the convent, beginning a long rebuilding process that largely shaped the church as it looks today.'
+    photo:
+      src: ../../assets/churches/san-jose/fachada-bn.webp
+      focus: '50% 40%'
+      alt:
+        es: 'Fachada de la Iglesia San José en el Casco Antiguo'
+        en: 'Facade of the Church of San José in the Casco Antiguo'
+
+  - eyebrow: { es: 'Arquitectura', en: 'Architecture' }
+    title:
+      es: 'El corazón llameante'
+      en: 'The flaming heart'
+    titleEm:
+      es: 'y el campanario de nácar'
+      en: 'and the mother-of-pearl bell tower'
+    paragraphs:
+      es:
+        - 'La caracteriza el símbolo agustino (un corazón llameante), heredado de la orden que la construyó. Por su cercanía al mar, el remate del campanario contiene incrustaciones de nácar, una estrategia para hacerlo visible desde puntos lejanos.'
+        - 'Su pieza más célebre es el Altar de Oro, una talla barroca en madera recubierta en pan de oro que sobrevivió a incendios y mudanzas a lo largo de los siglos.'
+      en:
+        - 'It bears the Augustinian symbol (a flaming heart), inherited from the order that built it. Because it stands close to the sea, the top of the bell tower is inlaid with mother-of-pearl, a way to make it visible from afar.'
+        - 'Its most famous piece is the Golden Altar, a baroque wood carving covered in gold leaf that has survived fires and moves over the centuries.'
+    photo:
+      src: ../../assets/churches/san-jose/altar.webp
+      focus: '50% 40%'
+      alt:
+        es: 'Altar de Oro de la Iglesia de San José'
+        en: 'The Golden Altar of the Church of San José'
+
+timeline:
+  title: { es: 'Trescientos cincuenta años', en: 'Three hundred and fifty years' }
+  titleEm: { es: 'de historia', en: 'of history' }
+  items:
+    - year: '1675'
+      text:
+        es: 'Construcción del templo y convento por la Orden Agustina Recoleta.'
+        en: 'The Augustinian Recollects build the church and convent.'
+    - year: '1737'
+      text:
+        es: 'Un incendio destruye la iglesia y el convento.'
+        en: 'A fire destroys the church and the convent.'
+    - year: '1821-1822'
+      text:
+        es: 'Independencia de España y unión a la Gran Colombia.'
+        en: 'Independence from Spain and union with Gran Colombia.'
+    - year: '1898'
+      text:
+        es: 'Los Agustinos Recoletos se restablecen en Panamá.'
+        en: 'The Augustinian Recollects return to Panama.'
+    - year: '1903'
+      text:
+        es: 'Documentadas obras de renovación en el templo.'
+        en: 'Renovation work on the church is documented.'
+
+details:
+  title: { es: 'Lo que hace única', en: 'What makes' }
+  titleEm: { es: 'a San José', en: 'San José unique' }
+  items:
+    - title: { es: 'El Altar de Oro', en: 'The Golden Altar' }
+      text:
+        es: 'Una pieza barroca del siglo XVIII tallada en madera y recubierta en pan de oro, la más célebre del Casco Antiguo.'
+        en: 'An 18th-century baroque piece carved in wood and covered in gold leaf, the most famous in the Casco Antiguo.'
+    - title: { es: 'Corazón Llameante Agustino', en: 'The Augustinian flaming heart' }
+      text:
+        es: 'El símbolo de la orden agustina recoleta marca la fachada del templo desde su fundación en 1675.'
+        en: 'The symbol of the Augustinian Recollects has marked the church’s facade since its founding in 1675.'
+    - title: { es: 'Incrustaciones de Nácar', en: 'Mother-of-pearl inlays' }
+      text:
+        es: 'El campanario está decorado con nácar, pensado para reflejar la luz y ser visible desde el mar.'
+        en: 'The bell tower is decorated with mother-of-pearl, designed to reflect the light and be seen from the sea.'
+
+cta:
+  title: { es: 'Visita la Iglesia San José', en: 'Visit the Church of San José' }
+  text:
+    es: 'Conoce de cerca el Altar de Oro y la historia agustina que custodia este templo desde 1675.'
+    en: 'See the Golden Altar up close and the Augustinian history this church has safeguarded since 1675.'
+  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
+  price: '$2.54'
+  buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
+  link:
+    route: horarios
+    label: { es: 'Horarios de misa', en: 'Mass times' }

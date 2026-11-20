@@ -1,0 +1,71 @@
+---
+/**
+ * Sección de dos columnas: una foto grande a un lado y el texto al otro
+ * (Historia, Arquitectura). En móvil, la foto va arriba.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  /** Encuadre de la foto (object-position) */
+  focus?: string;
+  /** Lado de la foto en pantallas grandes */
+  imageSide?: 'left' | 'right';
+  /** Fondo del texto: blanco o piedra con azulejo sutil */
+  tone?: 'white' | 'stone';
+  n?: string;
+  eyebrow: string;
+  title: string;
+  titleEm?: string;
+  paragraphs: string[];
+}
+
+const {
+  image,
+  alt,
+  focus,
+  imageSide = 'left',
+  tone = 'white',
+  n,
+  eyebrow,
+  title,
+  titleEm,
+  paragraphs,
+} = Astro.props;
+const imageRight = imageSide === 'right';
+---
+
+<section class="grid grid-cols-1 border-t border-gray-200 lg:grid-cols-2">
+  <div
+    class:list={[
+      'group relative min-h-[360px] overflow-hidden lg:min-h-[600px]',
+      imageRight && 'lg:order-2',
+    ]}
+  >
+    <Image
+      src={image}
+      alt={alt}
+      widths={[640, 960, 1280]}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      class="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.4s] group-hover:scale-105"
+      style={focus ? `object-position: ${focus}` : undefined}
+    />
+  </div>
+  <div
+    class:list={[
+      'flex flex-col justify-center p-10 sm:p-14 lg:p-20',
+      tone === 'stone' ? 'bg-stone band-tint' : 'bg-white',
+      imageRight && 'lg:order-1',
+    ]}
+  >
+    <SectionHeading n={n} eyebrow={eyebrow} title={title} titleEm={titleEm} class="mb-6" />
+    <div class="prose-ica" data-reveal="2">
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </div>
+</section>

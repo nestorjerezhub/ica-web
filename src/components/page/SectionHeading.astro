@@ -1,0 +1,46 @@
+---
+/**
+ * Encabezado de sección: número y nombre pequeño ("02 — ARQUITECTURA") y
+ * título grande con una segunda parte en cursiva.
+ */
+interface Props {
+  /** Número de sección, por ejemplo "02". Si no se indica, se muestra solo el nombre. */
+  n?: string;
+  eyebrow: string;
+  title: string;
+  titleEm?: string;
+  align?: 'left' | 'center';
+  /** Nivel del título */
+  as?: 'h2' | 'h3';
+  class?: string;
+}
+
+const {
+  n,
+  eyebrow,
+  title,
+  titleEm,
+  align = 'left',
+  as: Heading = 'h2',
+  class: className,
+} = Astro.props;
+const centered = align === 'center';
+---
+
+<div class:list={[centered && 'text-center', className]}>
+  {n ? (
+    <p class:list={['sec-num mb-5', centered && 'justify-center']} data-n={n} data-reveal>
+      {eyebrow}
+    </p>
+  ) : (
+    <p class="eyebrow mb-5" data-reveal>
+      {eyebrow}
+    </p>
+  )}
+  <Heading class="sec-title" data-reveal="1">
+    {/* El espacio va explícito: si el título se parte en varias líneas, Astro no lo pone solo */}
+    {title}
+    {titleEm ? ' ' : ''}
+    {titleEm && <em>{titleEm}</em>}
+  </Heading>
+</div>

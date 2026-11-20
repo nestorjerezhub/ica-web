@@ -1,0 +1,161 @@
+# Iglesia San Francisco de Asís
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+
+heroBg: '#070d18'
+maps: 'Iglesia San Francisco de Asis Casco Antiguo Panama'
+
+seo:
+  title:
+    es: 'San Francisco de Asís'
+    en: 'Church of San Francisco de Asís'
+  description:
+    es: 'Iglesia San Francisco de Asís: la torre más alta del Casco Antiguo de Panamá, con mosaicos restaurados por el Estudio del Mosaico Vaticano.'
+    en: 'Church of San Francisco de Asís: the tallest tower in Panama’s Casco Antiguo, with mosaics restored by the Vatican Mosaic Studio.'
+
+hero:
+  photo:
+    src: ../../assets/churches/san-francisco/fachada.webp
+    focus: '45% 40%'
+    alt:
+      es: 'Fachada y torre de la Iglesia San Francisco de Asís'
+      en: 'Facade and tower of the Church of San Francisco de Asís'
+  crumb:
+    es: 'San Francisco'
+    en: 'San Francisco'
+  title:
+    es: 'San Francisco'
+    en: 'San Francisco'
+  titleEm:
+    es: 'de Asís'
+    en: 'de Asís'
+  intro:
+    es: 'Su torre, la más alta del Casco Antiguo, ofrece una vista panorámica de la ciudad. Sus mosaicos del presbiterio fueron restaurados por el Estudio del Mosaico Vaticano.'
+    en: 'Its tower, the tallest in the Casco Antiguo, offers a panoramic view of the city. The mosaics of its presbytery were restored by the Vatican Mosaic Studio.'
+
+facts:
+  - value: { es: 'S. XVII', en: '17th c.' }
+    label: { es: 'Fundación Franciscana', en: 'Franciscan founding' }
+  - value: '1918'
+    label: { es: 'Renovación Villanueva Meyer', en: 'Villanueva Meyer renovation' }
+  - value: '2015'
+    label: { es: 'Restauración Mosaicos', en: 'Mosaic restoration' }
+  - value: '#1'
+    label: { es: 'Torre más alta del Casco Antiguo', en: 'Tallest tower in the Casco Antiguo' }
+
+lede:
+  es: 'Su torre campanario, la más alta de todo el Casco Antiguo, regala una de las mejores vistas panorámicas de la ciudad y el mar.'
+  en: 'Its bell tower, the tallest in the entire Casco Antiguo, offers one of the best panoramic views of the city and the sea.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'De convento franciscano'
+      en: 'From Franciscan convent'
+    titleEm:
+      es: 'a sede jesuita'
+      en: 'to Jesuit seat'
+    paragraphs:
+      es:
+        - 'La orden franciscana se estableció en la ciudad amurallada de Panamá en el siglo XVII, levantando su convento cerca de uno de los baluartes de la fortificación. Tras la independencia de España en 1821, los frailes franciscanos abandonaron el país.'
+        - 'El templo y sus instalaciones fueron ocupados por la Compañía de Jesús, que mantuvo presencia en el lugar hasta 1886.'
+      en:
+        - 'The Franciscan order settled in the walled city of Panama in the 17th century, building its convent near one of the bastions of the fortifications. After independence from Spain in 1821, the Franciscan friars left the country.'
+        - 'The church and its buildings were then taken over by the Society of Jesus, which remained there until 1886.'
+    photo:
+      src: ../../assets/churches/san-francisco/torre.webp
+      focus: '50% 35%'
+      alt:
+        es: 'Torre del campanario de San Francisco de Asís'
+        en: 'Bell tower of San Francisco de Asís'
+
+  - eyebrow: { es: 'Arquitectura', en: 'Architecture' }
+    title:
+      es: 'Estilo ecléctico'
+      en: 'Eclectic style'
+    titleEm:
+      es: 'y mosaicos vaticanos'
+      en: 'and Vatican mosaics'
+    paragraphs:
+      es:
+        - 'En 1918, bajo la dirección del arquitecto Villanueva Meyer, el templo fue sometido a una profunda renovación que combinó elementos románicos, góticos y renacentistas en una fachada de marcado estilo ecléctico.'
+        - 'En 2015, los mosaicos del presbiterio fueron restaurados por especialistas del Estudio del Mosaico Vaticano, devolviendo su brillo original a una de las decoraciones más singulares del Casco Antiguo.'
+      en:
+        - 'In 1918, under the direction of architect Villanueva Meyer, the church underwent a major renovation that combined Romanesque, Gothic and Renaissance elements in a distinctly eclectic facade.'
+        - 'In 2015, the presbytery mosaics were restored by specialists from the Vatican Mosaic Studio, bringing back the original brilliance of one of the most unusual decorations in the Casco Antiguo.'
+    photo:
+      src: ../../assets/mirador/arcos.webp
+      focus: '50% 50%'
+      alt:
+        es: 'Arcos de la torre del campanario de San Francisco de Asís'
+        en: 'Arches of the bell tower of San Francisco de Asís'
+
+timeline:
+  title: { es: 'Del convento franciscano', en: 'From Franciscan convent' }
+  titleEm: { es: 'al mirador', en: 'to lookout' }
+  items:
+    - year: '1821'
+      text:
+        es: 'Tras la independencia, los frailes franciscanos abandonan el país.'
+        en: 'After independence, the Franciscan friars leave the country.'
+    - year: '1886'
+      text:
+        es: 'La Compañía de Jesús finaliza su presencia en el templo.'
+        en: 'The Society of Jesus ends its presence at the church.'
+    - year: '1918'
+      text:
+        es: 'Renovación dirigida por el arquitecto Villanueva Meyer, con estilo ecléctico.'
+        en: 'Renovation led by architect Villanueva Meyer, in an eclectic style.'
+    - year: '2015'
+      text:
+        es: 'El Estudio del Mosaico Vaticano restaura los mosaicos del presbiterio.'
+        en: 'The Vatican Mosaic Studio restores the presbytery mosaics.'
+    - year: '2016'
+      text:
+        es: 'Se abre al público el mirador de la torre, la más alta del Casco Antiguo.'
+        en: 'The tower lookout, the tallest in the Casco Antiguo, opens to the public.'
+
+gallery:
+  title: { es: 'Desde', en: 'From' }
+  titleEm: { es: 'la torre', en: 'the tower' }
+  photos:
+    - src: ../../assets/mirador/skyline.webp
+      alt:
+        es: 'Skyline de la Ciudad de Panamá visto desde la torre de San Francisco'
+        en: 'Panama City skyline seen from the tower of San Francisco'
+    - src: ../../assets/mirador/estatua.webp
+      alt:
+        es: 'Estatua en lo alto de la torre de San Francisco de Asís'
+        en: 'Statue at the top of the tower of San Francisco de Asís'
+    - src: ../../assets/mirador/bahia.webp
+      alt:
+        es: 'El mar y la costa vistos desde la torre de San Francisco'
+        en: 'The sea and the coast seen from the tower of San Francisco'
+
+details:
+  title: { es: 'Lo que hace único', en: 'What makes' }
+  titleEm: { es: 'a San Francisco', en: 'San Francisco unique' }
+  items:
+    - title: { es: 'La Torre Más Alta', en: 'The tallest tower' }
+      text:
+        es: 'Su campanario es el punto más elevado del Casco Antiguo, con vistas panorámicas de la ciudad y el mar.'
+        en: 'Its bell tower is the highest point in the Casco Antiguo, with panoramic views of the city and the sea.'
+    - title: { es: 'Mosaicos Vaticanos', en: 'Vatican mosaics' }
+      text:
+        es: 'El presbiterio fue restaurado en 2015 por el Estudio del Mosaico Vaticano.'
+        en: 'The presbytery was restored in 2015 by the Vatican Mosaic Studio.'
+    - title: { es: 'Estilo Ecléctico', en: 'Eclectic style' }
+      text:
+        es: 'La renovación de 1918 fusionó elementos románicos, góticos y renacentistas en su fachada.'
+        en: 'The 1918 renovation blended Romanesque, Gothic and Renaissance elements in its facade.'
+
+cta:
+  title: { es: 'Sube al mirador de San Francisco', en: 'Climb the San Francisco lookout' }
+  text:
+    es: 'Disfruta de la vista panorámica desde la torre más alta del Casco Antiguo y conoce sus mosaicos restaurados.'
+    en: 'Enjoy the panoramic view from the tallest tower in the Casco Antiguo and discover its restored mosaics.'
+  priceLabel: { es: 'Entrada al Mirador desde', en: 'Lookout tickets from' }
+  price: '$9.07'
+  buyLabel: { es: 'Reservar mirador', en: 'Book the lookout' }
+  link:
+    route: mirador
+    label: { es: 'El mirador', en: 'The lookout' }

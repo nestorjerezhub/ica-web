@@ -17,12 +17,12 @@ import crestSanFrancisco from '../assets/crests/crest-francisco.png';
 import crestSanFelipe from '../assets/crests/crest-felipe.png';
 import crestSantaAna from '../assets/crests/crest-santaana.png';
 
-import photoCatedral from '../assets/churches/catedral.webp';
-import photoSanJose from '../assets/churches/san-jose.webp';
-import photoMerced from '../assets/churches/merced.jpeg';
-import photoSantoDomingo from '../assets/churches/santo-domingo.webp';
-import photoSanFrancisco from '../assets/churches/san-francisco.webp';
-import photoSanFelipe from '../assets/churches/san-felipe.webp';
+import photoCatedral from '../assets/churches/catedral/card.webp';
+import photoSanJose from '../assets/churches/san-jose/altar.webp';
+import photoMerced from '../assets/churches/merced/nave.jpeg';
+import photoSantoDomingo from '../assets/churches/santo-domingo/ruinas.webp';
+import photoSanFrancisco from '../assets/churches/san-francisco/fachada.webp';
+import photoSanFelipe from '../assets/churches/san-felipe/nave.webp';
 
 type Localized = Record<Lang, string>;
 

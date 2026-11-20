@@ -1,0 +1,173 @@
+# Catedral Basílica Santa María la Antigua
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+
+heroBg: '#120a16'
+maps: 'Catedral Basilica Santa Maria la Antigua Panama'
+
+seo:
+  title:
+    es: 'Catedral Basílica Santa María la Antigua'
+    en: 'Cathedral Basilica of Santa María la Antigua'
+  description:
+    es: 'Catedral Basílica Santa María la Antigua: la primera Catedral Católica de tierra firme de América, en el corazón del Casco Antiguo de Panamá.'
+    en: 'Cathedral Basilica of Santa María la Antigua: the first Catholic cathedral on the American mainland, in the heart of Panama’s Casco Antiguo.'
+
+hero:
+  photo:
+    src: ../../assets/churches/catedral/altar.webp
+    focus: '50% 40%'
+    alt:
+      es: 'Altar de la Catedral Basílica Santa María la Antigua'
+      en: 'Altar of the Cathedral Basilica of Santa María la Antigua'
+  crumb:
+    es: 'Catedral Basílica'
+    en: 'Cathedral Basilica'
+  title:
+    es: 'Catedral Basílica'
+    en: 'Cathedral Basilica'
+  titleEm:
+    es: 'Santa María la Antigua'
+    en: 'of Santa María la Antigua'
+  intro:
+    es: 'La primera Catedral Católica de tierra firme de América, sede de la diócesis más antigua del istmo y consagrada por el Papa Francisco en 2019.'
+    en: 'The first Catholic cathedral on the American mainland, seat of the oldest diocese on the isthmus, with an altar consecrated by Pope Francis in 2019.'
+
+facts:
+  - value: '1674'
+    label: { es: 'Inicio Construcción', en: 'Construction begins' }
+  - value: '1796'
+    label: { es: 'Consagración', en: 'Consecration' }
+  - value: '2014'
+    label: { es: 'Basílica Menor', en: 'Minor Basilica' }
+  - value: '2019'
+    label: { es: 'Altar Consagrado', en: 'Altar consecrated' }
+
+lede:
+  es: 'Es la primera Catedral Católica de tierra firme de América. Más de ciento veinte años transcurrieron desde el inicio de su construcción hasta su consagración bajo el título de Nuestra Señora de la Asunción.'
+  en: 'It is the first Catholic cathedral on the American mainland. More than one hundred and twenty years passed between the start of its construction and its consecration under the title of Our Lady of the Assumption.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'Del traslado de la ciudad'
+      en: 'From the relocation of the city'
+    titleEm:
+      es: 'a la consagración'
+      en: 'to its consecration'
+    paragraphs:
+      es:
+        - 'Tan solo un año después del traslado de la ciudad al nuevo sitio del Ancón, en 1674 se inició la construcción de la Catedral de Panamá, sede de la Diócesis establecida en 1513 en Santa María La Antigua del Darién, luego trasladada a Panamá Viejo y, tras la destrucción de éste, a la nueva ciudad amurallada.'
+        - 'Más de ciento veinte años transcurrieron hasta que, en 1796, fue consagrada con el título de Nuestra Señora de la Asunción, convirtiéndose en el corazón espiritual de la nueva ciudad de Panamá.'
+      en:
+        - 'Just one year after the city moved to its new site at Ancón, construction of the Cathedral of Panama began in 1674. It became the seat of the Diocese founded in 1513 in Santa María La Antigua del Darién, later moved to Panamá Viejo and, after that city was destroyed, to the new walled city.'
+        - 'More than one hundred and twenty years went by until, in 1796, it was consecrated under the title of Our Lady of the Assumption, becoming the spiritual heart of the new city of Panama.'
+    photo:
+      src: ../../assets/churches/catedral/plaza.webp
+      focus: '60% 50%'
+      alt:
+        es: 'Plaza de la Catedral con las torres de la Catedral Basílica'
+        en: 'Cathedral Square with the towers of the Cathedral Basilica'
+
+  - eyebrow: { es: 'Arquitectura', en: 'Architecture' }
+    title:
+      es: 'Una fachada tallada'
+      en: 'A facade carved'
+    titleEm:
+      es: 'en piedra de cantera'
+      en: 'in quarried stone'
+    paragraphs:
+      es:
+        - 'Su fachada de piedra tallada incorpora probablemente elementos decorativos de Panamá Viejo. En el cuerpo superior e intermedio están representados los Doce Apóstoles, y la fachada está coronada con una imagen de Santa María la Antigua.'
+        - 'En 2019, durante la visita del Papa Francisco a Panamá con motivo de la Jornada Mundial de la Juventud, su altar mayor fue consagrado por el Sumo Pontífice.'
+      en:
+        - 'Its carved stone facade probably incorporates decorative elements from Panamá Viejo. The upper and middle tiers depict the Twelve Apostles, and the facade is crowned by an image of Santa María la Antigua.'
+        - 'In 2019, during Pope Francis’s visit to Panama for World Youth Day, the Holy Father consecrated its main altar.'
+    photo:
+      src: ../../assets/churches/catedral/fachada.webp
+      focus: '50% 40%'
+      alt:
+        es: 'Fachada de piedra tallada de la Catedral Basílica'
+        en: 'Carved stone facade of the Cathedral Basilica'
+
+timeline:
+  title: { es: 'Casi 350 años', en: 'Almost 350 years' }
+  titleEm: { es: 'de historia', en: 'of history' }
+  items:
+    - year: '1674'
+      text:
+        es: 'Inicio de la construcción de la primera catedral, de madera.'
+        en: 'Construction of the first cathedral, built of wood, begins.'
+    - year: '1688'
+      text:
+        es: 'Inicia la construcción de la estructura definitiva de mampostería.'
+        en: 'Work begins on the permanent masonry structure.'
+    - year: '1737'
+      text:
+        es: 'Un gran incendio en la ciudad daña la obra en construcción.'
+        en: 'A great fire in the city damages the building under construction.'
+    - year: '1796'
+      text:
+        es: 'Consagración bajo el título de Nuestra Señora de la Asunción, tras más de un siglo de obras.'
+        en: 'Consecrated under the title of Our Lady of the Assumption, after more than a century of work.'
+    - year: '1941'
+      text:
+        es: 'Declarada Monumento Histórico Nacional.'
+        en: 'Declared a National Historic Monument.'
+    - year: '2000'
+      text:
+        es: 'Proclamada patrona de la República de Panamá.'
+        en: 'Santa María la Antigua is proclaimed patroness of the Republic of Panama.'
+    - year: '2014'
+      text:
+        es: 'Recibe la dignidad de Basílica Menor.'
+        en: 'It is granted the status of Minor Basilica.'
+    - year: '2019'
+      text:
+        es: 'El Papa Francisco visita Panamá y consagra el altar mayor durante la Jornada Mundial de la Juventud.'
+        en: 'Pope Francis visits Panama and consecrates the main altar during World Youth Day.'
+
+gallery:
+  title: { es: 'Un vistazo', en: 'A glimpse' }
+  titleEm: { es: 'al interior', en: 'inside' }
+  photos:
+    - src: ../../assets/churches/catedral/retablo-lateral.webp
+      alt:
+        es: 'Retablo lateral de la Catedral Basílica'
+        en: 'Side altarpiece in the Cathedral Basilica'
+    - src: ../../assets/churches/catedral/relicario.webp
+      alt:
+        es: 'Relicario de la Catedral Basílica'
+        en: 'Reliquary in the Cathedral Basilica'
+    - src: ../../assets/churches/catedral/cristo-yacente.webp
+      alt:
+        es: 'Imagen del Cristo yacente en la Catedral Basílica'
+        en: 'Statue of the recumbent Christ in the Cathedral Basilica'
+
+details:
+  title: { es: 'Lo que hace única', en: 'What makes' }
+  titleEm: { es: 'a la Catedral', en: 'the Cathedral unique' }
+  items:
+    - title: { es: 'Los Doce Apóstoles', en: 'The Twelve Apostles' }
+      text:
+        es: 'En el cuerpo superior e intermedio de la fachada de piedra tallada están representados los doce discípulos de Jesús.'
+        en: 'The upper and middle tiers of the carved stone facade depict the twelve disciples of Jesus.'
+    - title: { es: 'Altar Consagrado por el Papa', en: 'Altar consecrated by the Pope' }
+      text:
+        es: 'En 2019, el Papa Francisco consagró el altar mayor durante su visita a Panamá por la Jornada Mundial de la Juventud.'
+        en: 'In 2019, Pope Francis consecrated the main altar during his visit to Panama for World Youth Day.'
+    - title: { es: 'Patrona de la República', en: 'Patroness of the Republic' }
+      text:
+        es: 'Declarada patrona de Panamá en el año 2000, es el corazón espiritual del Casco Antiguo desde hace casi 350 años.'
+        en: 'Declared patroness of Panama in 2000, Santa María la Antigua has been the spiritual heart of the Casco Antiguo for almost 350 years.'
+
+cta:
+  title: { es: 'Visita la Catedral Basílica', en: 'Visit the Cathedral Basilica' }
+  text:
+    es: 'Conoce de cerca la primera catedral de tierra firme de América, su altar consagrado y la historia que custodia desde 1674.'
+    en: 'See up close the first cathedral on the American mainland, its consecrated altar and the history it has safeguarded since 1674.'
+  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
+  price: '$2.54'
+  buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
+  link:
+    route: horarios
+    label: { es: 'Horarios de misa', en: 'Mass times' }

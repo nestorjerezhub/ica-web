@@ -1,0 +1,22 @@
+---
+/**
+ * Cinta de datos bajo la portada: cifras cortas con su etiqueta
+ * (por ejemplo "1674 · Inicio de la construcción").
+ */
+interface Props {
+  facts: { value: string; label: string }[];
+}
+
+const { facts } = Astro.props;
+---
+
+<div class="facts">
+  <dl class="facts-track">
+    {facts.map((fact) => (
+      <div class="flex flex-col-reverse">
+        <dt class="fact-l">{fact.label}</dt>
+        <dd class="fact-n">{fact.value}</dd>
+      </div>
+    ))}
+  </dl>
+</div>

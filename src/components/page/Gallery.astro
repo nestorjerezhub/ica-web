@@ -1,0 +1,83 @@
+---
+/**
+ * Galería de tres fotos (una grande y dos pequeñas). Al tocar una se abre el
+ * visor a pantalla completa (src/scripts/lightbox.ts).
+ */
+import type { ImageMetadata } from 'astro';
+import { Image, getImage } from 'astro:assets';
+import Icon from '../Icon.astro';
+import SectionHeading from './SectionHeading.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  n?: string;
+  title: string;
+  titleEm?: string;
+  photos: { src: ImageMetadata; alt: string; focus?: string }[];
+}
+
+const { lang, n, title, titleEm, photos } = Astro.props;
+const t = useTranslations(lang);
+
+// Versión grande de cada foto, la que se ve en el visor
+const fullSize = await Promise.all(
+  photos.map((photo) => getImage({ src: photo.src, width: 1600 })),
+);
+const layout = [
+  'col-span-2 aspect-[4/3] sm:row-span-2 sm:aspect-auto',
+  'aspect-square sm:aspect-auto',
+  'aspect-square sm:aspect-auto',
+];
+---
+
+<section class="border-t border-gray-200 px-5 py-20 sm:px-8 md:py-28" data-gallery>
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-10 flex flex-col justify-between gap-4 md:mb-12 md:flex-row md:items-end">
+      <SectionHeading n={n} eyebrow={t('section.gallery')} title={title} titleEm={titleEm} />
+      <p class="text-sm text-gray-500" data-reveal="2">
+        {t('gallery.hint')}
+      </p>
+    </div>
+    <ul
+      class="grid grid-cols-2 gap-3 sm:h-[560px] sm:grid-cols-3 sm:grid-rows-2 sm:gap-4"
+      data-reveal
+    >
+      {photos.map((photo, i) => (
+        <li class={layout[i] ?? 'aspect-square'}>
+          <a href={fullSize[i]?.src} class="lb-thumb h-full" data-lightbox-item>
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[480, 800, 1200]}
+              sizes={i === 0 ? '(min-width: 640px) 66vw, 100vw' : '(min-width: 640px) 33vw, 50vw'}
+              class="h-full! object-cover"
+              style={photo.focus ? `object-position: ${photo.focus}` : undefined}
+            />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Visor a pantalla completa -->
+  <dialog class="lightbox" aria-label={t('a11y.gallery')} data-lightbox>
+    <button type="button" class="lb-close" aria-label={t('a11y.close')} data-lightbox-close>
+      <Icon name="close" class="h-5 w-5" />
+    </button>
+    <button type="button" class="lb-prev" aria-label={t('a11y.prev')} data-lightbox-prev>
+      <Icon name="chevron-left" class="h-5 w-5" />
+    </button>
+    <!-- Arranca con la primera foto; "lazy" evita descargarla hasta que se abra el visor -->
+    <img src={fullSize[0]?.src} alt="" loading="lazy" decoding="async" data-lightbox-image />
+    <button type="button" class="lb-next" aria-label={t('a11y.next')} data-lightbox-next>
+      <Icon name="chevron-right" class="h-5 w-5" />
+    </button>
+    <p class="lb-cap" data-lightbox-caption></p>
+  </dialog>
+</section>
+
+<script>
+  import '../../scripts/lightbox';
+</script>

@@ -32,7 +32,7 @@ ica-web/
 ├── src/
 │   ├── assets/        Imágenes que Astro optimiza automáticamente (logos, fotos)
 │   ├── components/    Piezas reutilizables: menú, footer, íconos, selector de idioma
-│   ├── content/       Colecciones de contenido: agenda, iglesias (Fase 3)
+│   ├── content/       Contenido editable por página: iglesias/ (un archivo YAML por iglesia)
 │   ├── data/          Datos generales: contactos, horarios, estructura del menú
 │   ├── i18n/          Idiomas: textos de la interfaz y mapa de rutas ES/EN
 │   ├── layouts/       Plantilla base (encabezado SEO, menú y footer comunes)
@@ -55,6 +55,13 @@ ica-web/
   pasa a la versión en inglés. Si elige un idioma en el selector ES | EN, se recuerda su elección.
   Los buscadores no son redirigidos, para que Google indexe las dos versiones.
 
+## Editar una iglesia
+
+Cada ficha de iglesia se arma con su archivo en `src/content/iglesias/` (por ejemplo
+`catedral.yaml`). Ahí están todos sus textos en español (`es`) e inglés (`en`), las fotos, la
+cronología y el precio. Si falta un texto o una foto no existe, `npm run build` avisa con el nombre del
+archivo y del campo.
+
 ## Convenciones
 
 - **Indentación:** 2 espacios. Prettier la aplica solo al guardar (o con `npm run format`).
@@ -72,7 +79,7 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
 2. ✅ Plantilla (idiomas, SEO, menú, footer) y portada en español e inglés
-3. ⏳ Contenido en datos y resto de páginas
+3. 🔄 Contenido en datos y resto de páginas (listas: las 6 fichas de iglesias)
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados
 6. ⏳ Analíticas

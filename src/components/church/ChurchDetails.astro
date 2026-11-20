@@ -1,0 +1,46 @@
+---
+/**
+ * "Detalles que no te puedes perder": tres tarjetas numeradas en romanos.
+ */
+import SectionHeading from '../page/SectionHeading.astro';
+
+interface Props {
+  n?: string;
+  eyebrow: string;
+  title: string;
+  titleEm?: string;
+  color: string;
+  items: { title: string; text: string }[];
+}
+
+const { n, eyebrow, title, titleEm, color, items } = Astro.props;
+const roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+---
+
+<section class="bg-stone band-tint border-t border-gray-200 px-6 py-20 md:py-28">
+  <div class="mx-auto max-w-5xl">
+    <SectionHeading
+      n={n}
+      eyebrow={eyebrow}
+      title={title}
+      titleEm={titleEm}
+      align="center"
+      class="mb-14"
+    />
+    <ul class="grid grid-cols-1 gap-6 md:grid-cols-3">
+      {items.map((item, i) => (
+        <li class="tile p-8" data-reveal={i ? String(i) : ''}>
+          <p
+            class="font-display mb-5 text-5xl leading-none font-bold"
+            style={`color: ${color}`}
+            aria-hidden="true"
+          >
+            {roman[i]}
+          </p>
+          <h3 class="font-display mb-2 text-2xl font-bold">{item.title}</h3>
+          <p class="text-sm leading-relaxed text-gray-500">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

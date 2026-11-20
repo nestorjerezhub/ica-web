@@ -1,0 +1,139 @@
+# Iglesia Santo Domingo de Guzmán
+# Cada texto va en español (es) y en inglés (en). Las fotos se indican con su ruta.
+# La foto de las ruinas ya no tiene la placa (la clienta pidió quitarla, noviembre 2026).
+
+heroBg: '#120c08'
+maps: 'Arco Chato Santo Domingo Casco Antiguo Panama'
+
+seo:
+  title:
+    es: 'Iglesia Santo Domingo de Guzmán y el Arco Chato'
+    en: 'Church of Santo Domingo de Guzmán and the Arco Chato'
+  description:
+    es: 'Iglesia Santo Domingo de Guzmán en el Casco Antiguo de Panamá: las ruinas del templo dominico y su célebre Arco Chato, en pie durante siglos, colapsado en 2003 y reconstruido en 2007.'
+    en: 'Church of Santo Domingo de Guzmán in Panama’s Casco Antiguo: the ruins of the Dominican church and its famous Arco Chato, standing for centuries, collapsed in 2003 and rebuilt in 2007.'
+
+hero:
+  photo:
+    src: ../../assets/churches/santo-domingo/ruinas.webp
+    focus: '30% 50%'
+    alt:
+      es: 'Ruinas de ladrillo del convento de Santo Domingo junto a la capilla blanca'
+      en: 'Brick ruins of the Santo Domingo convent next to the white chapel'
+  crumb:
+    es: 'Santo Domingo'
+    en: 'Santo Domingo'
+  title:
+    es: 'Iglesia'
+    en: 'Church of'
+  titleEm:
+    es: 'Santo Domingo de Guzmán'
+    en: 'Santo Domingo de Guzmán'
+  intro:
+    es: 'Las ruinas del templo dominico guardan el célebre Arco Chato, uno de los símbolos más queridos del Casco Antiguo.'
+    en: 'The ruins of the Dominican church hold the famous Arco Chato, one of the most beloved symbols of the Casco Antiguo.'
+
+facts:
+  - value: { es: 'S. XVII', en: '17th c.' }
+    label: { es: 'Templo y convento dominico', en: 'Dominican church and convent' }
+  - value: { es: 'S. XVIII', en: '18th c.' }
+    label: { es: 'Los incendios lo dejan en ruinas', en: 'Fires leave it in ruins' }
+  - value: '2003'
+    label: { es: 'Colapso del Arco Chato', en: 'The Arco Chato collapses' }
+  - value: '2007'
+    label: { es: 'Arco reconstruido', en: 'Arch rebuilt' }
+
+lede:
+  es: 'Tras el traslado de la ciudad en 1673, la Orden de Predicadores levantó en el nuevo emplazamiento su templo y convento, uno de los conjuntos religiosos de la Panamá amurallada.'
+  en: 'After the city moved in 1673, the Order of Preachers built its church and convent at the new site, one of the religious complexes of walled Panama.'
+
+sections:
+  - eyebrow: { es: 'Historia', en: 'History' }
+    title:
+      es: 'De convento dominico'
+      en: 'From Dominican convent'
+    titleEm:
+      es: 'a ruina venerada'
+      en: 'to revered ruin'
+    paragraphs:
+      es:
+        - 'Los dominicos acompañaron la vida religiosa de Panamá desde la ciudad fundacional. En el nuevo sitio del Ancón construyeron su iglesia y su convento a finales del siglo XVII.'
+        - 'Los grandes incendios del siglo XVIII, que marcaron la historia de la nueva ciudad, consumieron su techumbre de madera y dejaron el templo en ruinas. Sus muros de ladrillo y piedra siguen en pie como testimonio de aquella Panamá colonial.'
+      en:
+        - 'The Dominicans were part of Panama’s religious life from the founding city onward. At the new Ancón site they built their church and convent in the late 17th century.'
+        - 'The great fires of the 18th century, which marked the history of the new city, consumed its wooden roof and left the church in ruins. Its brick and stone walls still stand as a testimony to colonial Panama.'
+    photo:
+      src: ../../assets/churches/santo-domingo/ruinas.webp
+      focus: '18% 50%'
+      alt:
+        es: 'Arco de ladrillo y reja de acceso a las ruinas de Santo Domingo'
+        en: 'Brick arch and entrance gate to the ruins of Santo Domingo'
+
+feature:
+  diagram: arco-chato
+  eyebrow: { es: 'El símbolo de Santo Domingo', en: 'The symbol of Santo Domingo' }
+  title: { es: 'El Arco', en: 'The Arco' }
+  titleEm: { es: 'Chato', en: 'Chato' }
+  paragraphs:
+    es:
+      - 'Entre las ruinas se mantuvo en pie durante siglos un arco de ladrillo casi plano, de unos quince metros de luz, sin apoyos visibles. Su permanencia asombró a generaciones de panameños y viajeros.'
+      - 'La tradición cuenta que su supervivencia se citó como prueba de la estabilidad sísmica del istmo cuando se debatía dónde construir el canal interoceánico.'
+      - 'La noche del 7 de noviembre de 2003 el arco colapsó. Entre 2005 y 2007 fue reconstruido con ladrillo colonial rescatado y un núcleo interno moderno, y volvió a ser uno de los lugares más fotografiados del Casco Antiguo.'
+    en:
+      - 'Among the ruins stood, for centuries, an almost flat brick arch spanning some fifteen meters with no visible supports. Its endurance amazed generations of Panamanians and travelers.'
+      - 'Tradition holds that its survival was cited as proof of the isthmus’s seismic stability when the location of the interoceanic canal was being debated.'
+      - 'On the night of November 7, 2003, the arch collapsed. Between 2005 and 2007 it was rebuilt with salvaged colonial brick and a modern inner core, and it once again became one of the most photographed places in the Casco Antiguo.'
+
+timeline:
+  title: { es: 'Más de tres siglos', en: 'More than three centuries' }
+  titleEm: { es: 'en pie', en: 'standing' }
+  items:
+    - year: '1673'
+      text:
+        es: 'La ciudad se traslada al sitio del Ancón. Las órdenes religiosas levantan sus nuevos templos.'
+        en: 'The city moves to the Ancón site. The religious orders build their new churches.'
+    - year: { es: 'S. XVIII', en: '18th c.' }
+      text:
+        es: 'Los grandes incendios de la ciudad consumen la techumbre y el templo queda en ruinas.'
+        en: 'The city’s great fires consume the roof and the church is left in ruins.'
+    - year: '2003'
+      text:
+        es: 'La noche del 7 de noviembre colapsa el Arco Chato.'
+        en: 'On the night of November 7, the Arco Chato collapses.'
+    - year: '2007'
+      text:
+        es: 'Concluye la reconstrucción del arco con ladrillo colonial rescatado.'
+        en: 'Reconstruction of the arch with salvaged colonial brick is completed.'
+    - year: '2025'
+      text:
+        es: 'El Ministerio de Gobierno y el Ministerio de Cultura firman un convenio para nuevos trabajos de restauración del Arco Chato.'
+        en: 'The Ministry of Government and the Ministry of Culture sign an agreement for new restoration work on the Arco Chato.'
+
+details:
+  title: { es: 'Lo que hace única', en: 'What makes' }
+  titleEm: { es: 'a Santo Domingo', en: 'Santo Domingo unique' }
+  items:
+    - title: { es: 'El Arco Chato', en: 'The Arco Chato' }
+      text:
+        es: 'Un arco casi plano que desafió la gravedad durante siglos y que hoy se levanta reconstruido entre las ruinas.'
+        en: 'An almost flat arch that defied gravity for centuries and now stands rebuilt among the ruins.'
+    - title: { es: 'Muros coloniales', en: 'Colonial walls' }
+      text:
+        es: 'Ladrillo y piedra que conservan la huella de los incendios del siglo XVIII y de la ciudad amurallada.'
+        en: 'Brick and stone that still bear the marks of the 18th-century fires and of the walled city.'
+    - title: { es: 'Orden de Predicadores', en: 'Order of Preachers' }
+      text:
+        es: 'El legado de Santo Domingo de Guzmán y de los dominicos en la historia religiosa del istmo.'
+        en: 'The legacy of Saint Dominic de Guzmán and the Dominicans in the religious history of the isthmus.'
+
+cta:
+  title: { es: 'Visita Santo Domingo', en: 'Visit Santo Domingo' }
+  text:
+    es: 'Entrada individual de una hora, o como parte de la entrada a las seis iglesias del Casco Antiguo.'
+    en: 'Single one-hour ticket, or as part of the ticket to the six churches of the Casco Antiguo.'
+  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
+  price: '$2.54'
+  buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
+  link:
+    route: visitas
+    label: { es: 'Todas las visitas', en: 'All visits' }
