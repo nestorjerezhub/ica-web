@@ -140,7 +140,7 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 3. ✅ Contenido en datos y resto de páginas: las 6 fichas de iglesias, Visita Cultural (Visitas,
    Historia, Museo de la Merced, Mirador y Semana Santa), Liturgia (Agenda, Horarios y
    Sacramentos) y Comunidad (Música, Conservación, Educación y Contacto). 38 páginas en total.
-4. ⏳ Optimización de imágenes y videos
+4. ✅ Optimización de imágenes y videos: escudos en vector (SVG) y videos también en AV1
 5. ⏳ 404, privacidad, sitemap y datos estructurados
 6. ⏳ Analíticas
 7. ⏳ Netlify y pruebas
