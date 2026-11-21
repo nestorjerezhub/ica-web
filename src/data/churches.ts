@@ -9,13 +9,16 @@ import type { ImageMetadata } from 'astro';
 import type { RouteKey } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
 
-import crestCatedral from '../assets/crests/crest-catedral.png';
-import crestSanJose from '../assets/crests/crest-sanjose.png';
-import crestMerced from '../assets/crests/crest-merced.png';
+// Escudos en vector (SVG), sacados del PDF "LOGOS DE LAS IGLESIAS DEL CASCO" de
+// la clienta: se ven nítidos en cualquier tamaño. Santo Domingo no viene en ese
+// PDF y por ahora sigue en PNG.
+import crestCatedral from '../assets/crests/crest-catedral.svg';
+import crestSanJose from '../assets/crests/crest-sanjose.svg';
+import crestMerced from '../assets/crests/crest-merced.svg';
 import crestSantoDomingo from '../assets/crests/crest-santodomingo.png';
-import crestSanFrancisco from '../assets/crests/crest-francisco.png';
-import crestSanFelipe from '../assets/crests/crest-felipe.png';
-import crestSantaAna from '../assets/crests/crest-santaana.png';
+import crestSanFrancisco from '../assets/crests/crest-francisco.svg';
+import crestSanFelipe from '../assets/crests/crest-felipe.svg';
+import crestSantaAna from '../assets/crests/crest-santaana.svg';
 
 import photoCatedral from '../assets/churches/catedral/card.webp';
 import photoSanJose from '../assets/churches/san-jose/altar.webp';

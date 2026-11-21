@@ -5,7 +5,10 @@
  * - Móvil recibe el archivo cuadrado y liviano; escritorio, el de 1080p.
  * - Si el visitante pidió menos movimiento o ahorro de datos, se queda la foto.
  * - En móvil, un botón permite activar el sonido.
+ * - Usa la versión AV1 si el navegador la reproduce bien (src/scripts/video-source.ts).
  */
+import { formatReady, playVideo } from './video-source';
+
 const video = document.querySelector<HTMLVideoElement>('#hero-video');
 const poster = document.querySelector<HTMLImageElement>('#hero-poster');
 const unmute = document.querySelector<HTMLButtonElement>('#hero-unmute');
@@ -16,18 +19,17 @@ const saveData = (navigator as Navigator & { connection?: { saveData?: boolean }
 
 let started = false;
 
-function startVideo() {
+async function startVideo() {
   if (!video || started) return;
   started = true;
   const isMobile = window.matchMedia('(max-width: 767px)').matches;
   const src = isMobile ? video.dataset.srcMobile : video.dataset.srcDesktop;
   if (!src) return;
-  video.src = src;
+  await formatReady;
   video.addEventListener('canplay', () => video.classList.replace('opacity-0', 'opacity-100'), {
     once: true,
   });
-  video.load();
-  video.play().catch(() => {
+  playVideo(video, src).catch(() => {
     // Algunos navegadores bloquean la reproducción automática: queda el póster
   });
 }

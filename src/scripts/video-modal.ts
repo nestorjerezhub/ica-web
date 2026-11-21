@@ -5,8 +5,11 @@
  *
  * Usa el <dialog> de VideoModal.astro: el navegador maneja el foco y la tecla
  * Escape. El video solo se descarga cuando alguien lo abre, y al cerrar se
- * detiene y se libera.
+ * detiene y se libera. Usa la versión AV1 si el navegador la reproduce bien
+ * (src/scripts/video-source.ts).
  */
+import { playVideo } from './video-source';
+
 const dialog = document.querySelector<HTMLDialogElement>('[data-video-modal]');
 const player = dialog?.querySelector<HTMLVideoElement>('video');
 
@@ -14,10 +17,11 @@ if (dialog && player) {
   document.querySelectorAll<HTMLElement>('[data-video]').forEach((button) => {
     button.addEventListener('click', (event) => {
       event.preventDefault();
-      player.src = button.dataset.video ?? '';
       player.poster = button.dataset.videoPoster ?? '';
       dialog.showModal();
-      player.play().catch(() => {
+      // Sin esperas antes de play(): el navegador solo deja reproducir con
+      // sonido si ocurre justo después del clic
+      playVideo(player, button.dataset.video ?? '').catch(() => {
         // Si el navegador no deja reproducir solo, quedan los controles
       });
     });

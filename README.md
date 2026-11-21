@@ -87,6 +87,35 @@ Para agregar una fiesta se copia un bloque y se cambian sus datos. Con `church` 
 iglesia (de ahí salen el color y el enlace) y con `procession: true` aparece la etiqueta de
 procesión. La página marca sola la próxima fecha.
 
+## Videos
+
+Los videos están en `public/video/`, cada uno en dos versiones:
+
+- `nombre.mp4` (H.264): funciona en todos los navegadores.
+- `nombre.av1.mp4` (AV1): más liviano con la misma calidad. El sitio lo usa solo en navegadores
+  que lo reproducen con fluidez (`src/scripts/video-source.ts`); si falla, vuelve solo al MP4.
+
+Para agregar uno se crean las dos versiones desde el video original, con
+[ffmpeg](https://ffmpeg.org):
+
+```sh
+# Versión para todos los navegadores (720p)
+ffmpeg -i original.mp4 -vf "scale=1280:-2,format=yuv420p" -c:v libx264 -preset slow -crf 28 \
+  -maxrate 1200k -bufsize 2400k -c:a aac -b:a 96k -movflags +faststart nombre.mp4
+
+# Versión AV1
+ffmpeg -i original.mp4 -vf "scale=1280:-2" -c:v libsvtav1 -preset 6 -crf 44 -g 240 \
+  -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart nombre.av1.mp4
+```
+
+- Los videos cortos de fondo de las portadas no llevan sonido: se agrega `-an` y se quita
+  `-c:a aac -b:a 96k`. En AV1 usan `-crf 40`.
+- El video de la portada de inicio va en 1080p (sin `scale`) con `-crf 48`, y en móvil en un
+  recorte cuadrado (`-vf "crop=1080:1080,scale=896:896"`).
+
+Esos valores se eligieron midiendo la calidad con VMAF (noviembre de 2026): cada versión AV1 se ve
+igual o mejor que su MP4 y pesa entre 15 % y 45 % menos.
+
 ## Convenciones
 
 - **Indentación:** 2 espacios. Prettier la aplica solo al guardar (o con `npm run format`).
