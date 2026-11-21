@@ -1,0 +1,534 @@
+---
+/**
+ * Conservación del patrimonio, en español o inglés.
+ * La usan src/pages/conservacion.astro y src/pages/en/conservation.astro.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import FactsStrip from '../components/page/FactsStrip.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import Timeline from '../components/page/Timeline.astro';
+import { getChurch } from '../data/churches';
+import { contact, mailtoUrl, social } from '../data/site';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/conservacion/retablo-san-jose.webp';
+import cathedralAltar from '../assets/churches/catedral/altar.webp';
+import mosaicsPhoto from '../assets/churches/san-francisco/presbiterio.webp';
+import sanFelipePhoto from '../assets/churches/san-felipe/nave.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Color de cada iglesia en la cronología y las tarjetas */
+const color = {
+  catedral: getChurch('catedral').color,
+  sanFrancisco: getChurch('san-francisco').color,
+  sanFelipe: getChurch('san-felipe').color,
+  santoDomingo: getChurch('santo-domingo').color,
+  merced: getChurch('merced').color,
+  navy: '#0f1923',
+};
+
+const content = {
+  es: {
+    title: 'Conservación del patrimonio',
+    description:
+      'La conservación de las iglesias del Casco Antiguo de Panamá: la restauración de la Catedral Basílica, San Felipe Neri, los mosaicos de San Francisco, la fachada de la Merced y el Arco Chato.',
+    hero: {
+      crumb: 'Conservación',
+      alt: 'Retablo barroco dorado de la Iglesia San José',
+      eyebrow: 'Patrimonio que se cuida',
+      title: 'Restaurar para',
+      titleEm: 'seguir celebrando',
+      intro:
+        'Incendios, abandono y el paso de los siglos han marcado estos templos. Hoy vuelven a brillar gracias a la Iglesia, la comunidad y sus especialistas.',
+      cta: 'Ver restauraciones',
+    },
+    facts: [
+      { value: '2004', label: 'San Felipe Neri restaurado' },
+      { value: '2015', label: 'Mosaicos restaurados por el Vaticano' },
+      { value: '2019', label: 'Altar de la Catedral consagrado' },
+      { value: '2023', label: 'Fachada de la Merced restaurada' },
+    ],
+    intro: {
+      eyebrow: 'Más de 300 años',
+      title: 'Templos que',
+      titleEm: 'resisten',
+      lede: 'El Fuego Grande de 1737 y el Fuego Chico de 1756 dejaron huella en la nueva ciudad. Desde entonces, cada iglesia ha sido restaurada e intervenida en múltiples ocasiones.',
+      text: 'En 2013 se nombró el Comité Arquidiocesano de Amigos de las Iglesias del Casco Antiguo, que acompaña la recuperación de los templos y de las tradiciones que se viven en ellos. Su trabajo se suma al de ciudadanos, cofradías, órdenes religiosas y especialistas que, desde los años noventa, han devuelto la vida a este conjunto Patrimonio Mundial.',
+    },
+    cathedral: {
+      alt: 'Altar mayor de la Catedral Basílica Santa María la Antigua',
+      eyebrow: 'Catedral Basílica Santa María la Antigua',
+      title: 'Cerrada en 2011,',
+      titleEm: 'consagrada en 2019',
+      text: 'Por su estado de conservación, la Catedral se cerró en 2011. En 2016 inició su proyecto de restauración, y en 2019 el Papa Francisco consagró su altar durante la Jornada Mundial de la Juventud.',
+      milestones: [
+        { year: '2011', label: 'Cierre' },
+        { year: '2016', label: 'Restauración' },
+        { year: '2019', label: 'Consagración' },
+      ],
+      cta: 'Conocer la Catedral',
+    },
+    cases: [
+      {
+        alt: 'Presbiterio de San Francisco de Asís decorado con mosaicos venecianos',
+        eyebrow: 'San Francisco de Asís · 2015',
+        title: 'Mosaicos restaurados por el Vaticano',
+        text: 'Su presbiterio, decorado con mosaicos de esmalte de vidrio y oro de tipo veneciano, fue restaurado por el Estudio del Mosaico del Vaticano. En 2016 se inauguraron las labores de restauración de la iglesia.',
+        cta: 'La iglesia',
+      },
+      {
+        alt: 'Interior restaurado del Oratorio San Felipe Neri',
+        eyebrow: 'Oratorio San Felipe Neri · 1995 a 2004',
+        title: 'Un rescate ciudadano',
+        text: 'En 1995 un grupo de ciudadanos preocupados inició el rescate del conjunto. En 1999 se creó el Comité Arquidiocesano Pro-Restauración y Conservación, y en 2004 se inauguraron las obras de restauración integral.',
+        cta: 'El oratorio',
+      },
+    ],
+    timeline: {
+      eyebrow: 'Cronología',
+      title: 'Tres décadas',
+      titleEm: 'de recuperación',
+      items: [
+        {
+          year: '1995',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'Un grupo de ciudadanos inicia el rescate del conjunto edificado.',
+        },
+        {
+          year: '1999',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'Se crea el Comité Arquidiocesano Pro-Restauración y Conservación de la Iglesia San Felipe Neri.',
+        },
+        {
+          year: '2004',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'Se inauguran las obras de restauración integral.',
+        },
+        {
+          year: '2007',
+          tag: 'Santo Domingo',
+          color: color.santoDomingo,
+          text: 'Concluye la reconstrucción del Arco Chato, que había colapsado en 2003.',
+        },
+        {
+          year: '2010',
+          tag: 'La Merced',
+          color: color.merced,
+          text: 'Se inaugura el Museo Orden de la Merced y se reabre la capilla exterior de la Virgen.',
+        },
+        {
+          year: '2011',
+          tag: 'Catedral Basílica',
+          color: color.catedral,
+          text: 'Se cierra la Catedral por su estado de conservación.',
+        },
+        {
+          year: '2013',
+          tag: 'Las iglesias',
+          color: color.navy,
+          text: 'Se nombra el Comité Arquidiocesano de Amigos de las Iglesias del Casco Antiguo.',
+        },
+        {
+          year: '2015',
+          tag: 'San Francisco de Asís',
+          color: color.sanFrancisco,
+          text: 'El Estudio del Mosaico del Vaticano restaura los mosaicos del presbiterio.',
+        },
+        {
+          year: '2016',
+          tag: 'Catedral y San Francisco',
+          color: color.catedral,
+          text: 'Inicia el proyecto de restauración de la Catedral y se inauguran las labores en San Francisco de Asís.',
+        },
+        {
+          year: '2019',
+          tag: 'Catedral Basílica',
+          color: color.catedral,
+          text: 'El Papa Francisco consagra el altar durante la Jornada Mundial de la Juventud.',
+        },
+        {
+          year: '2023',
+          tag: 'La Merced',
+          color: color.merced,
+          text: 'Culminan las labores de restauración de la fachada.',
+        },
+      ],
+    },
+    help: {
+      eyebrow: 'Súmate',
+      title: 'Cuidar el patrimonio',
+      titleEm: 'es tarea de todos',
+      items: [
+        {
+          title: 'Visítalas',
+          text: 'Conocer y difundir este patrimonio es la primera forma de protegerlo.',
+          cta: 'Planificar visita',
+        },
+        {
+          title: 'Sé voluntario',
+          text: 'Más de 500 personas colaboran cada año en la Semana Santa. Hay un lugar para ti.',
+          cta: 'Escríbenos',
+        },
+        {
+          title: 'Compártelo',
+          text: 'Síguenos y cuenta la historia del Casco Antiguo a quienes aún no la conocen.',
+          cta: social.instagramHandle,
+        },
+      ],
+      volunteerSubject: 'Voluntariado en las Iglesias del Casco Antiguo',
+    },
+  },
+
+  en: {
+    title: 'Heritage conservation',
+    description:
+      'Conservation of the churches of Panama’s Casco Antiguo: the restoration of the Cathedral Basilica, San Felipe Neri, the San Francisco mosaics, the façade of La Merced and the Arco Chato.',
+    hero: {
+      crumb: 'Conservation',
+      alt: 'Gilded baroque altarpiece of the Church of San José',
+      eyebrow: 'Heritage in good hands',
+      title: 'Restoring them',
+      titleEm: 'to keep celebrating',
+      intro:
+        'Fires, neglect and the passing of centuries have left their mark on these churches. Today they shine again thanks to the Church, the community and their specialists.',
+      cta: 'See the restorations',
+    },
+    facts: [
+      { value: '2004', label: 'San Felipe Neri restored' },
+      { value: '2015', label: 'Mosaics restored by the Vatican' },
+      { value: '2019', label: 'Cathedral altar consecrated' },
+      { value: '2023', label: 'La Merced façade restored' },
+    ],
+    intro: {
+      eyebrow: 'More than 300 years',
+      title: 'Churches that',
+      titleEm: 'endure',
+      lede: 'The Great Fire of 1737 and the Small Fire of 1756 left their mark on the new city. Since then, every church has been restored and repaired many times.',
+      text: 'In 2013 the Archdiocesan Committee of Friends of the Churches of the Casco Antiguo was appointed to support the recovery of the churches and of the traditions that live in them. Its work joins that of citizens, confraternities, religious orders and specialists who, since the 1990s, have brought this World Heritage ensemble back to life.',
+    },
+    cathedral: {
+      alt: 'High altar of the Cathedral Basilica of Santa María la Antigua',
+      eyebrow: 'Cathedral Basilica of Santa María la Antigua',
+      title: 'Closed in 2011,',
+      titleEm: 'consecrated in 2019',
+      text: 'Because of its condition, the Cathedral was closed in 2011. Its restoration project began in 2016, and in 2019 Pope Francis consecrated its altar during World Youth Day.',
+      milestones: [
+        { year: '2011', label: 'Closure' },
+        { year: '2016', label: 'Restoration' },
+        { year: '2019', label: 'Consecration' },
+      ],
+      cta: 'Discover the Cathedral',
+    },
+    cases: [
+      {
+        alt: 'Sanctuary of San Francisco de Asís decorated with Venetian mosaics',
+        eyebrow: 'San Francisco de Asís · 2015',
+        title: 'Mosaics restored by the Vatican',
+        text: 'Its sanctuary, decorated with Venetian-style glass enamel and gold mosaics, was restored by the Vatican Mosaic Studio. Restoration work on the church was inaugurated in 2016.',
+        cta: 'The church',
+      },
+      {
+        alt: 'Restored interior of the San Felipe Neri Oratory',
+        eyebrow: 'San Felipe Neri Oratory · 1995 to 2004',
+        title: 'Rescued by its citizens',
+        text: 'In 1995 a group of concerned citizens began rescuing the complex. In 1999 the Archdiocesan Committee for Restoration and Conservation was created, and in 2004 the full restoration works were inaugurated.',
+        cta: 'The oratory',
+      },
+    ],
+    timeline: {
+      eyebrow: 'Timeline',
+      title: 'Three decades',
+      titleEm: 'of recovery',
+      items: [
+        {
+          year: '1995',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'A group of citizens begins rescuing the building complex.',
+        },
+        {
+          year: '1999',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'The Archdiocesan Committee for the Restoration and Conservation of the San Felipe Neri Church is created.',
+        },
+        {
+          year: '2004',
+          tag: 'San Felipe Neri',
+          color: color.sanFelipe,
+          text: 'The full restoration works are inaugurated.',
+        },
+        {
+          year: '2007',
+          tag: 'Santo Domingo',
+          color: color.santoDomingo,
+          text: 'The rebuilding of the Arco Chato, which had collapsed in 2003, is completed.',
+        },
+        {
+          year: '2010',
+          tag: 'La Merced',
+          color: color.merced,
+          text: 'The Order of Mercy Museum opens and the outdoor chapel of the Virgin reopens.',
+        },
+        {
+          year: '2011',
+          tag: 'Cathedral Basilica',
+          color: color.catedral,
+          text: 'The Cathedral is closed because of its condition.',
+        },
+        {
+          year: '2013',
+          tag: 'The churches',
+          color: color.navy,
+          text: 'The Archdiocesan Committee of Friends of the Churches of the Casco Antiguo is appointed.',
+        },
+        {
+          year: '2015',
+          tag: 'San Francisco de Asís',
+          color: color.sanFrancisco,
+          text: 'The Vatican Mosaic Studio restores the mosaics of the sanctuary.',
+        },
+        {
+          year: '2016',
+          tag: 'Cathedral and San Francisco',
+          color: color.catedral,
+          text: 'The Cathedral restoration project begins and work is inaugurated at San Francisco de Asís.',
+        },
+        {
+          year: '2019',
+          tag: 'Cathedral Basilica',
+          color: color.catedral,
+          text: 'Pope Francis consecrates the altar during World Youth Day.',
+        },
+        {
+          year: '2023',
+          tag: 'La Merced',
+          color: color.merced,
+          text: 'Restoration work on the façade is completed.',
+        },
+      ],
+    },
+    help: {
+      eyebrow: 'Get involved',
+      title: 'Caring for our heritage',
+      titleEm: 'is everyone’s task',
+      items: [
+        {
+          title: 'Visit them',
+          text: 'Getting to know this heritage and spreading the word is the first way to protect it.',
+          cta: 'Plan your visit',
+        },
+        {
+          title: 'Volunteer',
+          text: 'More than 500 people help every year during Holy Week. There is a place for you.',
+          cta: 'Write to us',
+        },
+        {
+          title: 'Share it',
+          text: 'Follow us and tell the story of the Casco Antiguo to those who don’t know it yet.',
+          cta: social.instagramHandle,
+        },
+      ],
+      volunteerSubject: 'Volunteering at the Churches of the Casco Antiguo',
+    },
+  },
+} as const;
+
+const c = content[lang];
+
+/** Tarjetas de San Francisco y San Felipe: foto, color y página */
+const caseCards: { photo: ImageMetadata; color: string; route: RouteKey }[] = [
+  { photo: mosaicsPhoto, color: color.sanFrancisco, route: 'sanFrancisco' },
+  { photo: sanFelipePhoto, color: color.sanFelipe, route: 'sanFelipe' },
+];
+
+/** Enlaces de "Súmate": visitas, voluntariado por correo e Instagram */
+const helpLinks = [
+  { href: routePath('visitas', lang), external: false },
+  { href: mailtoUrl(contact.cofradiaEmail, c.help.volunteerSubject), external: false },
+  { href: social.instagram, external: true },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  route="conservacion"
+  title={c.title}
+  description={c.description}
+  accent="#8a6a2f"
+>
+  <PageHero
+    lang={lang}
+    section="nav.comunidad"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    cue={t('hero.cue')}
+  >
+    <a slot="actions" href="#cronologia" class="btn btn-primary">
+      {c.hero.cta}
+      <Icon name="arrow-right" />
+    </a>
+  </PageHero>
+
+  <FactsStrip facts={[...c.facts]} />
+
+  <!-- 01 · Templos que resisten -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <SectionHeading
+        n="01"
+        eyebrow={c.intro.eyebrow}
+        title={c.intro.title}
+        titleEm={c.intro.titleEm}
+        class="lg:col-span-5"
+      />
+      <div class="lg:col-span-7" data-reveal="2">
+        <p class="lede mb-7 text-navy!">{c.intro.lede}</p>
+        <p class="leading-relaxed text-gray-700">{c.intro.text}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Restauraciones destacadas -->
+  <section class="pb-20 md:pb-28">
+    <div class="mx-auto max-w-7xl space-y-5 px-5 sm:px-8 md:space-y-7">
+      <!-- Catedral Basílica -->
+      <article
+        class="grid grid-cols-1 overflow-hidden bg-navy text-white lg:grid-cols-12"
+        data-reveal
+      >
+        <div class="relative min-h-[320px] lg:col-span-7">
+          <Image
+            src={cathedralAltar}
+            alt={c.cathedral.alt}
+            widths={[640, 960]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            class="absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+          />
+        </div>
+        <div class="flex flex-col justify-center p-8 md:p-12 lg:col-span-5">
+          <p class="eyebrow mb-4 text-[#d6a7ea]!">{c.cathedral.eyebrow}</p>
+          <h2 class="font-display mb-6 text-4xl leading-[.95] font-bold md:text-5xl">
+            {c.cathedral.title} <em class="text-white/60">{c.cathedral.titleEm}</em>
+          </h2>
+          <p class="mb-6 leading-relaxed text-white/75">{c.cathedral.text}</p>
+          <dl class="flex gap-6 text-sm">
+            {c.cathedral.milestones.map((milestone) => (
+              <div class="flex flex-col-reverse">
+                <dt class="text-white/60">{milestone.label}</dt>
+                <dd class="font-display text-2xl font-bold text-[#d6a7ea]">{milestone.year}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href={routePath('catedral', lang)} class="link-arrow mt-8 text-white!">
+            {c.cathedral.cta}
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </article>
+
+      <!-- San Francisco y San Felipe -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-7">
+        {c.cases.map((item, i) => {
+          const card = caseCards[i]!;
+          return (
+            <article
+              class="tile group flex flex-col"
+              style={`--accent: ${card.color}`}
+              data-reveal={String(i)}
+            >
+              <div class="card-media aspect-[16/10]">
+                <Image
+                  src={card.photo}
+                  alt={item.alt}
+                  widths={[480, 800]}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                />
+              </div>
+              <div class="flex flex-1 flex-col p-7 md:p-9">
+                <p class="eyebrow mb-3">{item.eyebrow}</p>
+                <h2 class="font-display mb-4 text-3xl leading-tight font-bold md:text-4xl">
+                  {item.title}
+                </h2>
+                <p class="mb-6 leading-relaxed text-gray-600">{item.text}</p>
+                <a href={routePath(card.route, lang)} class="link-arrow mt-auto">
+                  {item.cta}
+                  <Icon name="arrow-right" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · Cronología -->
+  <Timeline
+    id="cronologia"
+    n="02"
+    eyebrow={c.timeline.eyebrow}
+    title={c.timeline.title}
+    titleEm={c.timeline.titleEm}
+    items={[...c.timeline.items]}
+    width="wide"
+  />
+
+  <!-- Súmate -->
+  <section class="band-navy vignette py-20 md:py-28" style="--accent: #e8613a">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 max-w-2xl">
+        <p class="eyebrow mb-5" data-reveal>
+          {c.help.eyebrow}
+        </p>
+        <h2 class="sec-title text-white" data-reveal="1">
+          {c.help.title} <em class="text-white/60!">{c.help.titleEm}</em>
+        </h2>
+      </div>
+      <ul class="grid grid-cols-1 gap-px border border-white/10 bg-white/10 md:grid-cols-3">
+        {c.help.items.map((item, i) => {
+          const link = helpLinks[i]!;
+          return (
+            <li data-reveal={String(i)}>
+              <a
+                href={link.href}
+                {...(link.external ? { target: '_blank', rel: 'noopener' } : {})}
+                class="group block h-full bg-navy/80 p-8 transition-colors hover:bg-navy"
+              >
+                <p class="font-display mb-5 text-5xl font-bold text-[#e8613a]" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </p>
+                <h3 class="font-display mb-3 text-3xl font-bold">{item.title}</h3>
+                <p class="mb-6 leading-relaxed text-white/70">{item.text}</p>
+                <span class="link-arrow text-white!">
+                  {item.cta}
+                  <Icon name="arrow-right" />
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -15,7 +15,8 @@ interface Props {
   eyebrow: string;
   title: string;
   titleEm?: string;
-  items: { year: string; text: string; color?: string }[];
+  /** "tag" es una etiqueta corta bajo el año (por ejemplo, la iglesia) */
+  items: { year: string; text: string; color?: string; tag?: string }[];
   /** Ancho del bloque: "narrow" en las fichas de iglesias, "wide" en Historia */
   width?: 'narrow' | 'wide';
 }
@@ -37,6 +38,11 @@ const { id, n, eyebrow, title, titleEm, items, width = 'narrow' } = Astro.props;
       {items.map((item) => (
         <li class="tl-item" style={item.color ? `--accent: ${item.color}` : undefined} data-reveal>
           <p class="tl-year">{item.year}</p>
+          {item.tag && (
+            <p class="mt-2 text-[10.5px] font-bold tracking-[.2em] text-gray-600 uppercase">
+              {item.tag}
+            </p>
+          )}
           <p class="mt-2 text-sm leading-relaxed text-gray-700">{item.text}</p>
         </li>
       ))}

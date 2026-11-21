@@ -98,6 +98,9 @@ procesión. La página marca sola la próxima fecha.
   dentro del HTML. Un teléfono o correo se cambia en un solo lugar: `src/data/site.ts`; un
   horario, en `src/data/schedule.ts`.
 - **Indexación:** `indexable` en `src/data/site.ts` está en `false` hasta el lanzamiento.
+- **Google Maps:** el mapa de Contacto (`src/components/MapEmbed.astro`) se carga solo cuando el
+  visitante pulsa "Cargar mapa". Así la página no se conecta con Google sin permiso y carga más
+  rápido.
 
 ## Estado
 
@@ -105,9 +108,9 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 
 1. ✅ Base del proyecto (Astro, Tailwind, Prettier, TypeScript, Git)
 2. ✅ Plantilla (idiomas, SEO, menú, footer) y portada en español e inglés
-3. 🔄 Contenido en datos y resto de páginas. Listas: las 6 fichas de iglesias, Visita Cultural
-   (Visitas, Historia, Museo de la Merced, Mirador y Semana Santa) y Liturgia (Agenda, Horarios y
-   Sacramentos). Faltan Música, Conservación, Educación y Contacto.
+3. ✅ Contenido en datos y resto de páginas: las 6 fichas de iglesias, Visita Cultural (Visitas,
+   Historia, Museo de la Merced, Mirador y Semana Santa), Liturgia (Agenda, Horarios y
+   Sacramentos) y Comunidad (Música, Conservación, Educación y Contacto). 38 páginas en total.
 4. ⏳ Optimización de imágenes y videos
 5. ⏳ 404, privacidad, sitemap y datos estructurados
 6. ⏳ Analíticas

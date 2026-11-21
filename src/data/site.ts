@@ -36,6 +36,17 @@ export const contact = {
   archiveEmail: 'biblioteca.neri@mercedpanama.org',
   /** Voluntariado y Semana Santa */
   cofradiaEmail: 'cofradia@icapanama.org',
+  /** Información general y prensa */
+  pressEmail: 'museomercedpanama@gmail.com',
+  /** Orden de la Merced (frailes mercedarios) */
+  orderEmail: 'mercedarios@mercedpanama.org',
+} as const;
+
+/** Coro y Orquesta La Merced Panamá (página de Música) */
+export const choir = {
+  instagram: 'https://www.instagram.com/coromercedpanama/',
+  instagramHandle: '@coromercedpanama',
+  email: 'coromercedpanama@aol.com',
 } as const;
 
 /** Enlace de WhatsApp con un mensaje ya escrito */
@@ -98,6 +109,8 @@ export const indexable = false;
 export const links = {
   gotuuri: 'https://gotuuri.com',
   countryBrand: 'https://panama.pa/',
+  /** Formulario de Google para inscribir grupos escolares (página de Educación) */
+  schoolsForm: 'https://forms.gle/F6AtWHDiioE1u9Pe7',
 } as const;
 
 /** Documentos descargables (están en public/docs/) */

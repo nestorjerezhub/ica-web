@@ -1,0 +1,14 @@
+---
+/**
+ * Muestra un correo y, si no cabe en una línea, lo parte antes de la arroba
+ * ("coromercedpanama / @aol.com") en vez de en medio de una palabra.
+ */
+interface Props {
+  email: string;
+}
+
+const [user, domain] = Astro.props.email.split('@');
+---
+
+{user}
+<wbr />@{domain}

@@ -5,6 +5,7 @@
  */
 import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailText from '../components/EmailText.astro';
 import Icon from '../components/Icon.astro';
 import VideoModal from '../components/VideoModal.astro';
 import FactsStrip from '../components/page/FactsStrip.astro';
@@ -635,9 +636,9 @@ const churchList = churchCards.filter((church) => church.route && churchPhotos[c
             <dd>
               <a
                 href={mailtoUrl(contact.archiveEmail, c.archive.appointment.subject)}
-                class="font-semibold break-all text-[#1a5a6a]"
+                class="font-semibold text-[#1a5a6a]"
               >
-                {contact.archiveEmail}
+                <EmailText email={contact.archiveEmail} />
               </a>
             </dd>
           </div>

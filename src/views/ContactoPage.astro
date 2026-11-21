@@ -1,0 +1,386 @@
+---
+/**
+ * Contacto, en español o inglés.
+ * La usan src/pages/contacto.astro y src/pages/en/contact.astro.
+ *
+ * Los correos y teléfonos salen de src/data/site.ts y el horario de oficina,
+ * de src/data/schedule.ts: aquí solo se ordenan por área.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailText from '../components/EmailText.astro';
+import Icon from '../components/Icon.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { formatRange, officeHours } from '../data/schedule';
+import { contact, mapsUrl, places, social, ticketsUrl, whatsappUrl } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPhoto from '../assets/churches/merced/fachada-bn.webp';
+import mapPreview from '../assets/historia/mapa-casco.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+type Phone = { display: string; link: string };
+
+/** Un área del directorio: a quién escribir y cómo */
+interface Area {
+  title: string;
+  emails?: string[];
+  /** Muestra los teléfonos de la Secretaría */
+  phones?: boolean;
+  whatsapp?: Phone;
+  note?: string;
+  link?: { href: string; label: string; external?: boolean };
+}
+
+const content = {
+  es: {
+    title: 'Contacto',
+    description:
+      'Contacta a las Iglesias del Casco Antiguo de Panamá: oficinas en la Iglesia de la Merced, teléfono +507 228-7787, WhatsApp y correos por área (visitas, colegios, sacramentos y prensa).',
+    hero: {
+      crumb: 'Contacto',
+      alt: 'Fachada de la Iglesia Nuestra Señora de la Merced',
+      eyebrow: 'Oficinas · Iglesia de la Merced',
+      title: 'Hablemos',
+      intro: 'Estamos para ayudarte con tu visita, tus sacramentos o tu grupo escolar.',
+    },
+    channels: { whatsapp: 'WhatsApp', phone: 'Teléfono', email: 'Correo', instagram: 'Instagram' },
+    directory: {
+      eyebrow: 'Directorio',
+      title: '¿En qué podemos',
+      titleEm: 'ayudarte?',
+      text: 'Escribe directamente al área que corresponde a tu consulta, por correo o por WhatsApp.',
+    },
+    areas: [
+      {
+        title: 'Secretaría General',
+        emails: [contact.emailAdmin, contact.email],
+        phones: true,
+        whatsapp: contact.whatsapp,
+      },
+      {
+        title: 'Visitas guiadas',
+        emails: [contact.visits.email],
+        whatsapp: contact.visits.whatsapp,
+      },
+      {
+        title: 'Grupos escolares y Museo',
+        emails: [contact.schoolsEmail],
+        whatsapp: contact.visits.whatsapp,
+        note: 'Reserva con dos semanas de antelación',
+      },
+      {
+        title: 'Archivo Arquidiocesano',
+        emails: [contact.archiveEmail],
+        note: 'Consultas con cita previa',
+      },
+      {
+        title: 'Sacramentos',
+        note: 'Trámite presencial en la secretaría parroquial de la Merced',
+        phones: true,
+        link: { href: routePath('sacramentos', 'es'), label: 'Requisitos' },
+      },
+      { title: 'Voluntariado y Semana Santa', emails: [contact.cofradiaEmail] },
+      {
+        title: 'Información general y prensa',
+        emails: [contact.pressEmail],
+        phones: true,
+        whatsapp: contact.whatsapp,
+      },
+      { title: 'Orden de la Merced', emails: [contact.orderEmail] },
+      {
+        title: 'Entradas',
+        note: 'Compra en línea en nuestro canal oficial',
+        link: { href: ticketsUrl.es, label: 'Ir a Gotuuri', external: true },
+      },
+    ] as Area[],
+    office: {
+      eyebrow: 'Oficinas',
+      place: 'Iglesia Nuestra Señora de la Merced',
+      city: 'Casco Antiguo, Ciudad de Panamá',
+      open: 'Abrir en Google Maps',
+    },
+    map: {
+      title: 'Mapa: Iglesia Nuestra Señora de la Merced, Casco Antiguo',
+      label: 'Cargar mapa',
+      note: 'El mapa se carga desde Google Maps solo cuando lo pides.',
+    },
+  },
+
+  en: {
+    title: 'Contact',
+    description:
+      'Contact the Churches of the Casco Antiguo of Panama: offices at La Merced Church, phone +507 228-7787, WhatsApp and emails by area (visits, schools, sacraments and press).',
+    hero: {
+      crumb: 'Contact',
+      alt: 'Façade of the Church of Our Lady of Mercy (La Merced)',
+      eyebrow: 'Offices · La Merced Church',
+      title: 'Get in touch',
+      intro: 'We are here to help with your visit, your sacraments or your school group.',
+    },
+    channels: { whatsapp: 'WhatsApp', phone: 'Phone', email: 'Email', instagram: 'Instagram' },
+    directory: {
+      eyebrow: 'Directory',
+      title: 'How can we',
+      titleEm: 'help you?',
+      text: 'Write directly to the area that handles your question, by email or WhatsApp.',
+    },
+    areas: [
+      {
+        title: 'General Office',
+        emails: [contact.emailAdmin, contact.email],
+        phones: true,
+        whatsapp: contact.whatsapp,
+      },
+      {
+        title: 'Guided tours',
+        emails: [contact.visits.email],
+        whatsapp: contact.visits.whatsapp,
+      },
+      {
+        title: 'School groups and Museum',
+        emails: [contact.schoolsEmail],
+        whatsapp: contact.visits.whatsapp,
+        note: 'Book two weeks in advance',
+      },
+      {
+        title: 'Archdiocesan Archive',
+        emails: [contact.archiveEmail],
+        note: 'Research by appointment only',
+      },
+      {
+        title: 'Sacraments',
+        note: 'Applications in person at the La Merced parish office',
+        phones: true,
+        link: { href: routePath('sacramentos', 'en'), label: 'Requirements' },
+      },
+      { title: 'Volunteering and Holy Week', emails: [contact.cofradiaEmail] },
+      {
+        title: 'General information and press',
+        emails: [contact.pressEmail],
+        phones: true,
+        whatsapp: contact.whatsapp,
+      },
+      { title: 'Order of Mercy', emails: [contact.orderEmail] },
+      {
+        title: 'Tickets',
+        note: 'Buy online through our official channel',
+        link: { href: ticketsUrl.en, label: 'Go to Gotuuri', external: true },
+      },
+    ] as Area[],
+    office: {
+      eyebrow: 'Offices',
+      place: 'Church of Our Lady of Mercy',
+      city: 'Casco Antiguo, Panama City',
+      open: 'Open in Google Maps',
+    },
+    map: {
+      title: 'Map: Church of Our Lady of Mercy, Casco Antiguo',
+      label: 'Load map',
+      note: 'The map loads from Google Maps only when you ask for it.',
+    },
+  },
+} as const;
+
+const c = content[lang];
+const newTab = { target: '_blank', rel: 'noopener' };
+const phones: Phone[] = [contact.phone, ...contact.phonesExtra];
+
+/** Canales principales: WhatsApp, teléfono, correo e Instagram */
+const channels = [
+  {
+    icon: 'whatsapp',
+    color: '#1c8a43',
+    label: c.channels.whatsapp,
+    value: contact.whatsapp.display,
+    href: whatsappUrl(contact.whatsapp.link),
+    external: true,
+  },
+  {
+    icon: 'phone',
+    color: 'var(--color-crimson)',
+    label: c.channels.phone,
+    value: contact.phone.display,
+    href: `tel:${contact.phone.link}`,
+  },
+  {
+    icon: 'mail',
+    color: 'var(--color-crimson)',
+    label: c.channels.email,
+    value: contact.email,
+    href: `mailto:${contact.email}`,
+  },
+  {
+    icon: 'instagram',
+    color: '#c2410c',
+    label: c.channels.instagram,
+    value: social.instagramHandle,
+    href: social.instagram,
+    external: true,
+  },
+] as const;
+---
+
+<BaseLayout lang={lang} route="contacto" title={c.title} description={c.description}>
+  <PageHero
+    lang={lang}
+    section="nav.comunidad"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    intro={c.hero.intro}
+    image={heroPhoto}
+    alt={c.hero.alt}
+    focus="50% 35%"
+    cue={t('hero.cue')}
+    compact
+  />
+
+  <!-- Canales principales -->
+  <section class="bg-stone border-b border-gray-200">
+    <ul class="mx-auto grid max-w-7xl grid-cols-2 px-4 sm:px-8 lg:grid-cols-4">
+      {channels.map((channel, i) => (
+        <li
+          class:list={[
+            'min-w-0 border-gray-200',
+            i % 2 === 0 && 'border-r',
+            i < 2 && 'border-b lg:border-b-0',
+            i === 1 && 'lg:border-r',
+          ]}
+        >
+          <a
+            href={channel.href}
+            {...('external' in channel ? newTab : {})}
+            class="block h-full p-5 transition-colors hover:bg-white md:p-8"
+          >
+            <span style={`color: ${channel.color}`}>
+              <Icon name={channel.icon} class="mb-4 h-7 w-7" />
+            </span>
+            <span class="mb-1 block text-[10px] font-bold tracking-[.22em] text-gray-600 uppercase">
+              {channel.label}
+            </span>
+            <span
+              class:list={[
+                'block [overflow-wrap:anywhere]',
+                channel.icon === 'whatsapp' || channel.icon === 'phone'
+                  ? 'font-display text-xl font-bold md:text-2xl'
+                  : 'text-[13px] font-semibold md:text-base',
+              ]}
+            >
+              {channel.icon === 'mail' ? <EmailText email={channel.value} /> : channel.value}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 01 · Directorio por área -->
+  <section class="py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <SectionHeading
+          n="01"
+          eyebrow={c.directory.eyebrow}
+          title={c.directory.title}
+          titleEm={c.directory.titleEm}
+        />
+        <p class="max-w-md text-gray-600 lg:text-right" data-reveal="2">
+          {c.directory.text}
+        </p>
+      </div>
+      <dl
+        class="grid grid-cols-1 gap-x-10 border-t border-gray-200 md:grid-cols-2 lg:grid-cols-3"
+        data-reveal="1"
+      >
+        {c.areas.map((area) => (
+          <div class="border-b border-gray-200 py-6">
+            <dt class="font-display mb-1 text-xl font-bold">{area.title}</dt>
+            <dd class="space-y-1 text-sm leading-relaxed text-gray-600">
+              {area.note && <p>{area.note}</p>}
+              {area.emails?.map((email) => (
+                <p>
+                  <a href={`mailto:${email}`} class="font-semibold text-crimson">
+                    <EmailText email={email} />
+                  </a>
+                </p>
+              ))}
+              {area.phones && (
+                <p class="flex flex-wrap gap-x-3">
+                  {phones.map((phone) => (
+                    <a href={`tel:${phone.link}`} class="font-semibold text-navy">
+                      {phone.display}
+                    </a>
+                  ))}
+                </p>
+              )}
+              {area.whatsapp && (
+                <p>
+                  WhatsApp{' '}
+                  <a
+                    href={whatsappUrl(area.whatsapp.link)}
+                    {...newTab}
+                    class="font-semibold text-navy"
+                  >
+                    {area.whatsapp.display}
+                  </a>
+                </p>
+              )}
+              {area.link && (
+                <p>
+                  <a
+                    href={area.link.href}
+                    {...(area.link.external ? newTab : {})}
+                    class="link-arrow mt-1"
+                  >
+                    {area.link.label}
+                    <Icon name="arrow-right" />
+                  </a>
+                </p>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Oficinas y mapa -->
+  <section class="grid grid-cols-1 border-t border-gray-200 lg:grid-cols-12">
+    <div class="band-navy flex flex-col justify-center p-8 md:p-12 lg:col-span-4">
+      <p class="eyebrow eyebrow-light mb-4">{c.office.eyebrow}</p>
+      <h2 class="font-display mb-6 text-3xl leading-tight font-bold text-white md:text-4xl">
+        {c.office.place}
+      </h2>
+      <p class="mb-1 leading-relaxed text-white/70">{c.office.city}</p>
+      <p class="leading-relaxed text-white/70">
+        {officeHours.weekdays.days[lang]} · {formatRange(officeHours.weekdays, lang)}
+      </p>
+      <p class="mb-8 leading-relaxed text-white/70">
+        {officeHours.saturday.days[lang]} · {formatRange(officeHours.saturday, lang)}
+      </p>
+      <a href={mapsUrl(places.merced)} {...newTab} class="btn btn-light self-start">
+        {c.office.open}
+        <Icon name="external" />
+      </a>
+    </div>
+    <MapEmbed
+      lang={lang}
+      place={places.merced}
+      title={c.map.title}
+      label={c.map.label}
+      note={c.map.note}
+      preview={mapPreview}
+      class="min-h-[360px] md:min-h-[460px] lg:col-span-8"
+    />
+  </section>
+</BaseLayout>

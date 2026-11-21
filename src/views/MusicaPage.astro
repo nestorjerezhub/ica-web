@@ -1,0 +1,509 @@
+---
+/**
+ * Música sacra y Coro de la Merced, en español o inglés.
+ * La usan src/pages/musica.astro y src/pages/en/music.astro.
+ *
+ * Los contactos del coro están en src/data/site.ts (choir).
+ */
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailText from '../components/EmailText.astro';
+import Icon from '../components/Icon.astro';
+import VideoModal from '../components/VideoModal.astro';
+import PageHero from '../components/page/PageHero.astro';
+import SectionHeading from '../components/page/SectionHeading.astro';
+import { choir, mailtoUrl, social } from '../data/site';
+import { routePath } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+import heroPoster from '../assets/video/musica-poster.webp';
+import concertPhoto from '../assets/musica/concierto.webp';
+import choirPhoto from '../assets/home/promo-coro.webp';
+import candlesPhoto from '../assets/musica/velas.webp';
+import navePhoto from '../assets/musica/nave.webp';
+import choir1 from '../assets/musica/coro-1.webp';
+import choir2 from '../assets/musica/coro-2.webp';
+import choir3 from '../assets/musica/coro-3.webp';
+import choir4 from '../assets/musica/coro-4.webp';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+/** Color de la página y su versión clara para fondos oscuros */
+const accent = '#a3317a';
+const accentLight = '#e08ac0';
+
+/** Video "Arte y cultura" (1 minuto), con la foto de la nave mientras carga */
+const videoSrc = '/video/musica-arte-cultura.mp4';
+const videoPoster = await getImage({ src: navePhoto, width: 1280 });
+
+const content = {
+  es: {
+    title: 'Música sacra',
+    description:
+      'Conciertos, coros y música sacra en las iglesias del Casco Antiguo de Panamá. Templos que se vuelven escenario y el Coro y Orquesta La Merced Panamá.',
+    hero: {
+      crumb: 'Música',
+      eyebrow: 'Conciertos · Coros · Liturgia',
+      title: 'La música',
+      titleEm: 'eleva el espíritu',
+      intro: 'Armonías que llenan los templos e invitan a la contemplación y la paz.',
+      agenda: 'Ver agenda',
+      cue: 'Escucha',
+    },
+    manifesto: {
+      eyebrow: 'Música sacra',
+      before:
+        'Exhibiciones y conciertos abren las puertas a la comunidad, transformando cada iglesia en un escenario donde ',
+      em: 'la tradición se encuentra con lo contemporáneo',
+      after: '.',
+    },
+    stages: [
+      {
+        alt: 'Concierto en una iglesia iluminada en tonos azules y rojos',
+        eyebrow: 'Conciertos',
+        title: 'Templos que se vuelven escenario',
+        text: 'La acústica y la belleza de los retablos acompañan conciertos abiertos a la comunidad.',
+      },
+      {
+        alt: 'Coro interpretando música sacra',
+        eyebrow: 'Coros',
+        title: 'Voces que llenan la nave',
+      },
+      {
+        alt: 'Director y músicos durante un concierto a la luz de las velas',
+        eyebrow: 'Cámara y orquesta',
+        title: 'A la luz de las velas',
+      },
+    ],
+    year: {
+      eyebrow: 'Todo el año',
+      title: 'De la misa',
+      titleEm: 'a la procesión',
+      items: [
+        {
+          title: 'En la liturgia',
+          text: 'El canto acompaña las celebraciones de cada semana en los templos del Casco Antiguo.',
+        },
+        {
+          title: 'En concierto',
+          text: 'Coros, música de cámara y repertorio sacro abren las iglesias a nuevos públicos.',
+        },
+        {
+          title: 'En la calle',
+          text: 'Durante la Semana Santa, los tambores y las bandas marcan el paso de las procesiones.',
+        },
+      ],
+      video: {
+        label: 'Ver video: arte, música y cultura en las iglesias del Casco Antiguo',
+        meta: 'Ver video · 1 min',
+        title: 'Arte y cultura en el Casco Antiguo',
+      },
+    },
+    choir: {
+      eyebrow: 'Coro de la Merced',
+      title: 'Coro y Orquesta',
+      titleEm: 'La Merced Panamá',
+      text: 'Conciertos de música sacra y ópera en los templos del Casco Antiguo. Consulta su agenda en Instagram: las reservas son gratuitas por mensaje directo o por WhatsApp desde su perfil.',
+      labels: { instagram: 'Instagram', email: 'Correo', seat: 'Sede', bookings: 'Reservas' },
+      seat: 'Convento San Felipe Neri, calle 4.ª oeste, Casco Antiguo',
+      bookings: 'Gratuitas, por mensaje directo o WhatsApp',
+      photos: [
+        'Coro con túnicas magenta cantando en una iglesia del Casco Antiguo',
+        'Director de orquesta durante un concierto a la luz de las velas',
+        'Retablo iluminado en tonos azules y rojos durante un concierto',
+        'Sacerdote cantando durante un concierto de música sacra',
+      ],
+      follow: 'Seguir al coro en Instagram',
+      emailSubject: 'Consulta sobre el Coro y Orquesta La Merced Panamá',
+    },
+    closing: {
+      title: 'No te pierdas',
+      titleEm: 'el próximo concierto',
+      text: 'Anunciamos conciertos y celebraciones especiales en nuestro Instagram. Para propuestas de conciertos en los templos, escríbenos.',
+      instagram: 'Seguir en Instagram',
+      contact: 'Contacto',
+    },
+  },
+
+  en: {
+    title: 'Sacred music',
+    description:
+      'Concerts, choirs and sacred music in the churches of the Casco Antiguo of Panama. Churches that become concert halls, and the La Merced Panamá Choir and Orchestra.',
+    hero: {
+      crumb: 'Music',
+      eyebrow: 'Concerts · Choirs · Liturgy',
+      title: 'Music',
+      titleEm: 'lifts the spirit',
+      intro: 'Harmonies that fill the churches and invite contemplation and peace.',
+      agenda: 'See the calendar',
+      cue: 'Listen',
+    },
+    manifesto: {
+      eyebrow: 'Sacred music',
+      before:
+        'Exhibitions and concerts open the doors to the community, turning each church into a stage where ',
+      em: 'tradition meets the contemporary',
+      after: '.',
+    },
+    stages: [
+      {
+        alt: 'Concert in a church lit in shades of blue and red',
+        eyebrow: 'Concerts',
+        title: 'Churches that become a stage',
+        text: 'The acoustics and the beauty of the altarpieces accompany concerts open to the community.',
+      },
+      {
+        alt: 'Choir performing sacred music',
+        eyebrow: 'Choirs',
+        title: 'Voices that fill the nave',
+      },
+      {
+        alt: 'Conductor and musicians during a candlelit concert',
+        eyebrow: 'Chamber and orchestra',
+        title: 'By candlelight',
+      },
+    ],
+    year: {
+      eyebrow: 'All year round',
+      title: 'From Mass',
+      titleEm: 'to procession',
+      items: [
+        {
+          title: 'In the liturgy',
+          text: 'Singing accompanies the weekly celebrations in the churches of the Casco Antiguo.',
+        },
+        {
+          title: 'In concert',
+          text: 'Choirs, chamber music and sacred repertoire open the churches to new audiences.',
+        },
+        {
+          title: 'In the streets',
+          text: 'During Holy Week, drums and bands set the pace of the processions.',
+        },
+      ],
+      video: {
+        label: 'Watch video: art, music and culture in the churches of the Casco Antiguo',
+        meta: 'Watch video · 1 min',
+        title: 'Art and culture in the Casco Antiguo',
+      },
+    },
+    choir: {
+      eyebrow: 'La Merced Choir',
+      title: 'La Merced Panamá',
+      titleEm: 'Choir and Orchestra',
+      text: 'Sacred music and opera concerts in the churches of the Casco Antiguo. Check their schedule on Instagram: bookings are free by direct message or by WhatsApp from their profile.',
+      labels: { instagram: 'Instagram', email: 'Email', seat: 'Home', bookings: 'Bookings' },
+      seat: 'San Felipe Neri Convent, Calle 4.ª Oeste, Casco Antiguo',
+      bookings: 'Free, by direct message or WhatsApp',
+      photos: [
+        'Choir in magenta robes singing in a church of the Casco Antiguo',
+        'Conductor during a candlelit concert',
+        'Altarpiece lit in shades of blue and red during a concert',
+        'Priest singing during a sacred music concert',
+      ],
+      follow: 'Follow the choir on Instagram',
+      emailSubject: 'Question about the La Merced Panamá Choir and Orchestra',
+    },
+    closing: {
+      title: 'Don’t miss',
+      titleEm: 'the next concert',
+      text: 'We announce concerts and special celebrations on our Instagram. To propose a concert in the churches, write to us.',
+      instagram: 'Follow on Instagram',
+      contact: 'Contact',
+    },
+  },
+} as const;
+
+const c = content[lang];
+const choirPhotos = [choir1, choir2, choir3, choir4];
+const [concert, voices, candles] = c.stages;
+---
+
+<BaseLayout lang={lang} route="musica" title={c.title} description={c.description} accent={accent}>
+  <PageHero
+    lang={lang}
+    section="nav.comunidad"
+    crumb={c.hero.crumb}
+    eyebrow={c.hero.eyebrow}
+    title={c.hero.title}
+    titleEm={c.hero.titleEm}
+    intro={c.hero.intro}
+    image={heroPoster}
+    alt=""
+    video="/video/musica.mp4"
+    cue={c.hero.cue}
+  >
+    <Fragment slot="actions">
+      <a href={routePath('agenda', lang)} class="btn btn-primary">
+        {c.hero.agenda}
+        <Icon name="arrow-right" />
+      </a>
+      <button
+        type="button"
+        class="btn btn-ghost"
+        data-video={videoSrc}
+        data-video-poster={videoPoster.src}
+      >
+        <Icon name="play" />
+        {t('video.watch')}
+      </button>
+    </Fragment>
+  </PageHero>
+
+  <!-- 01 · Música sacra -->
+  <section class="py-24 md:py-32">
+    <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
+      <p class="sec-num mb-8 justify-center" data-n="01" data-reveal>
+        {c.manifesto.eyebrow}
+      </p>
+      <p class="pull text-navy" data-reveal="1">
+        {c.manifesto.before}
+        <em style={`color: ${accent}`}>{c.manifesto.em}</em>
+        {c.manifesto.after}
+      </p>
+    </div>
+  </section>
+
+  <!-- Tres escenarios -->
+  <section class="pb-20 md:pb-28">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-5 px-5 sm:px-8 md:grid-cols-12">
+      {concert && (
+        <figure
+          class="group relative flex min-h-[380px] items-end overflow-hidden text-white md:col-span-7 md:min-h-[560px]"
+          data-reveal
+        >
+          <div class="card-media absolute inset-0">
+            <Image
+              src={concertPhoto}
+              alt={concert.alt}
+              widths={[640, 960, 1200]}
+              sizes="(min-width: 768px) 58vw, 100vw"
+            />
+          </div>
+          <div class="absolute inset-0 bg-linear-to-t from-black/90 to-transparent to-60%"></div>
+          <figcaption class="relative p-7 md:p-10">
+            <p class="eyebrow eyebrow-light mb-3">{concert.eyebrow}</p>
+            <p class="font-display mb-3 text-3xl leading-none font-bold md:text-5xl">
+              {concert.title}
+            </p>
+            {'text' in concert && <p class="max-w-md text-white/75">{concert.text}</p>}
+          </figcaption>
+        </figure>
+      )}
+      <div class="grid grid-rows-2 gap-5 md:col-span-5">
+        {[
+          { stage: voices, photo: choirPhoto },
+          { stage: candles, photo: candlesPhoto },
+        ].map(
+          ({ stage, photo }, i) =>
+            stage && (
+              <figure
+                class="group relative flex min-h-[260px] items-end overflow-hidden text-white"
+                data-reveal={String(i + 1)}
+              >
+                <div class="card-media absolute inset-0">
+                  <Image
+                    src={photo}
+                    alt={stage.alt}
+                    widths={[480, 800, 1200]}
+                    sizes="(min-width: 768px) 42vw, 100vw"
+                  />
+                </div>
+                <div class="absolute inset-0 bg-linear-to-t from-black/90 to-transparent to-65%"></div>
+                <figcaption class="relative p-7">
+                  <p class="eyebrow eyebrow-light mb-2">{stage.eyebrow}</p>
+                  <p class="font-display text-3xl leading-none font-bold">{stage.title}</p>
+                </figcaption>
+              </figure>
+            ),
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Todo el año: liturgia, concierto y calle -->
+  <section class="band-dark vignette py-20 md:py-28" style={`--accent: ${accentLight}`}>
+    <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
+      <div>
+        <p class="eyebrow mb-5" data-reveal>
+          {c.year.eyebrow}
+        </p>
+        <h2 class="sec-title mb-10 text-white" data-reveal="1">
+          {c.year.title} <em class="text-white/60!">{c.year.titleEm}</em>
+        </h2>
+        <ol class="space-y-8">
+          {c.year.items.map((item, i) => (
+            <li class="flex gap-5" data-reveal={String(i + 1)}>
+              <span
+                class="font-display w-12 shrink-0 text-4xl leading-none font-bold"
+                style={`color: ${accentLight}`}
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h3 class="font-display mb-1.5 text-2xl font-bold">{item.title}</h3>
+                <p class="leading-relaxed text-white/70">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <button
+        type="button"
+        class="group relative block aspect-[4/5] w-full overflow-hidden text-left sm:aspect-[4/3] lg:aspect-[4/5]"
+        data-video={videoSrc}
+        data-video-poster={videoPoster.src}
+        aria-label={c.year.video.label}
+        data-reveal="1"
+      >
+        <Image
+          src={navePhoto}
+          alt=""
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1024px) 45vw, 100vw"
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+        />
+        <span class="absolute inset-0 bg-black/35 transition-colors group-hover:bg-black/20"></span>
+        <span class="absolute inset-0 flex items-center justify-center">
+          <span class="play-btn">
+            <Icon name="play" class="ml-1 h-7 w-7" />
+          </span>
+        </span>
+        <span class="absolute right-5 bottom-5 left-5 text-white">
+          <span class="mb-1 block text-[10.5px] font-semibold tracking-[.25em] text-white/75 uppercase">
+            {c.year.video.meta}
+          </span>
+          <span class="font-display text-2xl font-bold">{c.year.video.title}</span>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 02 · Coro de la Merced -->
+  <section id="coro-merced" class="border-b border-gray-200 py-20 md:py-28">
+    <div class="mx-auto max-w-7xl px-5 sm:px-8">
+      <div class="mb-12 grid grid-cols-1 items-end gap-10 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-7">
+          <SectionHeading
+            n="02"
+            eyebrow={c.choir.eyebrow}
+            title={c.choir.title}
+            titleEm={c.choir.titleEm}
+            class="mb-6"
+          />
+          <p class="max-w-xl leading-relaxed text-gray-700" data-reveal="2">
+            {c.choir.text}
+          </p>
+        </div>
+        <dl
+          class="grid grid-cols-1 gap-px border border-gray-200 bg-gray-200 text-sm sm:grid-cols-2 lg:col-span-5"
+          data-reveal="2"
+        >
+          <div class="bg-white p-5">
+            <dt class="choir-label">{c.choir.labels.instagram}</dt>
+            <dd>
+              <a
+                href={choir.instagram}
+                target="_blank"
+                rel="noopener"
+                class="font-semibold text-(--accent)"
+              >
+                {choir.instagramHandle}
+              </a>
+            </dd>
+          </div>
+          <div class="bg-white p-5">
+            <dt class="choir-label">{c.choir.labels.email}</dt>
+            <dd>
+              <a
+                href={mailtoUrl(choir.email, c.choir.emailSubject)}
+                class="font-semibold text-(--accent)"
+              >
+                <EmailText email={choir.email} />
+              </a>
+            </dd>
+          </div>
+          <div class="bg-white p-5">
+            <dt class="choir-label">{c.choir.labels.seat}</dt>
+            <dd class="leading-relaxed text-gray-700">{c.choir.seat}</dd>
+          </div>
+          <div class="bg-white p-5">
+            <dt class="choir-label">{c.choir.labels.bookings}</dt>
+            <dd class="leading-relaxed text-gray-700">{c.choir.bookings}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Fotos del coro: carrusel en móvil, cuatro columnas en pantallas anchas -->
+      <ul
+        class="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 sm:mx-0 sm:px-0 md:grid md:grid-cols-4 md:overflow-visible"
+        data-reveal
+      >
+        {choirPhotos.map((photo, i) => (
+          <li class="w-[70%] min-w-[220px] shrink-0 snap-start md:w-auto md:min-w-0">
+            <a
+              href={choir.instagram}
+              target="_blank"
+              rel="noopener"
+              class="group block aspect-square overflow-hidden"
+            >
+              <Image
+                src={photo}
+                alt={c.choir.photos[i] ?? ''}
+                widths={[320, 640]}
+                sizes="(min-width: 768px) 25vw, 70vw"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10" data-reveal>
+        <a href={choir.instagram} target="_blank" rel="noopener" class="btn btn-primary">
+          <Icon name="instagram" />
+          {c.choir.follow}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="py-20 md:py-24">
+    <div class="mx-auto max-w-5xl px-5 text-center sm:px-8">
+      <h2 class="sec-title mb-6" data-reveal>
+        {c.closing.title} <em>{c.closing.titleEm}</em>
+      </h2>
+      <p class="mx-auto mb-9 max-w-xl leading-relaxed text-gray-600" data-reveal="1">
+        {c.closing.text}
+      </p>
+      <div class="flex flex-wrap justify-center gap-3" data-reveal="2">
+        <a href={social.instagram} target="_blank" rel="noopener" class="btn btn-primary">
+          {c.closing.instagram}
+        </a>
+        <a href={routePath('contacto', lang)} class="btn btn-outline">
+          {c.closing.contact}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <VideoModal lang={lang} />
+</BaseLayout>
+
+<style>
+  .choir-label {
+    margin-bottom: 0.375rem;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #6b7280;
+  }
+</style>

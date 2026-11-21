@@ -6,6 +6,7 @@
  */
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailText from '../components/EmailText.astro';
 import Icon from '../components/Icon.astro';
 import ClosingBand from '../components/page/ClosingBand.astro';
 import FactsStrip from '../components/page/FactsStrip.astro';
@@ -392,9 +393,9 @@ const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
           {c.education.contactBefore}
           <a
             href={mailtoUrl(contact.schoolsEmail, c.education.subject)}
-            class="font-semibold break-all text-merced"
+            class="font-semibold text-merced"
           >
-            {contact.schoolsEmail}
+            <EmailText email={contact.schoolsEmail} />
           </a>
           {c.education.contactAfter}
         </p>
