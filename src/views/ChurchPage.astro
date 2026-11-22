@@ -7,6 +7,7 @@
  * esta misma plantilla; las secciones opcionales (galería, Arco Chato) solo
  * aparecen si el archivo de la iglesia las tiene.
  */
+import { getImage } from 'astro:assets';
 import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ChurchCta from '../components/church/ChurchCta.astro';
@@ -20,6 +21,8 @@ import SplitSection from '../components/page/SplitSection.astro';
 import Timeline from '../components/page/Timeline.astro';
 import { churchCards } from '../data/churches';
 import { formatPrice } from '../data/prices';
+import { visitHours } from '../data/schedule';
+import { placeSchema } from '../data/schema';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
 import { useTranslations } from '../i18n/utils';
@@ -52,6 +55,18 @@ const next = churchCards[(index + 1) % churchCards.length]!;
 // Numeración de secciones: 01, 02, 03…
 let sectionCount = 0;
 const nextNumber = () => String(++sectionCount).padStart(2, '0');
+
+// Datos para Google: la iglesia, su foto principal y su horario de visita (si lo hay)
+const schemaImage = await getImage({ src: data.hero.photo.src, width: 1200 });
+const schema = placeSchema({
+  site: Astro.site ?? new URL('https://iglesiascascoantiguo.org'),
+  type: 'Church',
+  name: church.name[lang],
+  url: routePath(church.route, lang),
+  description: L(data.seo.description),
+  image: schemaImage.src,
+  hours: id === 'catedral' ? [visitHours.catedral] : undefined,
+});
 ---
 
 <BaseLayout
@@ -60,6 +75,7 @@ const nextNumber = () => String(++sectionCount).padStart(2, '0');
   title={L(data.seo.title)}
   description={L(data.seo.description)}
   accent={church.color}
+  schema={schema}
 >
   <ChurchHero
     lang={lang}

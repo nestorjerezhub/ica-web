@@ -4,7 +4,7 @@
  * en español o inglés. La usan src/pages/museo-merced.astro y
  * src/pages/en/merced-museum.astro.
  */
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EmailText from '../components/EmailText.astro';
 import Icon from '../components/Icon.astro';
@@ -15,6 +15,7 @@ import MobileCta from '../components/page/MobileCta.astro';
 import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
 import { formatPrice } from '../data/prices';
+import { placeSchema } from '../data/schema';
 import { contact, mailtoUrl, ticketsUrl } from '../data/site';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
@@ -241,6 +242,17 @@ const content = {
 
 const c = content[lang];
 
+// Datos para Google: el museo y su foto principal
+const schemaImage = await getImage({ src: heroPoster, width: 1200 });
+const schema = placeSchema({
+  site: Astro.site ?? new URL('https://iglesiascascoantiguo.org'),
+  type: 'Museum',
+  name: c.title,
+  url: routePath('museoMerced', lang),
+  description: c.description,
+  image: schemaImage.src,
+});
+
 const galleryImages = [
   virgenPiedra,
   virgenMerced,
@@ -261,6 +273,7 @@ const romanNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   title={c.title}
   description={c.description}
   accent="#8a1525"
+  schema={schema}
 >
   <PageHero
     lang={lang}

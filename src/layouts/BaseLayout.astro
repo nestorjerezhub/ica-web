@@ -15,6 +15,13 @@ import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '../styles/global.css';
 
+// Fuentes que se usan apenas se abre cualquier página (alfabeto latino, que
+// incluye tildes y eñe). Se piden de entrada para que el texto no se
+// reacomode cuando llegan (los demás archivos se descargan solo si hacen falta).
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import cormorantLatin from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import cormorantLatinItalic from '@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-italic.woff2?url';
+
 import SiteFooter from '../components/SiteFooter.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import { indexable } from '../data/site';
@@ -35,6 +42,13 @@ interface Props {
   imageAlt?: string;
   /** Color de acento de la página (por ejemplo, el color de cada iglesia) */
   accent?: string;
+  /**
+   * Página de error 404: no se indexa, no tiene dirección canónica ni
+   * versiones en otros idiomas, y no cambia de idioma sola.
+   */
+  notFound?: boolean;
+  /** Datos estructurados de schema.org (JSON-LD) para Google */
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -45,12 +59,14 @@ const {
   image = '/og-default.jpg',
   imageAlt,
   accent = 'var(--color-crimson)',
+  notFound = false,
+  schema,
 } = Astro.props;
 
 const t = useTranslations(lang);
 const siteName = t('site.name');
 const fullTitle =
-  route === 'home' ? `${siteName} · ${t('footer.country')}` : `${title} · ${siteName}`;
+  route === 'home' && !notFound ? `${siteName} · ${t('footer.country')}` : `${title} · ${siteName}`;
 
 // Direcciones completas (Google y redes necesitan el dominio)
 const site = Astro.site ?? new URL('https://iglesiascascoantiguo.org');
@@ -64,8 +80,11 @@ const otherLocales = (Object.keys(languages) as Lang[])
   .filter((code) => code !== lang)
   .map((code) => locales[code]);
 
-// Datos para el cambio automático de idioma
-const langRedirect = { pageLang: lang, enPath: routes[route].en };
+// Datos para el cambio automático de idioma (la página 404 no cambia sola)
+const langRedirect = { pageLang: notFound ? 'none' : lang, enPath: routes[route].en };
+
+// Datos estructurados, uno o varios bloques
+const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 ---
 
 <!doctype html>
@@ -116,16 +135,25 @@ const langRedirect = { pageLang: lang, enPath: routes[route].en };
       document.documentElement.classList.add('js');
     </script>
 
+    {[interLatin, cormorantLatin, cormorantLatinItalic].map((font) => (
+      <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    ))}
+
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {!indexable && <meta name="robots" content="noindex, nofollow" />}
+    {(!indexable || notFound) && <meta name="robots" content="noindex, nofollow" />}
 
-    <!-- Versiones de la página en cada idioma -->
-    {alternates.map((alt) => (
-      <link rel="alternate" hreflang={alt.lang} href={alt.href} />
-    ))}
-    <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+    {/* Dirección canónica y versiones de la página en cada idioma (no en la 404) */}
+    {!notFound && (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((alt) => (
+          <link rel="alternate" hreflang={alt.lang} href={alt.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={alternates[0]?.href} />
+      </>
+    )}
+    <link rel="sitemap" href="/sitemap.xml" />
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -151,6 +179,11 @@ const langRedirect = { pageLang: lang, enPath: routes[route].en };
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageUrl} />
+
+    <!-- Datos estructurados (schema.org) -->
+    {schemas.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
   </head>
   <body style={`--accent: ${accent}`}>
     <SiteHeader lang={lang} route={route} />

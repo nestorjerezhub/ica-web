@@ -1,0 +1,6 @@
+# Reglas de redirección de Netlify (https://docs.netlify.com/routing/redirects/).
+# Solo se aplican cuando la dirección pedida no existe en el sitio.
+
+# Direcciones en inglés que no existen: página 404 en inglés.
+# (Las demás muestran /404.html, en español, sin necesidad de regla.)
+/en/*  /en/404/  404

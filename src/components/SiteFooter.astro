@@ -196,9 +196,19 @@ const socialButton =
 
       <!-- Línea final -->
       <div class="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 text-center text-xs text-white/50 md:flex-row md:text-left">
-        <p>
-          © {year} {t('site.name')} · {t('footer.country')}. {t('footer.rights')}
-        </p>
+        <div class="flex flex-col items-center gap-2 md:flex-row md:gap-5">
+          <p>
+            © {year} {t('site.name')} · {t('footer.country')}. {t('footer.rights')}
+          </p>
+          <nav aria-label={t('footer.legalNav')} class="flex gap-4">
+            <a href={routePath('privacidad', lang)} class="transition-colors hover:text-white">
+              {t('footer.privacy')}
+            </a>
+            <a href={routePath('avisoLegal', lang)} class="transition-colors hover:text-white">
+              {t('footer.legal')}
+            </a>
+          </nav>
+        </div>
         <p class="flex items-center gap-1.5">
           {t('footer.managedBy')}{' '}
           <a

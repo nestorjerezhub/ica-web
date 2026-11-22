@@ -35,6 +35,10 @@ export const routes = {
   conservacion: { es: '/conservacion/', en: '/en/conservation/' },
   educacion: { es: '/educacion/', en: '/en/education/' },
   contacto: { es: '/contacto/', en: '/en/contact/' },
+
+  // Textos legales (enlazados desde el footer)
+  privacidad: { es: '/privacidad/', en: '/en/privacy/' },
+  avisoLegal: { es: '/aviso-legal/', en: '/en/legal-notice/' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 export type RouteKey = keyof typeof routes;

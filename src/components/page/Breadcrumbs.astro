@@ -2,7 +2,11 @@
 /**
  * Ruta de navegación de la portada de cada página: Inicio — Sección — Página.
  * El último elemento es la página actual (sin enlace).
+ *
+ * También la describe para Google (schema.org BreadcrumbList), con los
+ * elementos que tienen página: Inicio y la página actual.
  */
+import { breadcrumbSchema } from '../../data/schema';
 import type { Lang } from '../../i18n/ui';
 import { useTranslations } from '../../i18n/utils';
 
@@ -14,6 +18,17 @@ interface Props {
 
 const { lang, items, class: className } = Astro.props;
 const t = useTranslations(lang);
+
+const site = Astro.site ?? new URL('https://iglesiascascoantiguo.org');
+const schema = breadcrumbSchema(
+  site,
+  items
+    .map((item, i) => ({
+      name: item.label,
+      href: i === items.length - 1 ? Astro.url.pathname : item.href,
+    }))
+    .filter((item) => item.href),
+);
 ---
 
 <nav class:list={['crumbs', className]} aria-label={t('a11y.breadcrumb')}>
@@ -32,3 +47,4 @@ const t = useTranslations(lang);
     </>
   ))}
 </nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

@@ -88,6 +88,9 @@ const es = {
   'footer.rights': 'Todos los derechos reservados.',
   'footer.managedBy': 'Gestión digital y comercialización',
   'footer.countryBrand': 'Panamá, Anfitrión del mundo',
+  'footer.privacy': 'Privacidad',
+  'footer.legal': 'Aviso legal',
+  'footer.legalNav': 'Textos legales',
 
   // Páginas internas
   'crumbs.home': 'Inicio',
@@ -187,6 +190,9 @@ const en: Record<UIKey, string> = {
   'footer.rights': 'All rights reserved.',
   'footer.managedBy': 'Digital management and sales by',
   'footer.countryBrand': 'Panama, Host to the world',
+  'footer.privacy': 'Privacy',
+  'footer.legal': 'Legal notice',
+  'footer.legalNav': 'Legal information',
 
   // Inner pages
   'crumbs.home': 'Home',

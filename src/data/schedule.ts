@@ -13,9 +13,24 @@ import type { Lang } from '../i18n/ui';
 
 type Localized = Record<Lang, string>;
 
-/** Un horario de apertura: días y horas de apertura y cierre */
+/** Días de la semana en inglés, como los pide schema.org para Google */
+export type DayOfWeek =
+  'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+
+const everyDay: DayOfWeek[] = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday',
+];
+
+/** Un horario de apertura: días (texto y lista) y horas de apertura y cierre */
 export interface OpeningHours {
   days: Localized;
+  dayOfWeek: DayOfWeek[];
   opens: string;
   closes: string;
 }
@@ -53,16 +68,23 @@ export const massTimes: MassSchedule[] = [
 /** Horarios de visita */
 export const visitHours = {
   /** Mirador de la torre de San Francisco de Asís */
-  mirador: { days: { es: 'Todos los días', en: 'Every day' }, opens: '09:00', closes: '18:00' },
+  mirador: {
+    days: { es: 'Todos los días', en: 'Every day' },
+    dayOfWeek: everyDay,
+    opens: '09:00',
+    closes: '18:00',
+  },
   /** Catedral Basílica y exposición Nova Civitas */
   catedral: {
     days: { es: 'Lunes a domingo', en: 'Monday to Sunday' },
+    dayOfWeek: everyDay,
     opens: '07:00',
     closes: '19:00',
   },
   /** Archivo Histórico Arquidiocesano (con cita previa) */
   archive: {
     days: { es: 'Martes a jueves', en: 'Tuesday to Thursday' },
+    dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday'],
     opens: '09:00',
     closes: '17:00',
   },
@@ -72,10 +94,16 @@ export const visitHours = {
 export const officeHours = {
   weekdays: {
     days: { es: 'Lunes a viernes', en: 'Monday to Friday' },
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
     opens: '08:00',
     closes: '15:00',
   },
-  saturday: { days: { es: 'Sábado', en: 'Saturday' }, opens: '08:00', closes: '12:00' },
+  saturday: {
+    days: { es: 'Sábado', en: 'Saturday' },
+    dayOfWeek: ['Saturday'],
+    opens: '08:00',
+    closes: '12:00',
+  },
 } satisfies Record<string, OpeningHours>;
 
 /** Hora de salida de las procesiones de la agenda */

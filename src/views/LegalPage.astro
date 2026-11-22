@@ -1,0 +1,692 @@
+---
+/**
+ * Textos legales: Política de privacidad y Aviso legal, en español o inglés.
+ * La usan src/pages/privacidad.astro, src/pages/aviso-legal.astro y sus
+ * versiones en inglés (/en/privacy/ y /en/legal-notice/).
+ *
+ * Marco: Ley 81 de 26 de marzo de 2019 sobre Protección de Datos Personales
+ * de Panamá y su reglamento. Los datos del responsable están en
+ * src/data/legal.ts; los pendientes se ven resaltados hasta confirmarlos.
+ *
+ * Si el sitio empieza a usar algo nuevo que trate datos (estadísticas,
+ * formularios, cookies), hay que describirlo en la sección "datos" o
+ * "terceros" de la política y actualizar la fecha en legal.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import RichText, { type RichPart } from '../components/RichText.astro';
+import Breadcrumbs from '../components/page/Breadcrumbs.astro';
+import { legal } from '../data/legal';
+import { contact, social, ticketsUrl } from '../data/site';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+import { useTranslations } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  page: 'privacidad' | 'avisoLegal';
+}
+
+const { lang, page } = Astro.props;
+const t = useTranslations(lang);
+
+/** Bloque de una sección: un párrafo o una lista */
+type Block = { p: RichPart[] } | { list: RichPart[][] };
+interface Section {
+  id: string;
+  title: string;
+  blocks: Block[];
+}
+interface LegalText {
+  title: string;
+  description: string;
+  intro: RichPart[];
+  sections: Section[];
+}
+
+// Partes que se repiten en los textos
+const domain = (Astro.site ?? new URL('https://iglesiascascoantiguo.org')).host;
+const owner = legal.owner;
+const address = legal.address;
+const privacyEmail: RichPart = { text: legal.privacyEmail, href: `mailto:${legal.privacyEmail}` };
+const generalEmail: RichPart = { text: contact.email, href: `mailto:${contact.email}` };
+const phone: RichPart = { text: contact.phone.display, href: `tel:${contact.phone.link}` };
+const instagram: RichPart = {
+  text: social.instagramHandle,
+  href: social.instagram,
+  external: true,
+};
+const antai: RichPart = { text: 'ANTAI', href: 'https://www.antai.gob.pa/', external: true };
+const gotuuri: RichPart = { text: 'Gotuuri', href: ticketsUrl[lang], external: true };
+
+const texts: Record<'privacidad' | 'avisoLegal', Record<Lang, LegalText>> = {
+  privacidad: {
+    es: {
+      title: 'Política de privacidad',
+      description:
+        'Qué datos personales se tratan en el sitio de las Iglesias del Casco Antiguo, para qué se usan y cómo ejercer tus derechos según la Ley 81 de 2019 de Panamá.',
+      intro: [
+        `Esta política explica qué datos personales se tratan cuando visitas ${domain}, para qué se usan y cómo puedes ejercer tus derechos, de acuerdo con la Ley 81 de 26 de marzo de 2019 sobre Protección de Datos Personales de la República de Panamá y su reglamento.`,
+      ],
+      sections: [
+        {
+          id: 'responsable',
+          title: 'Responsable del tratamiento',
+          blocks: [
+            {
+              p: [
+                'El responsable de los datos personales que se tratan en este sitio es ',
+                owner,
+                '.',
+              ],
+            },
+            {
+              list: [
+                ['Dirección: ', address],
+                ['Correo para temas de privacidad: ', privacyEmail],
+                ['Teléfono: ', phone],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'datos',
+          title: 'Qué datos tratamos',
+          blocks: [
+            {
+              p: [
+                'Este sitio es informativo: no tiene formularios propios, no pide registrarse y ',
+                { strong: 'no usa cookies' },
+                '.',
+              ],
+            },
+            {
+              list: [
+                [
+                  { strong: 'Preferencia de idioma. ' },
+                  'Si eliges español o inglés en el selector, tu navegador guarda esa elección (almacenamiento local) para mostrarte el sitio en ese idioma la próxima vez. No se envía a ningún servidor y puedes borrarla desde la configuración de tu navegador.',
+                ],
+                [
+                  { strong: 'Mensajes que nos envías. ' },
+                  'Si nos escribes por correo, WhatsApp o redes sociales, tratamos tu nombre, tus datos de contacto y el contenido del mensaje para responderte.',
+                ],
+                [
+                  { strong: 'Registros técnicos. ' },
+                  'El servicio de alojamiento del sitio registra datos como la dirección IP, la fecha y la página visitada, por seguridad y para que el sitio funcione.',
+                ],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'terceros',
+          title: 'Servicios de terceros',
+          blocks: [
+            {
+              p: [
+                'Algunos enlaces y funciones te llevan a servicios de otras empresas, que tratan tus datos según sus propias políticas de privacidad:',
+              ],
+            },
+            {
+              list: [
+                [gotuuri, ': la compra de entradas se hace en su plataforma.'],
+                [
+                  { strong: 'Google Maps' },
+                  ': el mapa de la página de Contacto solo se carga si pulsas “Cargar mapa”. Desde ese momento Google puede recibir tu dirección IP y usar cookies.',
+                ],
+                [{ strong: 'Formularios de Google' }, ': para inscribir grupos escolares.'],
+                [
+                  { strong: 'WhatsApp e Instagram' },
+                  ': si nos escribes o nos sigues por esos medios.',
+                ],
+              ],
+            },
+            {
+              p: [
+                'Las fuentes tipográficas, las fotos y los videos se sirven desde este mismo sitio, sin conectar con otros servidores.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'finalidad',
+          title: 'Para qué usamos tus datos',
+          blocks: [
+            {
+              p: [
+                'Usamos los datos que nos envías solo para responder tu consulta y gestionar lo que nos pidas: visitas guiadas, grupos escolares, sacramentos, voluntariado o información general. La base legal es tu consentimiento, que das al escribirnos, y puedes retirarlo en cualquier momento.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'conservacion',
+          title: 'Cuánto tiempo los conservamos',
+          blocks: [
+            {
+              p: [
+                'Conservamos tus mensajes el tiempo necesario para atender tu consulta y para cumplir las obligaciones legales que correspondan.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'cesion',
+          title: 'Con quién los compartimos',
+          blocks: [
+            {
+              p: [
+                'No vendemos ni cedemos tus datos. Solo los compartimos cuando una ley lo exige o cuando hace falta para atender tu solicitud (por ejemplo, con la iglesia o el área que corresponde a tu consulta).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'derechos',
+          title: 'Tus derechos',
+          blocks: [
+            {
+              p: [
+                'De acuerdo con la Ley 81 de 2019, puedes pedir el ',
+                { strong: 'acceso' },
+                ', la ',
+                { strong: 'rectificación' },
+                ', la ',
+                { strong: 'cancelación' },
+                ' o la ',
+                { strong: 'portabilidad' },
+                ' de tus datos, y ',
+                { strong: 'oponerte' },
+                ' a su tratamiento. Para hacerlo, escríbenos a ',
+                privacyEmail,
+                ' indicando qué derecho quieres ejercer y adjunta una copia de tu documento de identidad.',
+              ],
+            },
+            {
+              p: [
+                'Si consideras que no atendimos bien tu solicitud, puedes acudir a la Autoridad Nacional de Transparencia y Acceso a la Información (',
+                antai,
+                '), autoridad de protección de datos personales en Panamá.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'seguridad',
+          title: 'Seguridad',
+          blocks: [
+            {
+              p: [
+                'El sitio usa una conexión cifrada (HTTPS) y aplicamos medidas razonables para proteger los datos que recibimos.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'cambios',
+          title: 'Cambios en esta política',
+          blocks: [
+            {
+              p: [
+                'Podemos actualizar esta política. La fecha de la última revisión aparece al inicio de la página.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    en: {
+      title: 'Privacy policy',
+      description:
+        'What personal data the Churches of the Casco Antiguo website processes, what it is used for and how to exercise your rights under Panama’s Law 81 of 2019.',
+      intro: [
+        `This policy explains what personal data is processed when you visit ${domain}, what it is used for and how you can exercise your rights, in accordance with Law 81 of March 26, 2019 on Personal Data Protection of the Republic of Panama and its regulations.`,
+      ],
+      sections: [
+        {
+          id: 'responsable',
+          title: 'Data controller',
+          blocks: [
+            {
+              p: ['The controller of the personal data processed on this website is ', owner, '.'],
+            },
+            {
+              list: [
+                ['Address: ', address],
+                ['Privacy email: ', privacyEmail],
+                ['Phone: ', phone],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'datos',
+          title: 'What data we process',
+          blocks: [
+            {
+              p: [
+                'This is an informational website: it has no forms of its own, does not ask you to register and ',
+                { strong: 'does not use cookies' },
+                '.',
+              ],
+            },
+            {
+              list: [
+                [
+                  { strong: 'Language preference. ' },
+                  'If you choose Spanish or English in the language switch, your browser saves that choice (local storage) to show you the site in that language next time. It is never sent to a server and you can delete it in your browser settings.',
+                ],
+                [
+                  { strong: 'Messages you send us. ' },
+                  'If you write to us by email, WhatsApp or social media, we process your name, your contact details and the content of your message in order to reply.',
+                ],
+                [
+                  { strong: 'Technical logs. ' },
+                  'The website’s hosting service records data such as the IP address, the date and the page visited, for security and to keep the site running.',
+                ],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'terceros',
+          title: 'Third-party services',
+          blocks: [
+            {
+              p: [
+                'Some links and features take you to services run by other companies, which process your data under their own privacy policies:',
+              ],
+            },
+            {
+              list: [
+                [gotuuri, ': tickets are bought on their platform.'],
+                [
+                  { strong: 'Google Maps' },
+                  ': the map on the Contact page only loads if you click “Load map”. From then on, Google may receive your IP address and use cookies.',
+                ],
+                [{ strong: 'Google Forms' }, ': used to register school groups.'],
+                [{ strong: 'WhatsApp and Instagram' }, ': if you write to us or follow us there.'],
+              ],
+            },
+            {
+              p: [
+                'Fonts, photos and videos are served from this website itself, without connecting to other servers.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'finalidad',
+          title: 'Why we use your data',
+          blocks: [
+            {
+              p: [
+                'We only use the data you send us to answer your question and handle your request: guided tours, school groups, sacraments, volunteering or general information. The legal basis is your consent, which you give by writing to us and can withdraw at any time.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'conservacion',
+          title: 'How long we keep it',
+          blocks: [
+            {
+              p: [
+                'We keep your messages for as long as needed to answer your question and to meet any applicable legal obligations.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'cesion',
+          title: 'Who we share it with',
+          blocks: [
+            {
+              p: [
+                'We do not sell or transfer your data. We only share it when required by law or when needed to handle your request (for example, with the church or office in charge of your question).',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'derechos',
+          title: 'Your rights',
+          blocks: [
+            {
+              p: [
+                'Under Law 81 of 2019, you may request ',
+                { strong: 'access' },
+                ' to your data, its ',
+                { strong: 'rectification' },
+                ', ',
+                { strong: 'cancellation' },
+                ' or ',
+                { strong: 'portability' },
+                ', and you may ',
+                { strong: 'object' },
+                ' to its processing. To do so, write to ',
+                privacyEmail,
+                ' stating which right you wish to exercise and attach a copy of your ID.',
+              ],
+            },
+            {
+              p: [
+                'If you feel your request was not properly handled, you may contact the National Authority for Transparency and Access to Information (',
+                antai,
+                '), Panama’s personal data protection authority.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'seguridad',
+          title: 'Security',
+          blocks: [
+            {
+              p: [
+                'The website uses an encrypted connection (HTTPS) and we take reasonable measures to protect the data we receive.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'cambios',
+          title: 'Changes to this policy',
+          blocks: [
+            {
+              p: [
+                'We may update this policy. The date of the latest review is shown at the top of the page.',
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  avisoLegal: {
+    es: {
+      title: 'Aviso legal',
+      description:
+        'Titular del sitio de las Iglesias del Casco Antiguo de Panamá, propiedad intelectual, información de horarios y precios, enlaces externos y legislación aplicable.',
+      intro: ['Información sobre el titular de este sitio y sus condiciones de uso.'],
+      sections: [
+        {
+          id: 'titular',
+          title: 'Titular del sitio',
+          blocks: [
+            { p: ['Este sitio web pertenece a ', owner, '.'] },
+            {
+              list: [
+                ['Dirección: ', address],
+                ['Correo: ', generalEmail],
+                ['Teléfono: ', phone],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'objeto',
+          title: 'Objeto del sitio',
+          blocks: [
+            {
+              p: [
+                'El sitio informa sobre las Iglesias del Casco Antiguo de Panamá: su historia, horarios, celebraciones, visitas y actividades. La gestión digital y la comercialización de entradas están a cargo de ',
+                gotuuri,
+                ', y la compra se realiza en su plataforma.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'informacion',
+          title: 'Horarios, precios e información',
+          blocks: [
+            {
+              p: [
+                'Procuramos que la información esté al día, pero los horarios y las celebraciones pueden cambiar, sobre todo en festividades y en Semana Santa. Los cambios se anuncian en nuestro Instagram ',
+                instagram,
+                '.',
+              ],
+            },
+            {
+              p: [
+                'Los precios que se muestran son referenciales (“Desde”). El precio final es el que indica Gotuuri al momento de la compra.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'propiedad',
+          title: 'Propiedad intelectual',
+          blocks: [
+            {
+              p: [
+                'Los textos, fotografías, videos, logotipos y escudos de este sitio están protegidos por la legislación de propiedad intelectual y pertenecen a ',
+                owner,
+                ' o a sus respectivos autores. No se permite reproducirlos ni usarlos con fines comerciales sin autorización previa.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'enlaces',
+          title: 'Enlaces a otros sitios',
+          blocks: [
+            {
+              p: [
+                'Este sitio incluye enlaces a sitios de terceros (Gotuuri, Google Maps, Instagram y otros). No somos responsables de su contenido ni de sus políticas de privacidad.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'privacidad',
+          title: 'Privacidad',
+          blocks: [
+            {
+              p: [
+                'El tratamiento de los datos personales se explica en la ',
+                { text: 'Política de privacidad', href: routePath('privacidad', 'es') },
+                '.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'legislacion',
+          title: 'Legislación aplicable',
+          blocks: [{ p: ['Este aviso legal se rige por las leyes de la República de Panamá.'] }],
+        },
+      ],
+    },
+
+    en: {
+      title: 'Legal notice',
+      description:
+        'Owner of the Churches of the Casco Antiguo of Panama website, intellectual property, schedule and price information, external links and governing law.',
+      intro: ['Information about the owner of this website and its terms of use.'],
+      sections: [
+        {
+          id: 'titular',
+          title: 'Website owner',
+          blocks: [
+            { p: ['This website belongs to ', owner, '.'] },
+            {
+              list: [
+                ['Address: ', address],
+                ['Email: ', generalEmail],
+                ['Phone: ', phone],
+              ],
+            },
+          ],
+        },
+        {
+          id: 'objeto',
+          title: 'Purpose of the website',
+          blocks: [
+            {
+              p: [
+                'This website provides information about the Churches of the Casco Antiguo of Panama: their history, schedules, celebrations, visits and activities. Digital management and ticket sales are handled by ',
+                gotuuri,
+                ', and tickets are bought on their platform.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'informacion',
+          title: 'Schedules, prices and information',
+          blocks: [
+            {
+              p: [
+                'We try to keep the information up to date, but schedules and celebrations may change, especially on feast days and during Holy Week. Changes are announced on our Instagram ',
+                instagram,
+                '.',
+              ],
+            },
+            {
+              p: [
+                'Prices shown are for reference (“From”). The final price is the one shown by Gotuuri at the time of purchase.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'propiedad',
+          title: 'Intellectual property',
+          blocks: [
+            {
+              p: [
+                'The texts, photographs, videos, logos and coats of arms on this website are protected by intellectual property law and belong to ',
+                owner,
+                ' or to their respective authors. They may not be reproduced or used for commercial purposes without prior permission.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'enlaces',
+          title: 'Links to other websites',
+          blocks: [
+            {
+              p: [
+                'This website links to third-party websites (Gotuuri, Google Maps, Instagram and others). We are not responsible for their content or their privacy policies.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'privacidad',
+          title: 'Privacy',
+          blocks: [
+            {
+              p: [
+                'How we process personal data is explained in our ',
+                { text: 'Privacy policy', href: routePath('privacidad', 'en') },
+                '.',
+              ],
+            },
+          ],
+        },
+        {
+          id: 'legislacion',
+          title: 'Governing law',
+          blocks: [{ p: ['This legal notice is governed by the laws of the Republic of Panama.'] }],
+        },
+      ],
+    },
+  },
+};
+
+const c = texts[page][lang];
+const labels = {
+  es: { eyebrow: 'Información legal', updated: 'Última revisión', contents: 'Contenido' },
+  en: { eyebrow: 'Legal information', updated: 'Last reviewed', contents: 'Contents' },
+}[lang];
+
+/** Enlaces al final: el otro texto legal y Contacto */
+const otherPage: RouteKey = page === 'privacidad' ? 'avisoLegal' : 'privacidad';
+const related = [
+  { route: otherPage, label: t(otherPage === 'privacidad' ? 'footer.privacy' : 'footer.legal') },
+  { route: 'contacto' as RouteKey, label: t('nav.contacto') },
+];
+---
+
+<BaseLayout lang={lang} route={page} title={c.title} description={c.description}>
+  <header class="band-navy pt-36 pb-14 md:pt-44 md:pb-20">
+    <div class="mx-auto max-w-3xl px-5 sm:px-8">
+      <Breadcrumbs
+        lang={lang}
+        class="mb-6"
+        items={[{ label: t('crumbs.home'), href: routePath('home', lang) }, { label: c.title }]}
+      />
+      <p class="eyebrow eyebrow-light mb-4">{labels.eyebrow}</p>
+      <h1 class="font-display mb-5 text-5xl leading-none font-bold text-white md:text-6xl">
+        {c.title}
+      </h1>
+      <p class="mb-6 text-sm text-white/70">
+        {labels.updated}: {legal.updated[lang]}
+      </p>
+      <p class="max-w-2xl text-lg leading-relaxed text-white/85">
+        <RichText parts={c.intro} />
+      </p>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-3xl px-5 py-14 sm:px-8 md:py-20">
+    <!-- Índice -->
+    <nav aria-labelledby="legal-contents" class="mb-14 border border-gray-200 bg-stone p-6">
+      <p
+        id="legal-contents"
+        class="mb-3 text-[10.5px] font-bold tracking-[.22em] text-gray-600 uppercase"
+      >
+        {labels.contents}
+      </p>
+      <ol class="grid gap-x-8 gap-y-1.5 text-sm sm:grid-cols-2">
+        {c.sections.map((section, i) => (
+          <li>
+            <a href={`#${section.id}`} class="text-navy hover:text-(--accent)">
+              {i + 1}. {section.title}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+
+    {c.sections.map((section, i) => (
+      <section id={section.id} class="mb-12 scroll-mt-28">
+        <h2 class="font-display mb-4 text-3xl font-bold">
+          <span class="mr-2 text-(--accent)">{i + 1}.</span>
+          {section.title}
+        </h2>
+        {section.blocks.map((block) =>
+          'p' in block ? (
+            <p class="mb-4 leading-relaxed text-gray-700">
+              <RichText parts={block.p} />
+            </p>
+          ) : (
+            <ul class="checklist mb-4 border-y border-gray-200">
+              {block.list.map((item) => (
+                <li>
+                  <RichText parts={item} />
+                </li>
+              ))}
+            </ul>
+          ),
+        )}
+      </section>
+    ))}
+
+    <!-- Otras páginas -->
+    <div class="mt-16 flex flex-wrap gap-3 border-t border-gray-200 pt-10">
+      {related.map((item) => (
+        <a href={routePath(item.route, lang)} class="btn btn-outline">
+          {item.label}
+          <Icon name="arrow-right" />
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

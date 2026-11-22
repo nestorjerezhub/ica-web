@@ -1,0 +1,100 @@
+---
+/**
+ * Página de error 404 (dirección que no existe), en español o inglés.
+ *
+ * - src/pages/404.astro genera /404.html, que el servidor muestra para
+ *   cualquier dirección que no exista.
+ * - src/pages/en/404.astro genera /en/404/, que se muestra para las
+ *   direcciones bajo /en/ (regla en public/_redirects).
+ *
+ * Ofrece las páginas más buscadas para que el visitante no se pierda.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { routePath, type RouteKey } from '../i18n/routes';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const content = {
+  es: {
+    title: 'Página no encontrada',
+    description: 'La página que buscas no existe o cambió de dirección.',
+    eyebrow: 'Error 404',
+    heading: 'Esta página',
+    headingEm: 'no existe',
+    text: 'Puede que la dirección haya cambiado o que el enlace esté incompleto. Estas son las páginas más visitadas:',
+    home: 'Volver al inicio',
+    otherLang: { label: 'English version', href: routePath('home', 'en') },
+  },
+  en: {
+    title: 'Page not found',
+    description: 'The page you are looking for does not exist or has moved.',
+    eyebrow: 'Error 404',
+    heading: 'This page',
+    headingEm: 'doesn’t exist',
+    text: 'The address may have changed or the link may be incomplete. These are the most visited pages:',
+    home: 'Back to home',
+    otherLang: { label: 'Versión en español', href: routePath('home', 'es') },
+  },
+} as const;
+
+const c = content[lang];
+
+/** Páginas más buscadas, con el texto del menú de cada idioma */
+const popular: { route: RouteKey; label: Record<Lang, string> }[] = [
+  { route: 'visitas', label: { es: 'Visitas guiadas y entradas', en: 'Guided tours and tickets' } },
+  { route: 'horarios', label: { es: 'Horarios de misa y visita', en: 'Mass and visiting times' } },
+  { route: 'agenda', label: { es: 'Agenda de celebraciones', en: 'Calendar of celebrations' } },
+  { route: 'catedral', label: { es: 'Catedral Basílica', en: 'Cathedral Basilica' } },
+  { route: 'mirador', label: { es: 'Mirador San Francisco', en: 'San Francisco Lookout' } },
+  { route: 'contacto', label: { es: 'Contacto', en: 'Contact' } },
+];
+---
+
+<BaseLayout lang={lang} route="home" title={c.title} description={c.description} notFound>
+  <section class="band-navy vignette flex min-h-[80svh] items-center pt-32 pb-20">
+    <div class="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <p class="eyebrow eyebrow-light mb-5">{c.eyebrow}</p>
+      <h1 class="hero-title mb-6 text-white">
+        {c.heading} <em>{c.headingEm}</em>
+      </h1>
+      <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{c.text}</p>
+
+      <ul class="mb-12 grid max-w-3xl grid-cols-1 gap-px border border-white/15 bg-white/15 sm:grid-cols-2">
+        {popular.map((item) => (
+          <li>
+            <a
+              href={routePath(item.route, lang)}
+              class="group flex items-center justify-between gap-4 bg-navy p-5 text-white transition-colors hover:bg-[#16222e]"
+            >
+              <span class="font-display text-xl font-bold">{item.label[lang]}</span>
+              <Icon
+                name="arrow-right"
+                class="h-4 w-4 shrink-0 text-white/60 transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div class="flex flex-wrap items-center gap-6">
+        <a href={routePath('home', lang)} class="btn btn-primary">
+          {c.home}
+          <Icon name="arrow-right" />
+        </a>
+        <a
+          href={c.otherLang.href}
+          lang={lang === 'es' ? 'en' : 'es'}
+          class="text-sm font-semibold text-white/75 underline-offset-4 hover:text-white hover:underline"
+        >
+          {c.otherLang.label}
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

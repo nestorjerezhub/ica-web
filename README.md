@@ -87,6 +87,27 @@ Para agregar una fiesta se copia un bloque y se cambian sus datos. Con `church` 
 iglesia (de ahí salen el color y el enlace) y con `procession: true` aparece la etiqueta de
 procesión. La página marca sola la próxima fecha.
 
+## Textos legales
+
+La Política de privacidad (`/privacidad/`) y el Aviso legal (`/aviso-legal/`) están en
+`src/views/LegalPage.astro`, en español e inglés, según la Ley 81 de 2019 de Panamá. Los datos del
+responsable (nombre legal, dirección, correo de privacidad) están en `src/data/legal.ts`: los que
+faltan se ven resaltados en amarillo y `npm run build` avisa mientras falte alguno.
+
+Si el sitio empieza a usar algo nuevo que trate datos (estadísticas, formularios, cookies), hay
+que describirlo en la política y cambiar la fecha de revisión en `legal.ts`.
+
+## Google y buscadores
+
+- **Mapa del sitio:** `/sitemap.xml` se genera solo con todas las páginas de `src/i18n/routes.ts`
+  y la versión de cada una en el otro idioma.
+- **robots.txt:** permite recorrer el sitio. Desde el lanzamiento (`indexable = true`) anuncia
+  también el mapa del sitio.
+- **Datos estructurados:** `src/data/schema.ts` describe para Google la organización, cada
+  iglesia, el Museo y el Mirador (dirección y horarios). La ruta de navegación agrega la suya.
+- **Página 404:** `src/views/NotFoundPage.astro`. En Netlify, las direcciones bajo `/en/` que no
+  existen muestran la versión en inglés (regla en `public/_redirects`).
+
 ## Videos
 
 Los videos están en `public/video/`, cada uno en dos versiones:
@@ -141,7 +162,8 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
    Historia, Museo de la Merced, Mirador y Semana Santa), Liturgia (Agenda, Horarios y
    Sacramentos) y Comunidad (Música, Conservación, Educación y Contacto). 38 páginas en total.
 4. ✅ Optimización de imágenes y videos: escudos en vector (SVG) y videos también en AV1
-5. ⏳ 404, privacidad, sitemap y datos estructurados
+5. ✅ 404, privacidad y aviso legal, mapa del sitio, robots.txt y datos estructurados (faltan el
+   nombre legal y la dirección exacta de la clienta)
 6. ⏳ Analíticas
 7. ⏳ Netlify y pruebas
 8. ⏳ Lanzamiento

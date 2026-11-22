@@ -1,0 +1,41 @@
+---
+/**
+ * Texto con partes enriquecidas, escrito como lista:
+ *
+ *   ['Escríbenos a ', { text: 'informacion@…', href: 'mailto:…' }, '.']
+ *
+ * Cada parte puede ser texto, { strong } (negrita), un enlace o un dato que
+ * falta confirmar ({ pending }), que se ve resaltado en amarillo.
+ */
+export type RichPart =
+  | string
+  | { strong: string }
+  | { text: string; href: string; external?: boolean }
+  | { pending: string };
+
+interface Props {
+  parts: readonly RichPart[];
+}
+
+const { parts } = Astro.props;
+---
+
+{parts.map((part) =>
+  typeof part === 'string' ? (
+    part
+  ) : 'strong' in part ? (
+    <strong>{part.strong}</strong>
+  ) : 'pending' in part ? (
+    <mark class="bg-amber-100 px-1 text-amber-900" title="Pendiente de confirmar">
+      {part.pending}
+    </mark>
+  ) : (
+    <a
+      href={part.href}
+      class="font-semibold text-(--accent) underline-offset-2 hover:underline"
+      {...(part.external ? { target: '_blank', rel: 'noopener' } : {})}
+    >
+      {part.text}
+    </a>
+  ),
+)}

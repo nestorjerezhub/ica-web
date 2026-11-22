@@ -15,6 +15,7 @@ import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
 import { formatPrice } from '../data/prices';
 import { formatRange, visitHours } from '../data/schedule';
+import { placeSchema } from '../data/schema';
 import { contact, mapsUrl as mapsLink, ticketsUrl, whatsappUrl } from '../data/site';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
@@ -298,6 +299,18 @@ const content = {
 const c = content[lang];
 const viewPhotos = [centroHistorico, bahia, skyline];
 const whatsappHref = whatsappUrl(contact.visits.whatsapp.link, c.whatsappMessage);
+
+// Datos para Google: el mirador como atractivo turístico, con su horario
+const schemaImage = await getImage({ src: arcos, width: 1200 });
+const schema = placeSchema({
+  site: Astro.site ?? new URL('https://iglesiascascoantiguo.org'),
+  type: 'TouristAttraction',
+  name: c.title,
+  url: routePath('mirador', lang),
+  description: c.description,
+  image: schemaImage.src,
+  hours: [hours],
+});
 ---
 
 <BaseLayout
@@ -306,6 +319,7 @@ const whatsappHref = whatsappUrl(contact.visits.whatsapp.link, c.whatsappMessage
   title={c.title}
   description={c.description}
   accent="#1a4a8a"
+  schema={schema}
 >
   <PageHero
     lang={lang}

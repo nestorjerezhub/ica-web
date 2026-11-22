@@ -15,9 +15,10 @@ import HomeHero from '../components/home/HomeHero.astro';
 import ProductFeature from '../components/home/ProductFeature.astro';
 import PromoCard from '../components/home/PromoCard.astro';
 import QuickAccess from '../components/home/QuickAccess.astro';
+import { organizationSchema, websiteSchema } from '../data/schema';
 import { gotuuriPackages, productUrl, social } from '../data/site';
 import { routePath } from '../i18n/routes';
-import type { Lang } from '../i18n/ui';
+import { ui, type Lang } from '../i18n/ui';
 
 import visitaTemplos from '../assets/churches/catedral/fachada.webp';
 import miradorArcos from '../assets/mirador/arcos.webp';
@@ -34,6 +35,14 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+
+// Datos para Google: el sitio y la organización
+const site = Astro.site ?? new URL('https://iglesiascascoantiguo.org');
+const siteName = ui[lang]['site.name'];
+const schema = [
+  websiteSchema(site, lang, siteName, routePath('home', lang)),
+  organizationSchema(site, siteName),
+];
 
 const content = {
   es: {
@@ -224,7 +233,13 @@ const heritageStats = [
 ];
 ---
 
-<BaseLayout lang={lang} route="home" title={content.title} description={content.description}>
+<BaseLayout
+  lang={lang}
+  route="home"
+  title={content.title}
+  description={content.description}
+  schema={schema}
+>
   <HomeHero lang={lang} copy={content.hero} />
   <FloatingSidebar lang={lang} labels={content.sidebar} />
   <QuickAccess lang={lang} copy={content.quickAccess} />
