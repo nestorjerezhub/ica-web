@@ -114,6 +114,9 @@ const content = {
       text: 'Nuestro programa educativo está destinado a estudiantes, para comprender a través del Museo y su colección la obra de la Orden Mercedaria en Panamá.',
       note: 'También damos a conocer la parte histórica y patrimonial de este sitio por medio de nuestro entorno: las Iglesias del Casco Antiguo.',
       form: 'Formulario de inscripción',
+      formByEmail: 'Inscribir por correo',
+      emailBody:
+        'Hola, quiero inscribir a mi grupo en el programa educativo.\n\nCentro educativo:\nGrado y número de estudiantes:\nTipo de visita (guiada o con taller):\nFechas posibles:\nDocente responsable y teléfono:\n',
       whatsappMessage: 'Hola, soy docente y quiero información sobre el programa educativo.',
       labels: { email: 'Correo', phone: 'Teléfono', whatsapp: 'WhatsApp' },
       emailSubject: 'Programa educativo: visita de un centro educativo',
@@ -210,6 +213,9 @@ const content = {
       text: 'Our education program is designed for students to understand, through the Museum and its collection, the work of the Mercedarian Order in Panama.',
       note: 'We also share the history and heritage of this site through its surroundings: the Churches of the Casco Antiguo.',
       form: 'Registration form',
+      formByEmail: 'Sign up by email',
+      emailBody:
+        'Hello, I would like to sign up my group for the education program.\n\nSchool:\nGrade and number of students:\nType of visit (guided or with workshop):\nPossible dates:\nTeacher in charge and phone:\n',
       whatsappMessage:
         'Hello, I am a teacher and I would like information about the education program.',
       labels: { email: 'Email', phone: 'Phone', whatsapp: 'WhatsApp' },
@@ -233,6 +239,19 @@ const pillarIcons = ['beaker', 'chats', 'exchange', 'users'] as const;
 const whatsapp = contact.visits.whatsapp;
 const whatsappHref = whatsappUrl(whatsapp.link, c.enroll.whatsappMessage);
 const emailHref = mailtoUrl(contact.schoolsEmail, c.enroll.emailSubject);
+const newTab = { target: '_blank', rel: 'noopener' };
+
+/**
+ * Inscripción: el formulario de Google si existe; si no (links.schoolsForm es
+ * null), un correo con los datos que la escuela debe indicar.
+ */
+const enrollLink = links.schoolsForm
+  ? { href: links.schoolsForm, label: c.enroll.form, attrs: newTab }
+  : {
+      href: mailtoUrl(contact.schoolsEmail, c.enroll.emailSubject, c.enroll.emailBody),
+      label: c.enroll.formByEmail,
+      attrs: {},
+    };
 
 /** Enlaces de las tarjetas relacionadas (en el mismo orden que "related") */
 const relatedLinks = [
@@ -240,7 +259,6 @@ const relatedLinks = [
   { href: routePath('historia', lang), external: false },
   { href: docs.mapaCasco, external: true },
 ];
-const newTab = { target: '_blank', rel: 'noopener' };
 ---
 
 <BaseLayout
@@ -264,7 +282,7 @@ const newTab = { target: '_blank', rel: 'noopener' };
     cue={t('hero.cue')}
   >
     <Fragment slot="actions">
-      <a href={links.schoolsForm} {...newTab} class="btn btn-primary">
+      <a href="#inscripcion" class="btn btn-primary">
         {c.hero.enroll}
         <Icon name="arrow-right" />
       </a>
@@ -462,8 +480,8 @@ const newTab = { target: '_blank', rel: 'noopener' };
           {c.enroll.note}
         </p>
         <div class="mb-10 flex flex-wrap gap-3" data-reveal="3">
-          <a href={links.schoolsForm} {...newTab} class="btn btn-primary">
-            {c.enroll.form}
+          <a href={enrollLink.href} {...enrollLink.attrs} class="btn btn-primary">
+            {enrollLink.label}
             <Icon name="arrow-right" />
           </a>
           <a href={whatsappHref} {...newTab} class="btn btn-outline">

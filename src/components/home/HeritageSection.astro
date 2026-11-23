@@ -43,7 +43,7 @@ const { copy } = Astro.props;
             {stat.value}
             {stat.suffix && <span class="text-3xl">{stat.suffix}</span>}
           </p>
-          <p class="text-[10px] tracking-[.25em] text-gray-400 uppercase">{stat.label}</p>
+          <p class="text-[10px] tracking-[.25em] text-gray-600 uppercase">{stat.label}</p>
         </li>
       ))}
     </ul>
@@ -52,7 +52,7 @@ const { copy } = Astro.props;
       <blockquote class="font-display mb-4 text-xl leading-relaxed text-gray-700 italic md:text-2xl">
         “{copy.quote}”
       </blockquote>
-      <figcaption class="text-[10px] tracking-[.3em] text-gray-400 uppercase">
+      <figcaption class="text-[10px] tracking-[.3em] text-gray-600 uppercase">
         {copy.quoteSource}
       </figcaption>
     </figure>

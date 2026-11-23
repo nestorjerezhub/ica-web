@@ -19,7 +19,7 @@ import Gallery from '../components/page/Gallery.astro';
 import PrevNext from '../components/page/PrevNext.astro';
 import SplitSection from '../components/page/SplitSection.astro';
 import Timeline from '../components/page/Timeline.astro';
-import { churchCards } from '../data/churches';
+import { churchCards, textColor } from '../data/churches';
 import { formatPrice } from '../data/prices';
 import { visitHours } from '../data/schedule';
 import { placeSchema } from '../data/schema';
@@ -74,7 +74,7 @@ const schema = placeSchema({
   route={church.route}
   title={L(data.seo.title)}
   description={L(data.seo.description)}
-  accent={church.color}
+  accent={textColor(church)}
   schema={schema}
 >
   <ChurchHero
@@ -152,7 +152,7 @@ const schema = placeSchema({
     eyebrow={t('section.details')}
     title={L(data.details.title)}
     titleEm={L(data.details.titleEm)}
-    color={church.color}
+    color={textColor(church)}
     items={data.details.items.map((item) => ({ title: L(item.title), text: L(item.text) }))}
   />
 

@@ -87,6 +87,18 @@ Para agregar una fiesta se copia un bloque y se cambian sus datos. Con `church` 
 iglesia (de ahí salen el color y el enlace) y con `procession: true` aparece la etiqueta de
 procesión. La página marca sola la próxima fecha.
 
+## Publicación (Netlify)
+
+El sitio se publica en [Netlify](https://www.netlify.com), conectado a este repositorio de GitHub:
+cada cambio que llega a la rama `main` se construye y se publica solo, en uno o dos minutos. La
+configuración está en `netlify.toml` (comando de construcción, versión de Node, caché y
+cabeceras de seguridad).
+
+- Si la construcción falla (por ejemplo, por un error en un archivo YAML), Netlify mantiene
+  publicada la versión anterior y muestra el error en la pestaña **Deploys**.
+- Mientras `indexable` sea `false` en `src/data/site.ts`, todas las respuestas llevan la cabecera
+  `X-Robots-Tag: noindex` (la agrega `astro.config.mjs` en `dist/_headers`).
+
 ## Textos legales
 
 La Política de privacidad (`/privacidad/`) y el Aviso legal (`/aviso-legal/`) están en
@@ -164,6 +176,8 @@ El proyecto se está migrando por fases desde la versión anterior en HTML:
 4. ✅ Optimización de imágenes y videos: escudos en vector (SVG) y videos también en AV1
 5. ✅ 404, privacidad y aviso legal, mapa del sitio, robots.txt y datos estructurados (faltan el
    nombre legal y la dirección exacta de la clienta)
-6. ⏳ Analíticas
-7. ⏳ Netlify y pruebas
+6. ⏸ Analíticas: en pausa hasta decidir la herramienta (posiblemente la de Gotuuri)
+7. 🔄 Netlify y pruebas: configuración (`netlify.toml`) y pruebas completas listas (84 auditorías
+   Lighthouse con 100 en accesibilidad y buenas prácticas, enlaces internos y externos). Falta
+   conectar Netlify al repositorio.
 8. ⏳ Lanzamiento

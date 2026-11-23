@@ -1,0 +1,51 @@
+# Configuración de Netlify (https://docs.netlify.com/configure-builds/file-based-configuration/)
+#
+# Netlify está conectado al repositorio de GitHub: cada cambio en la rama main
+# se construye y se publica solo, con estas instrucciones.
+
+[build]
+  # Revisa errores (astro check) y genera el sitio en dist/
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# --- Caché -------------------------------------------------------------------
+
+# Archivos de Astro (imágenes, estilos, scripts, fuentes): llevan una huella en
+# el nombre que cambia con cada versión, así que se pueden guardar un año.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Videos y PDF: no cambian de nombre al actualizarse, así que se guardan una
+# semana. Para que un video nuevo se vea al instante, usar un nombre nuevo.
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/docs/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# --- Seguridad -----------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # El navegador no adivina el tipo de los archivos
+    X-Content-Type-Options = "nosniff"
+    # Otros sitios no pueden mostrar este dentro de un marco
+    X-Frame-Options = "SAMEORIGIN"
+    # Al salir hacia otro sitio, solo se informa el dominio de origen
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # El sitio no usa cámara, micrófono, ubicación ni pagos
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+# Mientras el sitio no sea indexable (src/data/site.ts), astro.config.mjs
+# agrega también la cabecera X-Robots-Tag: noindex en dist/_headers, para que
+# Google no indexe tampoco los PDF ni las imágenes.

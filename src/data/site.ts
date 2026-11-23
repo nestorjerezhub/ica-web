@@ -70,9 +70,13 @@ export const places = {
   merced: 'Iglesia de la Merced, Casco Antiguo, Panamá',
 } as const;
 
-/** Enlace de correo con asunto ya escrito */
-export function mailtoUrl(email: string, subject?: string): string {
-  return `mailto:${email}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+/** Enlace de correo con asunto (y, si se indica, el texto del mensaje) ya escritos */
+export function mailtoUrl(email: string, subject?: string, body?: string): string {
+  const params = [
+    subject && `subject=${encodeURIComponent(subject)}`,
+    body && `body=${encodeURIComponent(body)}`,
+  ].filter(Boolean);
+  return `mailto:${email}${params.length ? `?${params.join('&')}` : ''}`;
 }
 
 export const social = {
@@ -109,8 +113,13 @@ export const indexable = false;
 export const links = {
   gotuuri: 'https://gotuuri.com',
   countryBrand: 'https://panama.pa/',
-  /** Formulario de Google para inscribir grupos escolares (página de Educación) */
-  schoolsForm: 'https://forms.gle/F6AtWHDiioE1u9Pe7',
+  /**
+   * Formulario de Google para inscribir grupos escolares (página de Educación).
+   * null: el formulario anterior (forms.gle/F6AtWHDiioE1u9Pe7) dejó de existir
+   * en noviembre de 2026. Mientras la clienta no envíe uno nuevo, los botones
+   * abren un correo ya redactado para contact.schoolsEmail.
+   */
+  schoolsForm: null as string | null,
 } as const;
 
 /** Documentos descargables (están en public/docs/) */

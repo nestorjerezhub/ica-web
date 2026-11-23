@@ -15,6 +15,7 @@ import HomeHero from '../components/home/HomeHero.astro';
 import ProductFeature from '../components/home/ProductFeature.astro';
 import PromoCard from '../components/home/PromoCard.astro';
 import QuickAccess from '../components/home/QuickAccess.astro';
+import { getChurch, textColor } from '../data/churches';
 import { organizationSchema, websiteSchema } from '../data/schema';
 import { gotuuriPackages, productUrl, social } from '../data/site';
 import { routePath } from '../i18n/routes';
@@ -226,10 +227,16 @@ const instagramPosts = [
   { image: ig6, alt: content.instagram.alts[5]! },
 ];
 
+// Cifras de patrimonio con el color de una iglesia (versión para texto, con contraste)
 const heritageStats = [
-  { value: '1673', label: content.heritage.stats[0]!, color: 'var(--color-catedral)' },
-  { value: '7', label: content.heritage.stats[1]!, color: 'var(--color-jose)' },
-  { value: '500', suffix: '+', label: content.heritage.stats[2]!, color: 'var(--color-felipe)' },
+  { value: '1673', label: content.heritage.stats[0]!, color: textColor(getChurch('catedral')) },
+  { value: '7', label: content.heritage.stats[1]!, color: textColor(getChurch('san-jose')) },
+  {
+    value: '500',
+    suffix: '+',
+    label: content.heritage.stats[2]!,
+    color: textColor(getChurch('san-felipe')),
+  },
 ];
 ---
 

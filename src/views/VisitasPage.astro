@@ -16,7 +16,7 @@ import ImageLinkCard from '../components/page/ImageLinkCard.astro';
 import MobileCta from '../components/page/MobileCta.astro';
 import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
-import { churchCards } from '../data/churches';
+import { churchCards, textColor } from '../data/churches';
 import { formatPrice, pricesCheckedAt, type PriceKey } from '../data/prices';
 import { formatRange, visitHours } from '../data/schedule';
 import { contact, docs, mailtoUrl, ticketsUrl, whatsappUrl } from '../data/site';
@@ -828,7 +828,7 @@ const whatsappHref = whatsappUrl(visitsWhatsapp.link, c.closing.whatsappMessage)
               <a
                 href={routePath(church.route!, lang)}
                 class="tile group flex h-full flex-col items-center p-5 text-center"
-                style={`--accent: ${church.color}`}
+                style={`--accent: ${textColor(church)}`}
               >
                 <Image
                   src={church.crest}

@@ -140,7 +140,7 @@ const content = {
       more: 'Otras experiencias',
     },
     church: {
-      videoLabel: 'Ver video: el Casco Antiguo y el mirador',
+      videoSubject: 'el Casco Antiguo y el mirador',
       videoCaption: 'Ver video · 1 min',
       eyebrow: 'El templo bajo el mirador',
       title: 'Iglesia San Francisco',
@@ -266,7 +266,7 @@ const content = {
       more: 'Other experiences',
     },
     church: {
-      videoLabel: 'Watch video: the Casco Antiguo and the lookout',
+      videoSubject: 'the Casco Antiguo and the lookout',
       videoCaption: 'Watch video · 1 min',
       eyebrow: 'The church below the lookout',
       title: 'Church of San Francisco',
@@ -514,7 +514,6 @@ const schema = placeSchema({
       <button
         type="button"
         class="group relative block aspect-[4/3] w-full overflow-hidden text-left"
-        aria-label={c.church.videoLabel}
         data-video="/video/casco-antiguo-mirador.mp4"
         data-video-poster={videoPoster.src}
         data-reveal
@@ -534,6 +533,7 @@ const schema = placeSchema({
         </span>
         <span class="absolute bottom-5 left-5 text-[10.5px] font-semibold tracking-[.25em] text-white uppercase">
           {c.church.videoCaption}
+          <span class="sr-only">: {c.church.videoSubject}</span>
         </span>
       </button>
       <div>

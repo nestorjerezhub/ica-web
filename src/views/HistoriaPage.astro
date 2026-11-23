@@ -13,7 +13,7 @@ import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
 import SubNav from '../components/page/SubNav.astro';
 import Timeline from '../components/page/Timeline.astro';
-import { churchCards } from '../data/churches';
+import { churchCards, textColor } from '../data/churches';
 import { formatRange, visitHours } from '../data/schedule';
 import { contact, docs, mailtoUrl } from '../data/site';
 import { routePath } from '../i18n/routes';
@@ -45,7 +45,7 @@ const videoPoster = await getImage({ src: videoPosterImage, width: 1280 });
 const historyColor = '#1a5a6a';
 const fireColor = '#c0392b';
 const navy = '#0f1923';
-const color = Object.fromEntries(churchCards.map((church) => [church.id, church.color]));
+const color = Object.fromEntries(churchCards.map((church) => [church.id, textColor(church)]));
 
 const content = {
   es: {

@@ -11,7 +11,7 @@ import FactsStrip from '../components/page/FactsStrip.astro';
 import PageHero from '../components/page/PageHero.astro';
 import SectionHeading from '../components/page/SectionHeading.astro';
 import Timeline from '../components/page/Timeline.astro';
-import { getChurch } from '../data/churches';
+import { getChurch, textColor } from '../data/churches';
 import { contact, mailtoUrl, social } from '../data/site';
 import { routePath, type RouteKey } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
@@ -31,11 +31,11 @@ const t = useTranslations(lang);
 
 /** Color de cada iglesia en la cronología y las tarjetas */
 const color = {
-  catedral: getChurch('catedral').color,
-  sanFrancisco: getChurch('san-francisco').color,
-  sanFelipe: getChurch('san-felipe').color,
-  santoDomingo: getChurch('santo-domingo').color,
-  merced: getChurch('merced').color,
+  catedral: textColor(getChurch('catedral')),
+  sanFrancisco: textColor(getChurch('san-francisco')),
+  sanFelipe: textColor(getChurch('san-felipe')),
+  santoDomingo: textColor(getChurch('santo-domingo')),
+  merced: textColor(getChurch('merced')),
   navy: '#0f1923',
 };
 

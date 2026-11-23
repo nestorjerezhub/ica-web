@@ -45,6 +45,12 @@ export interface Church {
   route?: RouteKey;
   /** Color de la iglesia (borde del carrusel, acentos de su página) */
   color: string;
+  /**
+   * Versión más oscura del color para textos, cuando el color de la iglesia no
+   * tiene contraste suficiente sobre fondo claro (accesibilidad). Si no se
+   * indica, se usa "color". Se lee con textColor().
+   */
+  ink?: string;
   crest: ImageMetadata;
   /** Nombre completo, para textos alternativos y títulos */
   name: Localized;
@@ -115,6 +121,7 @@ export const churches: Church[] = [
     id: 'santo-domingo',
     route: 'santoDomingo',
     color: '#c4622a',
+    ink: '#a14e1f',
     crest: crestSantoDomingo,
     name: { es: 'Iglesia Santo Domingo de Guzmán', en: 'Church of Santo Domingo de Guzmán' },
     card: {
@@ -148,6 +155,7 @@ export const churches: Church[] = [
     id: 'san-felipe',
     route: 'sanFelipe',
     color: '#b8892a',
+    ink: '#8f6a1f',
     crest: crestSanFelipe,
     name: { es: 'Oratorio San Felipe Neri', en: 'Oratory of San Felipe Neri' },
     card: {
@@ -163,6 +171,7 @@ export const churches: Church[] = [
   {
     id: 'santa-ana',
     color: '#c4622a',
+    ink: '#a14e1f',
     crest: crestSantaAna,
     name: { es: 'Iglesia de Santa Ana', en: 'Church of Santa Ana' },
   },
@@ -170,6 +179,11 @@ export const churches: Church[] = [
 
 /** Iglesias con tarjeta en el carrusel (las 6 que tienen página) */
 export const churchCards = churches.filter((church) => church.card && church.route);
+
+/** Color para textos de una iglesia: su versión oscura si la tiene */
+export function textColor(church: Church): string {
+  return church.ink ?? church.color;
+}
 
 /** Busca una iglesia por su identificador */
 export function getChurch(id: ChurchId): Church {
