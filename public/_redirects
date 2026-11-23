@@ -1,6 +1,28 @@
 # Reglas de redirección de Netlify (https://docs.netlify.com/routing/redirects/).
 # Solo se aplican cuando la dirección pedida no existe en el sitio.
 
+# Direcciones de la vista previa anterior (sitio en HTML, noviembre de 2026):
+# la clienta puede tener guardados enlaces como /merced.html.
+/index.html          /                 301
+/agenda.html         /agenda/          301
+/horarios.html       /horarios/        301
+/sacramentos.html    /sacramentos/     301
+/visitas.html        /visitas/         301
+/historia.html       /historia/        301
+/museo-merced.html   /museo-merced/    301
+/mirador.html        /mirador/         301
+/semana-santa.html   /semana-santa/    301
+/catedral.html       /catedral/        301
+/merced.html         /merced/          301
+/san-jose.html       /san-jose/        301
+/santo-domingo.html  /santo-domingo/   301
+/san-francisco.html  /san-francisco/   301
+/san-felipe.html     /san-felipe/      301
+/musica.html         /musica/          301
+/conservacion.html   /conservacion/    301
+/educacion.html      /educacion/       301
+/contacto.html       /contacto/        301
+
 # Direcciones en inglés que no existen: página 404 en inglés.
 # (Las demás muestran /404.html, en español, sin necesidad de regla.)
 /en/*  /en/404/  404
