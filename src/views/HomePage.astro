@@ -218,6 +218,7 @@ const content = {
   },
 }[lang];
 
+// Fotos de respaldo: la fila muestra en vivo las últimas publicaciones de la cuenta
 const instagramPosts = [
   { image: ig1, alt: content.instagram.alts[0]! },
   { image: ig2, alt: content.instagram.alts[1]!, video: true },
@@ -318,6 +319,7 @@ const heritageStats = [
     url={social.instagram}
     followLabel={content.instagram.follow}
     posts={instagramPosts}
+    feed="/api/instagram"
   />
 
   <PromoCard lang={lang} slot="after-footer" />

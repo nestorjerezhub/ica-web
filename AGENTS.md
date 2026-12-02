@@ -1,6 +1,7 @@
 ## Proyecto
 
-Sitio informativo de las Iglesias del Casco Antiguo de Panamá (sin backend). Reglas del proyecto:
+Sitio informativo de las Iglesias del Casco Antiguo de Panamá. Es estático: lo único que corre en el
+servidor son las funciones de `netlify/functions/` (fila de Instagram en vivo). Reglas del proyecto:
 
 - Textos del sitio en español, sin raya larga (—).
 - Diseño sobrio: sin tarjetas flotantes sobre la portada y sin puntos decorativos (viñetas, puntos de

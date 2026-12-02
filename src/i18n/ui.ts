@@ -38,6 +38,7 @@ const es = {
   'a11y.unmute': 'Activar sonido',
   'a11y.mute': 'Silenciar',
   'a11y.video': 'Publicación con video',
+  'a11y.post': 'Publicación de Instagram',
 
   // Menú: grupos
   'nav.liturgia': 'Liturgia',
@@ -140,6 +141,7 @@ const en: Record<UIKey, string> = {
   'a11y.unmute': 'Unmute',
   'a11y.mute': 'Mute',
   'a11y.video': 'Video post',
+  'a11y.post': 'Instagram post',
 
   // Menu: groups
   'nav.liturgia': 'Liturgy',

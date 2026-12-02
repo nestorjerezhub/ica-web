@@ -28,6 +28,7 @@ Se ejecutan desde esta carpeta, en una terminal:
 
 ```text
 ica-web/
+├── netlify/           Funciones del servidor: fila de Instagram en vivo
 ├── public/            Archivos que se publican tal cual (favicon, videos, PDF descargables)
 ├── src/
 │   ├── assets/        Imágenes que Astro optimiza automáticamente (logos, fotos)
@@ -98,6 +99,35 @@ cabeceras de seguridad).
   publicada la versión anterior y muestra el error en la pestaña **Deploys**.
 - Mientras `indexable` sea `false` en `src/data/site.ts`, todas las respuestas llevan la cabecera
   `X-Robots-Tag: noindex` (la agrega `astro.config.mjs` en `dist/_headers`).
+
+## Instagram en vivo
+
+La fila "Síguenos en Instagram" de la portada muestra las 6 últimas publicaciones de
+[@icascoantiguopanama](https://www.instagram.com/icascoantiguopanama/), con la API oficial de
+Instagram. Una publicación nueva aparece sola en unos 5 a 10 minutos y cada foto abre su publicación.
+
+- `netlify/functions/instagram.mts`: consulta las últimas publicaciones (`/api/instagram`).
+- `netlify/functions/instagram-foto.mts`: entrega las fotos desde nuestro sitio, para que el
+  navegador del visitante no se conecte con Instagram (así lo dice la política de privacidad).
+- `netlify/functions/instagram-renovar.mts`: renueva el permiso cada semana (vence a los 60 días).
+- `src/scripts/instagram.ts`: cambia las fotos en la página.
+
+Si la cuenta no está conectada o Instagram falla, se ven las fotos fijas de `src/assets/instagram/`.
+En `npm run dev` siempre se ven las fijas, porque ahí no corren las funciones de Netlify.
+
+**Conectar la cuenta (una sola vez).** Debe ser una cuenta profesional (de empresa o de creador):
+
+1. En [developers.facebook.com](https://developers.facebook.com/apps/), crear una app de tipo
+   empresa y agregar el producto **Instagram**.
+2. En **API setup with Instagram login**, agregar la cuenta @icascoantiguopanama y aceptar el
+   permiso `instagram_business_basic`.
+3. Pulsar **Generate token** junto a la cuenta y copiar el token.
+4. En Netlify, **Project configuration > Environment variables**, crear `INSTAGRAM_TOKEN` con ese
+   valor (marcado como secreto). El token es una clave: no va en el código ni por correo.
+5. En **Deploys**, pulsar **Trigger deploy** para que el sitio lo use.
+
+Si se cambia el token, se reemplaza el valor en Netlify y se repite el paso 5. Si la fila deja de
+actualizarse, el motivo está en los registros de la función `instagram` en Netlify.
 
 ## Textos legales
 

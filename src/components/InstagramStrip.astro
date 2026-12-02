@@ -1,11 +1,10 @@
 ---
 /**
- * Fila de publicaciones de Instagram (imágenes fijas que llevan al perfil).
- * El sitio no se conecta en vivo a Instagram: para cambiar las fotos se
- * reemplazan los archivos o la lista de "posts".
+ * Fila de publicaciones de Instagram.
  *
- * Se usa en la portada (cuenta de las iglesias) y se puede reutilizar en
- * Música para el Coro de la Merced.
+ * Con "feed", src/scripts/instagram.ts cambia las fotos por las últimas de la
+ * cuenta y cada una abre su publicación. Las fotos de "posts" (que llevan al
+ * perfil) se ven mientras tanto, sin JavaScript o si Instagram no responde.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -26,10 +25,13 @@ interface Props {
   handle: string;
   url: string;
   followLabel: string;
+  /** Fotos fijas de respaldo: su cantidad es la cantidad de espacios de la fila */
   posts: Post[];
+  /** Dirección de la función que entrega las últimas publicaciones */
+  feed?: string;
 }
 
-const { lang, title, handle, url, followLabel, posts } = Astro.props;
+const { lang, title, handle, url, followLabel, posts, feed } = Astro.props;
 const t = useTranslations(lang);
 ---
 
@@ -62,13 +64,20 @@ const t = useTranslations(lang);
     </a>
   </div>
 
-  <ul class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:grid md:grid-cols-6 md:overflow-visible">
+  <ul
+    data-instagram-feed={feed}
+    data-video-label={t('a11y.video')}
+    data-post-label={t('a11y.post')}
+    class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-6 md:grid md:grid-cols-6 md:overflow-visible"
+  >
     {posts.map((post) => (
       <li class="w-[220px] shrink-0 snap-start md:w-auto">
         <a
           href={url}
           target="_blank"
           rel="noopener"
+          data-instagram-post
+          data-video={post.video || undefined}
           class="group relative block aspect-square overflow-hidden"
         >
           <Image
@@ -76,23 +85,24 @@ const t = useTranslations(lang);
             alt={post.video ? `${t('a11y.video')}: ${post.alt}` : post.alt}
             widths={[240, 360, 480]}
             sizes="(min-width: 768px) 16vw, 220px"
-            class:list={[
-              'h-full w-full object-cover transition-transform duration-500 group-hover:scale-105',
-              post.video
-                ? 'brightness-75 group-hover:brightness-90'
-                : 'brightness-90 group-hover:brightness-100',
-            ]}
+            class="h-full w-full object-cover brightness-90 transition-transform duration-500 group-hover:scale-105 group-hover:brightness-100 group-data-video:brightness-75 group-data-video:group-hover:brightness-90"
           />
-          {post.video && (
-            <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-              <span class="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/50 transition-all duration-300 group-hover:scale-110 group-hover:bg-black/70">
-                <Icon name="play" class="ml-0.5 h-5 w-5 text-white" />
-              </span>
+          {/* Ícono de reproducir: solo se ve en los videos (data-video) */}
+          <span
+            class="absolute inset-0 hidden items-center justify-center group-data-video:flex"
+            aria-hidden="true"
+          >
+            <span class="flex h-12 w-12 items-center justify-center rounded-full border border-white/60 bg-black/50 transition-all duration-300 group-hover:scale-110 group-hover:bg-black/70">
+              <Icon name="play" class="ml-0.5 h-5 w-5 text-white" />
             </span>
-          )}
+          </span>
           <span class="absolute inset-0 bg-black/0 transition-all duration-300 group-hover:bg-black/25" />
         </a>
       </li>
     ))}
   </ul>
 </section>
+
+<script>
+  import '../scripts/instagram';
+</script>
