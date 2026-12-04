@@ -24,12 +24,12 @@ import { ui, type Lang } from '../i18n/ui';
 import visitaTemplos from '../assets/churches/catedral/fachada.webp';
 import miradorArcos from '../assets/mirador/arcos.webp';
 import museoVirgen from '../assets/museo/virgen-merced.webp';
-import ig1 from '../assets/instagram/ig-1.jpg';
-import ig2 from '../assets/instagram/ig-2.jpg';
-import ig3 from '../assets/instagram/ig-3.jpg';
-import ig4 from '../assets/instagram/ig-4.jpg';
-import ig5 from '../assets/instagram/ig-5.jpg';
-import ig6 from '../assets/instagram/ig-6.jpg';
+import igChoir from '../assets/instagram/ig-coro-recital.webp';
+import igPosada from '../assets/instagram/ig-gran-posada.webp';
+import igTeachers from '../assets/instagram/ig-educadores.webp';
+import igDecember from '../assets/instagram/ig-bienvenido-diciembre.webp';
+import igVirgin from '../assets/instagram/ig-virgen-altar.webp';
+import igMuseum from '../assets/instagram/ig-museo-bec.webp';
 
 interface Props {
   lang: Lang;
@@ -122,12 +122,12 @@ const content = {
       title: 'Síguenos en Instagram',
       follow: 'Seguir',
       alts: [
-        'Personaje tradicional con traje de diablo frente a un altar dorado',
-        'Celebración con el obispo y agentes de la Policía Nacional',
-        'Afiche de la procesión de Corpus Christi',
-        'Estudiantes sonriendo durante una visita escolar',
-        'Niños en un taller educativo',
-        'Misa ante el altar mayor de una de las iglesias',
+        'El Coro y Orquesta La Merced con el maestro Dagoberto García tras su recital de posgrado',
+        'Afiche de la Gran Posada Navideña del 9 de diciembre en el Casco Antiguo',
+        'Misa de acción de gracias por los educadores panameños',
+        'Ilustración navideña: los Reyes Magos y la Sagrada Familia camino a Belén',
+        'Imagen de la Virgen en su altar, adornada con flores',
+        'Promoción de Gotuuri: Museo BEC con degustación y Museo de la Orden de la Merced',
       ],
     },
   },
@@ -207,26 +207,31 @@ const content = {
       title: 'Follow us on Instagram',
       follow: 'Follow',
       alts: [
-        'Traditional devil costume in front of a gilded altar',
-        'Celebration with the bishop and National Police officers',
-        'Corpus Christi procession poster',
-        'Students smiling during a school visit',
-        'Children at an educational workshop',
-        'Mass at the main altar of one of the churches',
+        'The La Merced Choir and Orchestra with conductor Dagoberto García after his graduate recital',
+        'Poster for the Grand Christmas Posada on December 9 in the Casco Antiguo',
+        'Thanksgiving Mass for Panama’s educators',
+        'Christmas illustration: the Three Kings and the Holy Family on the way to Bethlehem',
+        'Statue of the Virgin on her altar, decorated with flowers',
+        'Gotuuri offer: BEC Museum with tasting and Museum of the Order of La Merced',
       ],
     },
   },
 }[lang];
 
-// Fotos de respaldo: la fila muestra en vivo las últimas publicaciones de la cuenta
+/**
+ * Fotos fijas de la fila de Instagram: las 6 publicaciones más recientes del
+ * perfil (sin las fijadas), tomadas el 4 de diciembre de 2026. Cada una abre su
+ * publicación. Cuando la cuenta se conecte (INSTAGRAM_TOKEN), la fila se
+ * actualiza sola y estas quedan solo de respaldo.
+ */
 const instagramPosts = [
-  { image: ig1, alt: content.instagram.alts[0]! },
-  { image: ig2, alt: content.instagram.alts[1]!, video: true },
-  { image: ig3, alt: content.instagram.alts[2]!, video: true },
-  { image: ig4, alt: content.instagram.alts[3]! },
-  { image: ig5, alt: content.instagram.alts[4]!, video: true },
-  { image: ig6, alt: content.instagram.alts[5]! },
-];
+  { image: igChoir, href: 'https://www.instagram.com/p/DgdlZkOFuQ7/' },
+  { image: igPosada, href: 'https://www.instagram.com/p/DgbL7M-Ff_o/' },
+  { image: igTeachers, href: 'https://www.instagram.com/reel/DgaUEbAx98I/', video: true },
+  { image: igDecember, href: 'https://www.instagram.com/reel/DgZz19aBoSf/', video: true },
+  { image: igVirgin, href: 'https://www.instagram.com/p/DgFVKDqoT0H/' },
+  { image: igMuseum, href: 'https://www.instagram.com/p/DgA2cauF8f5/' },
+].map((post, index) => ({ ...post, alt: content.instagram.alts[index]! }));
 
 // Cifras de patrimonio con el color de una iglesia (versión para texto, con contraste)
 const heritageStats = [
