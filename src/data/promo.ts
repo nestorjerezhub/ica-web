@@ -7,12 +7,13 @@
  * El botón abre el WhatsApp de la Secretaría General con un mensaje ya escrito
  * que nombra el evento del título.
  *
- * Nota: el contenido actual es un EJEMPLO de referencia, no un evento confirmado.
+ * Evento actual: Gran Posada Navideña (9 de diciembre de 2026), según el afiche
+ * publicado por ICA en Instagram. La imagen es un recorte de ese afiche.
  */
 import type { ImageMetadata } from 'astro';
 import type { Lang } from '../i18n/ui';
 import { contact, whatsappUrl } from './site';
-import image from '../assets/home/promo-coro.webp';
+import image from '../assets/home/promo-posada.webp';
 
 type Localized = Record<Lang, string>;
 
@@ -29,21 +30,21 @@ interface Promo {
   url: Localized;
 }
 
-const title: Localized = { es: 'Concierto de Navidad', en: 'Christmas Concert' };
+const title: Localized = { es: 'Gran Posada Navideña', en: 'Grand Christmas Posada' };
 
 export const promo: Promo = {
   enabled: true,
   image,
   imageAlt: {
-    es: 'Coro durante un concierto en una de las iglesias del Casco Antiguo',
-    en: 'Choir performing a concert in one of the churches of the Casco Antiguo',
+    es: 'Ilustración navideña: los Reyes Magos en camello y la Sagrada Familia camino a Belén',
+    en: 'Christmas illustration: the Three Kings on camels and the Holy Family on the way to Bethlehem',
   },
   badge: { es: 'Evento Especial', en: 'Special Event' },
-  meta: { es: '13 Diciembre · Catedral Basílica', en: 'December 13 · Cathedral Basilica' },
+  meta: { es: '9 de diciembre · Casco Antiguo', en: 'December 9 · Casco Antiguo' },
   title,
   text: {
-    es: 'Una noche de villancicos y música sacra con coro en vivo bajo las bóvedas de la Catedral. Cupos limitados.',
-    en: 'An evening of carols and sacred music with a live choir beneath the vaults of the Cathedral. Limited seating.',
+    es: 'Recorrido por las iglesias del Casco Antiguo y gran cierre con el concierto del grupo Facetas en la Plaza de la Catedral.',
+    en: 'A walk through the churches of the Casco Antiguo, ending with a concert by the band Facetas in Cathedral Square.',
   },
   cta: { es: 'Contactar ahora', en: 'Contact now' },
   url: {
