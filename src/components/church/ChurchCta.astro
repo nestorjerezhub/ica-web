@@ -1,39 +1,31 @@
 ---
 /**
- * Llamado final a reservar: escudo, título, texto, precio "desde" y botones.
+ * Llamado final a reservar: escudo, título, texto y botones. El de reservar
+ * abre la ficha del producto en Gotuuri, donde se ven los precios.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
-import { ticketsUrl } from '../../data/site';
-import type { Lang } from '../../i18n/ui';
 
 interface Props {
-  lang: Lang;
   crest: ImageMetadata;
   title: string;
   text: string;
-  priceLabel: string;
-  price: string;
   buyLabel: string;
+  /** Ficha del producto en Gotuuri */
+  buyUrl: string;
   link: { href: string; label: string };
 }
 
-const { lang, crest, title, text, priceLabel, price, buyLabel, link } = Astro.props;
+const { crest, title, text, buyLabel, buyUrl, link } = Astro.props;
 ---
 
 <section class="band-navy">
   <div class="mx-auto max-w-3xl px-6 py-20 text-center" data-reveal>
     <Image src={crest} alt="" class="crest-chip mx-auto mb-8 h-24 w-auto" />
     <h2 class="font-display mb-5 text-[2rem] font-bold text-white md:text-[2.75rem]">{title}</h2>
-    <p class="mx-auto mb-8 max-w-xl text-base leading-relaxed text-white/65">{text}</p>
-    <div class="mb-10">
-      <p class="mb-3 text-[10px] font-semibold tracking-[.3em] text-white/60 uppercase">
-        {priceLabel}
-      </p>
-      <p class="font-display text-6xl leading-none font-bold text-white">{price}</p>
-    </div>
+    <p class="mx-auto mb-10 max-w-xl text-base leading-relaxed text-white/65">{text}</p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href={ticketsUrl[lang]} target="_blank" rel="noopener" class="btn btn-primary">
+      <a href={buyUrl} target="_blank" rel="noopener" class="btn btn-primary">
         {buyLabel}
       </a>
       <a href={link.href} class="btn btn-ghost">

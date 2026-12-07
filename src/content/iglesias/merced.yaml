@@ -3,6 +3,8 @@
 
 heroBg: '#140709'
 maps: 'Iglesia de la Merced Casco Antiguo Panama'
+# Ficha de Gotuuri que abren los botones de reservar (src/data/site.ts)
+product: museoMerced
 
 seo:
   title:
@@ -165,8 +167,6 @@ cta:
   text:
     es: 'Recorre el Museo de la Orden Mercedaria y descubre la historia que sobrevivió al ataque pirata de 1671.'
     en: 'Tour the Museum of the Mercedarian Order and discover the history that survived the pirate attack of 1671.'
-  priceLabel: { es: 'Entrada al Museo desde', en: 'Museum tickets from' }
-  price: museoMerced
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: horarios

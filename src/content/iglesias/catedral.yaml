@@ -3,6 +3,8 @@
 
 heroBg: '#120a16'
 maps: 'Catedral Basilica Santa Maria la Antigua Panama'
+# Ficha de Gotuuri que abren los botones de reservar (src/data/site.ts)
+product: catedral
 
 seo:
   title:
@@ -165,8 +167,6 @@ cta:
   text:
     es: 'Conoce de cerca la primera catedral de tierra firme de América, su altar consagrado y la historia que custodia desde 1674.'
     en: 'See up close the first cathedral on the American mainland, its consecrated altar and the history it has safeguarded since 1674.'
-  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
-  price: iglesia
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: horarios

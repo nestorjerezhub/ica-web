@@ -3,6 +3,8 @@
 
 heroBg: '#070d18'
 maps: 'Iglesia San Francisco de Asis Casco Antiguo Panama'
+# Ficha de Gotuuri que abren los botones de reservar (src/data/site.ts)
+product: sanFrancisco
 
 seo:
   title:
@@ -153,8 +155,7 @@ cta:
   text:
     es: 'Disfruta de la vista panorámica desde la torre más alta del Casco Antiguo y conoce sus mosaicos restaurados.'
     en: 'Enjoy the panoramic view from the tallest tower in the Casco Antiguo and discover its restored mosaics.'
-  priceLabel: { es: 'Entrada al Mirador desde', en: 'Lookout tickets from' }
-  price: mirador
+  product: mirador
   buyLabel: { es: 'Reservar mirador', en: 'Book the lookout' }
   link:
     route: mirador

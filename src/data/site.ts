@@ -84,24 +84,35 @@ export const social = {
   instagramHandle: '@icascoantiguopanama',
 } as const;
 
-/** Toda compra de entradas va al listado de Gotuuri, en el idioma de la página. */
+/** Listado de entradas de Gotuuri, en el idioma de la página (menú, footer y otras páginas). */
 export const ticketsUrl: Record<Lang, string> = {
   es: 'https://gotuuri.com/es/events-and-tickets',
   en: 'https://gotuuri.com/en/events-and-tickets',
 };
 
 /**
- * Excepción: los tres productos de la portada enlazan a su ficha en Gotuuri.
- * Ojo: el paquete 8 es la entrada a la Iglesia San Francisco, no el Mirador.
+ * Fichas de producto en Gotuuri (item?package=N). Cada producto tiene un número
+ * en español y otro en inglés. Las usan las fichas de iglesias y los tres
+ * productos de la portada. Revisado en Gotuuri el 7 de diciembre de 2026.
+ *
+ * Ojo: sanFrancisco es la entrada a la iglesia; el Mirador es otro producto.
  */
-export const gotuuriPackages = {
-  seisTemplos: 175,
-  mirador: 14,
-  museoMerced: 12,
-} as const;
+export const gotuuriProducts = {
+  catedral: { es: 2, en: 1 },
+  santoDomingo: { es: 4, en: 3 },
+  sanFelipe: { es: 6, en: 5 },
+  sanFrancisco: { es: 8, en: 7 },
+  sanJose: { es: 10, en: 9 },
+  museoMerced: { es: 12, en: 11 },
+  mirador: { es: 14, en: 13 },
+  seisTemplos: { es: 175, en: 185 },
+} as const satisfies Record<string, Record<Lang, number>>;
 
-export function productUrl(lang: Lang, packageId: number): string {
-  return `https://www.gotuuri.com/${lang}/events-and-tickets/item?package=${packageId}`;
+export type GotuuriProduct = keyof typeof gotuuriProducts;
+
+/** Enlace a la ficha de un producto en Gotuuri, en el idioma de la página */
+export function productUrl(lang: Lang, product: GotuuriProduct): string {
+  return `https://www.gotuuri.com/${lang}/events-and-tickets/item?package=${gotuuriProducts[product][lang]}`;
 }
 
 /**

@@ -66,8 +66,20 @@ cronología y el producto cuyo precio se muestra. Si falta un texto o una foto n
 ## Editar precios
 
 Los precios "Desde" de Gotuuri están en un solo lugar: `src/data/prices.ts`. Al cambiar uno ahí, se
-actualiza en todas las páginas (tarifas de Visitas, fichas de iglesias, Museo, Mirador y preguntas
+actualiza en todas las páginas que los muestran (tarifas de Visitas, Museo, Mirador y preguntas
 frecuentes). En ese mismo archivo se indica el mes en que se revisaron (`pricesCheckedAt`).
+
+Las fichas de iglesias no muestran precios: sus botones de reservar abren la ficha del producto en
+Gotuuri, donde se ven los precios al día.
+
+## Enlaces a Gotuuri
+
+- El botón **Entradas** del menú y el footer llevan al listado de Gotuuri.
+- Los botones de reservar de cada iglesia y los tres productos de la portada abren su **ficha** en
+  Gotuuri (`item?package=N`). Los números están en `gotuuriProducts` (`src/data/site.ts`): cada
+  producto tiene uno en español y otro en inglés.
+- Cada iglesia indica su ficha con `product` en su archivo de `src/content/iglesias/`. San Francisco
+  usa además `cta.product: mirador`, porque su franja final invita a subir al Mirador.
 
 ## Editar horarios
 

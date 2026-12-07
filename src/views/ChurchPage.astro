@@ -20,8 +20,8 @@ import PrevNext from '../components/page/PrevNext.astro';
 import SplitSection from '../components/page/SplitSection.astro';
 import Timeline from '../components/page/Timeline.astro';
 import { churchCards, textColor } from '../data/churches';
-import { formatPrice } from '../data/prices';
 import { visitHours } from '../data/schedule';
+import { productUrl } from '../data/site';
 import { placeSchema } from '../data/schema';
 import { routePath } from '../i18n/routes';
 import type { Lang } from '../i18n/ui';
@@ -89,6 +89,7 @@ const schema = placeSchema({
     intro={L(data.hero.intro)}
     photo={{ src: data.hero.photo.src, alt: L(data.hero.photo.alt), focus: data.hero.photo.focus }}
     maps={data.maps}
+    buyUrl={productUrl(lang, data.product)}
   />
 
   <FactsStrip facts={data.facts.map((fact) => ({ value: L(fact.value), label: L(fact.label) }))} />
@@ -157,13 +158,11 @@ const schema = placeSchema({
   />
 
   <ChurchCta
-    lang={lang}
     crest={church.crest}
     title={L(data.cta.title)}
     text={L(data.cta.text)}
-    priceLabel={L(data.cta.priceLabel)}
-    price={formatPrice(data.cta.price)}
     buyLabel={L(data.cta.buyLabel)}
+    buyUrl={productUrl(lang, data.cta.product ?? data.product)}
     link={{ href: routePath(data.cta.link.route, lang), label: L(data.cta.link.label) }}
   />
 

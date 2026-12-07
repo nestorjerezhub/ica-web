@@ -4,6 +4,8 @@
 
 heroBg: '#120c08'
 maps: 'Arco Chato Santo Domingo Casco Antiguo Panama'
+# Ficha de Gotuuri que abren los botones de reservar (src/data/site.ts)
+product: santoDomingo
 
 seo:
   title:
@@ -131,8 +133,6 @@ cta:
   text:
     es: 'Entrada individual de una hora, o como parte de la entrada a las seis iglesias del Casco Antiguo.'
     en: 'Single one-hour ticket, or as part of the ticket to the six churches of the Casco Antiguo.'
-  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
-  price: iglesia
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: visitas

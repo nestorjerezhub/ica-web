@@ -4,6 +4,8 @@
 
 heroBg: '#07120f'
 maps: 'Iglesia San Jose Casco Antiguo Panama'
+# Ficha de Gotuuri que abren los botones de reservar (src/data/site.ts)
+product: sanJose
 
 seo:
   title:
@@ -137,8 +139,6 @@ cta:
   text:
     es: 'Conoce de cerca el Altar de Oro y la historia agustina que custodia este templo desde 1675.'
     en: 'See the Golden Altar up close and the Augustinian history this church has safeguarded since 1675.'
-  priceLabel: { es: 'Entrada desde', en: 'Tickets from' }
-  price: iglesia
   buyLabel: { es: 'Reservar entrada', en: 'Book a ticket' }
   link:
     route: horarios

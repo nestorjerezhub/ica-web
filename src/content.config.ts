@@ -9,7 +9,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { prices, type PriceKey } from './data/prices';
+import { gotuuriProducts, type GotuuriProduct } from './data/site';
 import { routes, type RouteKey } from './i18n/routes';
 
 /** Texto en los dos idiomas */
@@ -21,8 +21,8 @@ const paragraphs = z.object({ es: z.array(z.string()), en: z.array(z.string()) }
 /** Una página del sitio (clave de src/i18n/routes.ts) */
 const routeKey = z.enum(Object.keys(routes) as [RouteKey, ...RouteKey[]]);
 
-/** Un producto con precio (clave de src/data/prices.ts) */
-const priceKey = z.enum(Object.keys(prices) as [PriceKey, ...PriceKey[]]);
+/** Una ficha de producto en Gotuuri (clave de gotuuriProducts en src/data/site.ts) */
+const productKey = z.enum(Object.keys(gotuuriProducts) as [GotuuriProduct, ...GotuuriProduct[]]);
 
 /** Valor que puede ser igual en ambos idiomas ("1674") o traducido ("S. XVIII" / "18th c.") */
 const value = z.union([z.string(), localized]);
@@ -47,6 +47,8 @@ const iglesias = defineCollection({
       heroBg: z.string(),
       /** Búsqueda en Google Maps para el botón "Cómo llegar" */
       maps: z.string(),
+      /** Ficha de la entrada en Gotuuri: la abren los botones de reservar */
+      product: productKey,
       seo: z.object({ title: localized, description: localized }),
       hero: z.object({
         photo,
@@ -97,9 +99,8 @@ const iglesias = defineCollection({
       cta: z.object({
         title: localized,
         text: localized,
-        priceLabel: localized,
-        /** Producto cuyo precio "desde" se muestra (clave de src/data/prices.ts) */
-        price: priceKey,
+        /** Ficha de Gotuuri del botón de compra; si falta, la de la iglesia ("product") */
+        product: productKey.optional(),
         buyLabel: localized,
         /** Segundo botón: una página del sitio (clave de src/i18n/routes.ts) */
         link: z.object({ route: routeKey, label: localized }),

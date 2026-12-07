@@ -17,7 +17,7 @@ import PromoCard from '../components/home/PromoCard.astro';
 import QuickAccess from '../components/home/QuickAccess.astro';
 import { getChurch, textColor } from '../data/churches';
 import { organizationSchema, websiteSchema } from '../data/schema';
-import { gotuuriPackages, productUrl, social } from '../data/site';
+import { productUrl, social } from '../data/site';
 import { routePath } from '../i18n/routes';
 import { ui, type Lang } from '../i18n/ui';
 
@@ -268,7 +268,7 @@ const heritageStats = [
     lead={content.templos.lead}
     note={content.templos.note}
     buyLabel={content.buy}
-    buyUrl={productUrl(lang, gotuuriPackages.seisTemplos)}
+    buyUrl={productUrl(lang, 'seisTemplos')}
     moreLabel={content.templos.more}
     moreHref={routePath('visitas', lang)}
   />
@@ -285,7 +285,7 @@ const heritageStats = [
     lead={content.mirador.lead}
     note={content.mirador.note}
     buyLabel={content.buy}
-    buyUrl={productUrl(lang, gotuuriPackages.mirador)}
+    buyUrl={productUrl(lang, 'mirador')}
     moreLabel={content.mirador.more}
     moreHref={routePath('mirador', lang)}
   />
@@ -301,7 +301,7 @@ const heritageStats = [
     lead={content.museo.lead}
     note={content.museo.note}
     buyLabel={content.buy}
-    buyUrl={productUrl(lang, gotuuriPackages.museoMerced)}
+    buyUrl={productUrl(lang, 'museoMerced')}
     moreLabel={content.museo.more}
     moreHref={routePath('museoMerced', lang)}
   />
