@@ -133,7 +133,7 @@ const content = {
   en: {
     title: 'Sacred music',
     description:
-      'Concerts, choirs and sacred music in the churches of the Casco Antiguo of Panama. Churches that become concert halls, and the La Merced Panamá Choir and Orchestra.',
+      'Concerts, choirs and sacred music in Panama’s Casco Antiguo: churches that become concert halls, and the La Merced Panamá Choir and Orchestra.',
     hero: {
       crumb: 'Music',
       eyebrow: 'Concerts · Choirs · Liturgy',
@@ -223,7 +223,14 @@ const choirPhotos = [choir1, choir2, choir3, choir4];
 const [concert, voices, candles] = c.stages;
 ---
 
-<BaseLayout lang={lang} route="musica" title={c.title} description={c.description} accent={accent}>
+<BaseLayout
+  lang={lang}
+  route="musica"
+  title={c.title}
+  description={c.description}
+  image={heroPoster}
+  accent={accent}
+>
   <PageHero
     lang={lang}
     section="nav.comunidad"

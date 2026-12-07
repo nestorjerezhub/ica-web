@@ -12,6 +12,7 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "seo": "node scripts/auditoria-seo.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "astro": "astro"

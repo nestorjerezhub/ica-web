@@ -115,7 +115,7 @@ const content = {
   en: {
     title: 'Mass and visiting times',
     description:
-      'Mass times at La Merced and the Cathedral Basilica, and visiting hours for the Lookout, the Cathedral, the parish offices and the Historical Archive of the Casco Antiguo.',
+      'Mass times at La Merced and the Cathedral Basilica, and visiting hours for the Lookout, the Cathedral, the parish offices and the Historical Archive.',
     hero: {
       crumb: 'Schedule',
       eyebrow: 'Masses · Visits · Offices',
@@ -189,6 +189,7 @@ const masses = massTimes.map((schedule) => ({ ...schedule, church: getChurch(sch
   route="horarios"
   title={c.title}
   description={c.description}
+  image={heroPhoto}
   accent="#7a1520"
 >
   <PageHero

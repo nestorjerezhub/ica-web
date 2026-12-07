@@ -15,6 +15,9 @@ import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 import '../styles/global.css';
 
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+
 // Fuentes que se usan apenas se abre cualquier página (alfabeto latino, que
 // incluye tildes y eñe). Se piden de entrada para que el texto no se
 // reacomode cuando llegan (los demás archivos se descargan solo si hacen falta).
@@ -35,10 +38,15 @@ interface Props {
   route: RouteKey;
   /** Título de la página (sin el nombre del sitio, se agrega solo) */
   title: string;
-  /** Resumen para Google y redes, de 150 a 160 caracteres */
+  /** Resumen para Google y redes, de 120 a 160 caracteres (npm run seo lo revisa) */
   description: string;
-  /** Imagen para compartir en redes (ruta dentro de public/). 1200×630 px. */
-  image?: string;
+  /**
+   * Imagen para compartir en redes (WhatsApp, Facebook…). Puede ser una foto
+   * importada de src/assets (se recorta sola a 1200×630) o una ruta dentro de
+   * public/ ya en ese tamaño. Sin indicarla se usa public/og-default.jpg.
+   */
+  image?: ImageMetadata | string;
+  /** Descripción de esa imagen. Por defecto, el título de la página. */
   imageAlt?: string;
   /** Color de acento de la página (por ejemplo, el color de cada iglesia) */
   accent?: string;
@@ -71,7 +79,27 @@ const fullTitle =
 // Direcciones completas (Google y redes necesitan el dominio)
 const site = Astro.site ?? new URL('https://iglesiascascoantiguo.org');
 const canonical = new URL(routes[route][lang], site).href;
-const imageUrl = new URL(image, site).href;
+// Foto de la página: se recorta en JPG con la proporción que esperan WhatsApp
+// y las redes (1,91:1), a 1200×630 o al tamaño mayor que permita la foto
+// (Astro no agranda fotos pequeñas)
+let imagePath = typeof image === 'string' ? image : '';
+let imageWidth = 1200;
+let imageHeight = 630;
+if (typeof image !== 'string') {
+  imageWidth = Math.floor(Math.min(1200, image.width, (image.height * 1200) / 630));
+  imageHeight = Math.round((imageWidth * 630) / 1200);
+  const shareImage = await getImage({
+    src: image,
+    width: imageWidth,
+    height: imageHeight,
+    fit: 'cover',
+    format: 'jpg',
+    quality: 80,
+  });
+  imagePath = shareImage.src;
+}
+const imageUrl = new URL(imagePath, site).href;
+const imageDescription = imageAlt ?? (typeof image === 'string' ? siteName : title);
 const alternates = (Object.keys(languages) as Lang[]).map((code) => ({
   lang: code,
   href: new URL(routes[route][code], site).href,
@@ -168,9 +196,9 @@ const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt ?? siteName} />
+    <meta property="og:image:width" content={String(imageWidth)} />
+    <meta property="og:image:height" content={String(imageHeight)} />
+    <meta property="og:image:alt" content={imageDescription} />
     <meta property="og:locale" content={locales[lang]} />
     {otherLocales.map((locale) => (
       <meta property="og:locale:alternate" content={locale} />

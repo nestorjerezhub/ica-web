@@ -74,6 +74,8 @@ const schema = placeSchema({
   route={church.route}
   title={L(data.seo.title)}
   description={L(data.seo.description)}
+  image={data.hero.photo.src}
+  imageAlt={church.name[lang]}
   accent={textColor(church)}
   schema={schema}
 >

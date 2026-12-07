@@ -147,7 +147,13 @@ const months = monthNames[lang].long
   .filter((month) => month.events.length > 0);
 ---
 
-<BaseLayout lang={lang} route="agenda" title={c.title} description={c.description}>
+<BaseLayout
+  lang={lang}
+  route="agenda"
+  title={c.title}
+  description={c.description}
+  image={heroPhoto}
+>
   <PageHero
     lang={lang}
     section="nav.liturgia"

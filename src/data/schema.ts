@@ -103,6 +103,24 @@ export function placeSchema(options: {
   };
 }
 
+/**
+ * Preguntas frecuentes (FAQPage). Ayuda a Google y a los asistentes de IA
+ * (ChatGPT, Gemini, Perplexity) a encontrar respuestas directas en la página.
+ * Las preguntas y respuestas deben ser las mismas que se ven en la página.
+ */
+export function faqSchema(lang: Lang, items: { question: string; answer: string }[]): Schema {
+  return {
+    '@context': context,
+    '@type': 'FAQPage',
+    inLanguage: languageTag[lang],
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
 /** Ruta de navegación (Inicio > Página) */
 export function breadcrumbSchema(site: URL, items: { name: string; href?: string }[]): Schema {
   return {

@@ -3,6 +3,9 @@
 Sitio informativo de las Iglesias del Casco Antiguo de Panamá: iglesias, visitas, agenda, horarios,
 liturgia y contacto. La compra de entradas se hace en [Gotuuri](https://gotuuri.com/es/events-and-tickets).
 
+> **SEO:** el manual con todo lo que se hizo para Google y la evidencia de cada punto está en
+> [docs/seo/README.md](docs/seo/README.md).
+
 Está construido con [Astro](https://astro.build), que genera páginas HTML estáticas (rápidas y bien
 indexadas por Google), con estilos en [Tailwind CSS](https://tailwindcss.com).
 
@@ -21,6 +24,7 @@ Se ejecutan desde esta carpeta, en una terminal:
 | `npm run build`        | Revisa errores y genera el sitio final en la carpeta `dist/` |
 | `npm run preview`      | Muestra el sitio final generado, antes de publicarlo         |
 | `npm run check`        | Revisa errores de tipos y de componentes                     |
+| `npm run seo`          | Revisa el SEO de las páginas generadas (después de `build`)  |
 | `npm run format`       | Ordena e indenta todo el código con Prettier                 |
 | `npm run format:check` | Comprueba que el código esté ordenado, sin cambiar nada      |
 
@@ -28,6 +32,7 @@ Se ejecutan desde esta carpeta, en una terminal:
 
 ```text
 ica-web/
+├── docs/seo/          Manual SEO con la evidencia de lo que se hizo (gráficas y datos)
 ├── netlify/           Funciones del servidor: fila de Instagram en vivo
 ├── public/            Archivos que se publican tal cual (favicon, videos, PDF descargables)
 ├── src/
@@ -41,6 +46,7 @@ ica-web/
 │   ├── scripts/       JavaScript del navegador (menú móvil, idioma)
 │   ├── styles/        Estilos globales y colores de la marca
 │   └── views/         Contenido de cada página, compartido por los dos idiomas
+├── scripts/           Herramientas del proyecto: revisión SEO (npm run seo)
 ├── astro.config.mjs   Configuración de Astro (dominio, idiomas)
 └── package.json       Dependencias y comandos
 ```
@@ -60,7 +66,7 @@ ica-web/
 
 Cada ficha de iglesia se arma con su archivo en `src/content/iglesias/` (por ejemplo
 `catedral.yaml`). Ahí están todos sus textos en español (`es`) e inglés (`en`), las fotos, la
-cronología y el producto cuyo precio se muestra. Si falta un texto o una foto no existe,
+cronología y la ficha de Gotuuri a la que llevan sus botones de reservar. Si falta un texto o una foto no existe,
 `npm run build` avisa con el nombre del archivo y del campo.
 
 ## Editar precios
@@ -153,12 +159,19 @@ que describirlo en la política y cambiar la fecha de revisión en `legal.ts`.
 
 ## Google y buscadores
 
+El detalle, con gráficas y resultados de las pruebas, está en el [manual SEO](docs/seo/README.md).
+
 - **Mapa del sitio:** `/sitemap.xml` se genera solo con todas las páginas de `src/i18n/routes.ts`
   y la versión de cada una en el otro idioma.
 - **robots.txt:** permite recorrer el sitio. Desde el lanzamiento (`indexable = true`) anuncia
   también el mapa del sitio.
 - **Datos estructurados:** `src/data/schema.ts` describe para Google la organización, cada
-  iglesia, el Museo y el Mirador (dirección y horarios). La ruta de navegación agrega la suya.
+  iglesia, el Museo y el Mirador (dirección y horarios) y las preguntas frecuentes de Visitas. La
+  ruta de navegación agrega la suya.
+- **Al compartir en redes:** cada página muestra la foto de su portada (BaseLayout la recorta sola a
+  1200×630). Para usar otra foto se pasa `image` a `BaseLayout`.
+- **Revisión:** `npm run seo` comprueba título, descripción (120 a 160 caracteres), canónica, idiomas,
+  imagen para compartir, datos estructurados, textos alternativos y enlaces de todas las páginas.
 - **Página 404:** `src/views/NotFoundPage.astro`. En Netlify, las direcciones bajo `/en/` que no
   existen muestran la versión en inglés (regla en `public/_redirects`).
 

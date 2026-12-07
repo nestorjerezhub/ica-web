@@ -51,7 +51,7 @@ const content = {
   es: {
     title: 'Historia del Casco Antiguo',
     description:
-      'Historia del Casco Antiguo de Panamá, Patrimonio Mundial de la UNESCO desde 1997: el traslado de la ciudad en 1673, sus iglesias, la exposición Nova Civitas y el archivo arquidiocesano.',
+      'Historia del Casco Antiguo de Panamá, Patrimonio Mundial de la UNESCO desde 1997: el traslado de la ciudad en 1673, sus iglesias y la exposición Nova Civitas.',
     hero: {
       crumb: 'Historia',
       alt: 'Vista aérea en blanco y negro del Casco Antiguo de Panamá y la Catedral',
@@ -219,7 +219,7 @@ const content = {
   en: {
     title: 'History of the Casco Antiguo',
     description:
-      'History of Panama’s Casco Antiguo, a UNESCO World Heritage Site since 1997: the move of the city in 1673, its churches, the Nova Civitas exhibition and the archdiocesan archive.',
+      'History of Panama’s Casco Antiguo, a UNESCO World Heritage Site since 1997: the city’s move in 1673, its churches, Nova Civitas and the archdiocesan archive.',
     hero: {
       crumb: 'History',
       alt: 'Black and white aerial view of the Casco Antiguo of Panama and the Cathedral',
@@ -407,6 +407,7 @@ const churchList = churchCards.filter((church) => church.route && churchPhotos[c
   route="historia"
   title={c.title}
   description={c.description}
+  image={heroPhoto}
   accent={historyColor}
 >
   <PageHero

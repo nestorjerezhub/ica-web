@@ -45,7 +45,7 @@ const content = {
   es: {
     title: 'Contacto',
     description:
-      'Contacta a las Iglesias del Casco Antiguo de Panamá: oficinas en la Iglesia de la Merced, teléfono +507 228-7787, WhatsApp y correos por área (visitas, colegios, sacramentos y prensa).',
+      'Contacta a las Iglesias del Casco Antiguo de Panamá: oficinas en la Iglesia de la Merced, teléfono +507 228-7787, WhatsApp y correos por área.',
     hero: {
       crumb: 'Contacto',
       alt: 'Fachada de la Iglesia Nuestra Señora de la Merced',
@@ -119,7 +119,7 @@ const content = {
   en: {
     title: 'Contact',
     description:
-      'Contact the Churches of the Casco Antiguo of Panama: offices at La Merced Church, phone +507 228-7787, WhatsApp and emails by area (visits, schools, sacraments and press).',
+      'Contact the Churches of the Casco Antiguo of Panama: offices at La Merced Church, phone +507 228-7787, WhatsApp and emails by area.',
     hero: {
       crumb: 'Contact',
       alt: 'Façade of the Church of Our Lady of Mercy (La Merced)',
@@ -230,7 +230,13 @@ const channels = [
 ] as const;
 ---
 
-<BaseLayout lang={lang} route="contacto" title={c.title} description={c.description}>
+<BaseLayout
+  lang={lang}
+  route="contacto"
+  title={c.title}
+  description={c.description}
+  image={heroPhoto}
+>
   <PageHero
     lang={lang}
     section="nav.comunidad"

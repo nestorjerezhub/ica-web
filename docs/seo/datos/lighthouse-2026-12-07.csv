@@ -1,0 +1,21 @@
+pagina,direccion,dispositivo,rendimiento,accesibilidad,buenas_practicas,seo,lcp_segundos,cls,tbt_ms
+Portada,/,celular,99,96,100,69,1.86,0.003,39
+Portada,/,computadora,100,100,100,69,0.31,0.001,0
+Catedral,/catedral/,celular,99,100,100,69,1.88,0.003,0
+Catedral,/catedral/,computadora,100,100,100,69,0.46,0.006,0
+Visitas,/visitas/,celular,99,100,100,69,2.11,0.000,7
+Visitas,/visitas/,computadora,100,100,100,69,0.68,0.001,0
+Agenda,/agenda/,celular,100,100,100,69,1.57,0.003,1
+Agenda,/agenda/,computadora,100,100,100,69,0.42,0.000,0
+Mirador,/mirador/,celular,100,100,100,69,1.47,0.003,0
+Mirador,/mirador/,computadora,100,100,100,69,0.41,0.060,0
+Museo de la Merced,/museo-merced/,celular,100,100,100,69,1.40,0.003,0
+Museo de la Merced,/museo-merced/,computadora,100,100,100,69,0.43,0.001,0
+Historia,/historia/,celular,100,100,100,69,1.81,0.000,20
+Historia,/historia/,computadora,100,100,100,69,0.41,0.000,0
+Contacto,/contacto/,celular,100,100,100,69,1.60,0.000,4
+Contacto,/contacto/,computadora,100,100,100,69,0.36,0.000,0
+Portada (inglés),/en/,celular,99,100,100,69,1.90,0.003,46
+Portada (inglés),/en/,computadora,100,100,100,69,0.32,0.001,2
+Visitas (inglés),/en/visits/,celular,99,100,100,69,2.02,0.003,9
+Visitas (inglés),/en/visits/,computadora,100,100,100,69,0.66,0.001,0
